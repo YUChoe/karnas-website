@@ -1,0 +1,112 @@
+# 배포 가이드
+
+랜딩 사이트와 nginx 설정을 배포하는 절차입니다. 게이트웨이 배포는
+`karnas-gateway` 저장소의 `DEPLOYMENT.md` 를 보십시오.
+
+## 배치 구조
+
+```
+브라우저 ─┬→ nginx ─┬→ /            정적 랜딩 (이 저장소의 public/)
+          │         ├→ /play/       웹 클라이언트 (Godot 저장소의 build/web/)
+          │         ├→ /ws          게이트웨이 :3000 → MUD :4000
+          │         └→ /admin       게이트웨이 :3000 → MUD :4001
+          │
+Godot ────┴→ nginx → /ws → 게이트웨이 → MUD 서버
+```
+
+nginx 가 정적 자산을 모두 서빙합니다. 게이트웨이는 WebSocket 두 채널만 맡고
+포트 3000 을 외부에 노출하지 않습니다.
+
+## 랜딩
+
+```bash
+sudo mkdir -p /var/www/mud
+sudo cp -r public/* /var/www/mud/
+```
+
+없는 파일은 404 로 둡니다. 단일 페이지이므로 `index.html` 로 되돌리지 않습니다.
+정적 파일이 404 면 웹 루트에 `index.html` 이 있는지 먼저 확인합니다.
+
+## nginx
+
+```bash
+sudo cp nginx.conf /etc/nginx/conf.d/karnas.conf
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+`root` 와 `server_name`, 인증서 경로는 배포 환경에 맞게 고칩니다. 상위는
+`127.0.0.1:3000` 입니다.
+
+SELinux 가 enforcing 이면 nginx 가 상위로 나갈 수 있어야 합니다.
+
+```bash
+setsebool -P httpd_can_network_connect 1
+```
+
+`/ws` 와 `/admin` 위치에는 `Upgrade`, `Connection` 헤더가 있어야 101 로
+올라갑니다. 그 밖의 경로는 게이트웨이가 404 로 거부합니다.
+
+## 클라이언트 배포
+
+데스크톱 빌드는 디스코드에서 나눕니다. 파일을 이 사이트에 올리지 않으므로 nginx
+에 배포용 경로가 없습니다. 랜딩의 다운로드 절은 초대 링크로 안내합니다.
+
+초대 링크는 `public/app.js` 의 `DISCORD_INVITE` 와 `public/index.html` 의
+다운로드 절 두 곳에 있습니다. 링크가 바뀌면 두 곳을 함께 고칩니다. HTML 쪽은
+JS 가 막힌 환경에서 보이는 자리입니다.
+
+## 웹 클라이언트
+
+Godot 저장소에서 `bash scripts/godot-build.sh --web` 이 낸 `build/web/` 을
+서버에 복사합니다.
+
+```bash
+sudo mkdir -p /var/www/mud/play
+sudo cp <Godot 저장소>/build/web/* /var/www/mud/play/
+```
+
+`https://<도메인>/play/` 로 열립니다.
+
+교차 출처 격리 헤더(COOP/COEP)는 두지 않습니다. Godot 4.7 에서
+`thread_support=false` 로 내보내므로 `SharedArrayBuffer` 와 워커 파일이 없습니다.
+스레드 빌드로 되돌린다면 `/play/` 위치에 두 헤더를 다시 넣어야 합니다.
+
+```
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+```
+
+`/play/` 위치의 `^~` 는 남깁니다. 없으면 위쪽 정적 자산 정규식
+(`~* \.(css|js|...)$`)이 `/play/` 의 `.js` 를 먼저 잡아 랜딩용 캐시 규칙을
+적용합니다. nginx 는 접두사 위치에 `^~` 가 있을 때만 정규식 검사를 건너뜁니다.
+
+`wasm` 형식도 확인하십시오. nginx 의 `mime.types` 에 그 항목이 들어간 것은
+1.21.4 부터입니다. 그 이전 버전은 `application/octet-stream` 으로 내보내고
+브라우저의 `instantiateStreaming` 이 거부합니다. `nginx.conf` 는 `/play/` 안의
+정규식 위치에서 `default_type` 으로 지정합니다.
+
+```bash
+for f in / index.js index.wasm; do
+  echo "--- $f"
+  curl -sI "https://<도메인>/play/$f" | grep -iE "^HTTP|content-type"
+done
+```
+
+`index.wasm` 은 `application/wasm` 이어야 합니다.
+
+wasm 은 35MB 입니다. `gzip_types` 에 `application/wasm` 을 넣어 두었습니다.
+
+클라이언트가 붙는 주소는 Godot 저장소의 접속 프로파일이 정합니다. 상용은
+`wss://mud.noizze.net/ws` 입니다.
+
+## 배포 확인
+
+```bash
+curl -sI https://<도메인>/ | head -1
+npx wscat -c wss://<도메인>/ws    # welcome 이 오면 게이트웨이까지 이어졌다
+```
+
+## 보안
+
+1. 게이트웨이 포트(3000)와 MUD 어드민 포트(4001)를 외부에 노출하지 않습니다.
+2. TLS 를 nginx 에서 종단합니다. 클라이언트는 `wss://` 로 붙습니다.
