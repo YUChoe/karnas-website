@@ -10,8 +10,8 @@
 | 저장소 | 역할 |
 |---|---|
 | `karnas-gateway` | WebSocket ↔ TCP 게이트웨이. nginx 가 `/ws`, `/admin` 을 프록시한다 |
-| `KarnasChronicles-DividedDominio-client` | Godot 클라이언트. 웹 빌드는 `/play/` 에 배포한다 |
-| `Echoes-of-the-Fallen-Age` | MUD 서버. 프로토콜 계약은 `docs/protocol/` |
+| `karnas-client` | Godot 클라이언트. 웹 빌드는 `/play/` 에 배포한다 |
+| `karnas-server` | MUD 서버. 프로토콜 계약은 `docs/protocol/` |
 
 ## 구성
 
