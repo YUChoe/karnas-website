@@ -17,11 +17,11 @@ window.LANDING_TEXT = {
       + '기사단은 전쟁에서 졌고 마법사들은 아직 성문을 열지 않았다.'
   },
   'brand': {
-    en: 'The Chronicles of Karnas',
+    en: 'The Karnas Chronicles',
     ko: '카르나스 연대기'
   },
   'hero.title': {
-    en: 'The Chronicles of Karnas: Divided Dominion',
+    en: 'The Karnas Chronicles: Divided Dominion',
     ko: '카르나스 연대기: 분할된 지배권'
   },
   'hero.tagline': {
