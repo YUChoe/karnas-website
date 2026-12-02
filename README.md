@@ -16,7 +16,7 @@
 ## 구성
 
 ```
-├── public/        랜딩 정적 자산 (index.html, style.css, app.js, text.js)
+├── public/        랜딩 정적 자산 (index.html, style.css, app.js, text.js, title-logo.png)
 ├── nginx.conf     정적 루트, /play/, /ws·/admin 프록시
 └── DEPLOYMENT.md  배포 절차
 ```

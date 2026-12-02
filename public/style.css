@@ -112,6 +112,17 @@ section {
   margin-top: 3.5rem;
 }
 
+/*
+ * 제목 로고. 원본이 562px 로 작아 그보다 넓게 늘리면 흐려진다. 좁은 화면에서만
+ * 줄이고 비율은 width/height 속성과 height: auto 로 지킨다.
+ */
+.title-logo img {
+  display: block;
+  width: 100%;
+  max-width: 562px;
+  height: auto;
+}
+
 .tagline {
   color: var(--accent);
   font-size: 1.2rem;
