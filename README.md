@@ -1,4 +1,4 @@
-# Karnas Chronicles: Divided Dominion — 웹사이트
+# The Karnas Chronicles: Divided Dominion — 웹사이트
 
 게임을 소개하는 랜딩 사이트와 사이트 전체의 nginx 설정입니다.
 
