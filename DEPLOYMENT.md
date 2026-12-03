@@ -27,6 +27,21 @@ sudo cp -r public/* /var/www/mud/
 없는 파일은 404 로 둡니다. 단일 페이지이므로 `index.html` 로 되돌리지 않습니다.
 정적 파일이 404 면 웹 루트에 `index.html` 이 있는지 먼저 확인합니다.
 
+### 자산 버전(캐시 무효화)
+
+nginx 는 css·js 를 1시간 캐시하게 보냅니다(`expires 1h`). 새 `index.html` 과 캐시된 옛
+`text.js` 가 섞이지 않도록 `index.html` 은 `style.css`, `text.js`, `app.js` 를
+`?v=<값>` 을 붙여 부릅니다. 저장소에는 `?v=1` 로 두고, 파일을 올린 뒤 서버에서 그 값을
+올린 커밋의 짧은 해시로 바꿉니다. 랜딩과 게임 목록 모두 이 줄을 실행합니다.
+
+```bash
+V=$(git rev-parse --short HEAD)   # 로컬 저장소에서 구한 값을 서버 명령에 넘긴다
+sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/index.html /var/www/games/index.html
+```
+
+`app.js` 는 `text.js` 에 없는 키를 만나면 키 이름 대신 `index.html` 의 기본 문구(영어)를
+그대로 둡니다. 판이 잠깐 어긋나도 키 이름이 화면에 나오지 않습니다.
+
 ## nginx
 
 ```bash
@@ -66,6 +81,7 @@ standalone 은 nginx 를 멈춰야 합니다. 443 블록은 인증서가 없으�
 sudo mkdir -p /var/www/games /var/www/letsencrypt
 sudo cp -r public-games/* /var/www/games/
 sudo cp -r public/* /var/www/mud/          # 랜딩. /play/ 는 그대로 둔다
+sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/index.html /var/www/games/index.html   # 자산 버전, 위 '랜딩' 절
 
 # 2. 80 블록
 sudo cp deploy/nginx/games-karnas-http.conf /etc/nginx/conf.d/
