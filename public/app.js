@@ -5,7 +5,7 @@
  * 랜딩만 영어로 두면 한국어 사용자가 소개조차 읽지 못한다.
  *
  * 계정 생성은 여기에 없다. Godot 클라이언트가 게임 채널의 `register` 로 직접
- * 만든다. 이 페이지는 소개와 내려받기 안내만 한다.
+ * 만든다. 이 페이지는 소개와 플레이 방법 안내만 한다.
  */
 
 'use strict';
@@ -17,12 +17,11 @@ var LOCALES = ['en', 'ko'];
 var STORAGE_KEY = 'karnas.locale';
 
 /**
- * 클라이언트 배포처.
+ * 게임 목록 페이지 주소. 상단 '← noizze games' 링크가 쓴다.
  *
- * 빌드는 디스코드에서 나눈다. 파일을 이 사이트에 올리지 않으므로 받는 사람과
- * 이야기할 자리가 같은 곳에 있다.
+ * 목록 페이지 주소가 바뀌면 여기만 바꾼다.
  */
-var DISCORD_INVITE = 'https://discord.gg/5V87vSUbw';
+var GAMES_HOME = 'https://games.noizze.net/';
 
 var TEXT = window.LANDING_TEXT || {};
 var locale = LOCALES[0];
@@ -86,7 +85,6 @@ function applyLocale(next) {
   });
 
   document.title = text('hero.title');
-  renderDownloads();
 
   var select = document.getElementById('preferredLocale');
   if (select && !select.dataset.touched) {
@@ -99,24 +97,6 @@ function each(selector, visit) {
   for (var i = 0; i < nodes.length; i += 1) {
     visit(nodes[i]);
   }
-}
-
-function renderDownloads() {
-  var host = document.querySelector('[data-downloads]');
-  if (!host) {
-    return;
-  }
-
-  host.textContent = '';
-
-  var link = document.createElement('a');
-  link.className = 'button primary';
-  link.href = DISCORD_INVITE;
-  // 외부로 나가는 링크다. 원래 탭을 조작하지 못하게 막는다
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = text('download.discord');
-  host.appendChild(link);
 }
 
 /**
@@ -165,6 +145,10 @@ function start() {
     button.addEventListener('click', function () {
       applyLocale(button.getAttribute('data-locale'));
     });
+  });
+
+  each('[data-games-home]', function (link) {
+    link.href = GAMES_HOME;
   });
 
   hideMissingShots();

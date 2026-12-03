@@ -1,6 +1,6 @@
 # The Karnas Chronicles: Divided Dominion — 웹사이트
 
-게임을 소개하는 랜딩 사이트와 사이트 전체의 nginx 설정입니다.
+게임을 소개하는 랜딩 사이트, noizze games 게임 목록 페이지(games.noizze.net), 사이트 전체의 nginx 설정입니다.
 
 `karnas-gateway` 저장소에서 분리했습니다. 원본 커밋은 `8becafa` 이며 이력은
 가져오지 않았습니다.
@@ -17,7 +17,9 @@
 
 ```
 ├── public/        랜딩 정적 자산 (index.html, style.css, app.js, text.js, title-logo.png)
+├── public-games/  게임 목록 페이지 games.noizze.net (index.html, style.css, app.js, text.js, fonts/)
 ├── nginx.conf     정적 루트, /play/, /ws·/admin 프록시
+├── deploy/nginx/  games.noizze.net, karnas.noizze.net 운영 server 블록
 └── DEPLOYMENT.md  배포 절차
 ```
 
@@ -36,6 +38,8 @@ JavaScript 입니다.
 ```bash
 python -m http.server 8080 -d public
 # http://localhost:8080
+
+python -m http.server 8081 -d public-games    # 게임 목록 페이지
 ```
 
 `/ws` 프록시는 없으므로 미리보기에서는 게임 접속이 되지 않습니다.

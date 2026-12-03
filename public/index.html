@@ -11,7 +11,10 @@
 <body>
 
 <header class="bar">
-  <span class="brand" data-i18n="brand">The Karnas Chronicles</span>
+  <span class="crumbs">
+    <a class="home" data-games-home data-i18n="nav.home">← noizze games</a>
+    <span class="brand" data-i18n="brand">The Karnas Chronicles</span>
+  </span>
   <nav class="langs" aria-label="Language">
     <button type="button" data-locale="en" lang="en">English</button>
     <button type="button" data-locale="ko" lang="ko">한국어</button>
@@ -36,7 +39,8 @@
     the ruins between them still hold things worth the risk.
   </p>
   <p class="actions">
-    <a class="button primary" href="#download" data-i18n="hero.download">Get the client</a>
+    <a class="button primary" href="/play/" data-i18n="hero.play">Play now</a>
+    <a class="button" href="#download" data-i18n="hero.more">Other ways to play</a>
   </p>
 </section>
 
@@ -96,17 +100,27 @@
 </section>
 
 <section id="download">
-  <h2 data-i18n="download.title">Get the client</h2>
-  <p data-i18n="download.body">
-    Builds are shared on our Discord server. The client is a standalone
-    application — unpack the archive and run it. Come and say hello while you
-    are there.
-  </p>
-  <p class="actions" data-downloads>
-    <a class="button primary" href="https://discord.gg/5V87vSUbw"
-       target="_blank" rel="noopener noreferrer"
-       data-i18n="download.discord">Join the Discord</a>
-  </p>
+  <h2 data-i18n="download.title">Ways to play</h2>
+  <ul class="ways">
+    <li>
+      <a class="button primary" href="/play/" data-i18n="download.web">Play in the browser</a>
+      <span data-i18n="download.web.note">Nothing to install. It opens in this tab.</span>
+    </li>
+    <li>
+      <a class="button" href="https://noizzegame.itch.io/karnas"
+         target="_blank" rel="noopener noreferrer"
+         data-i18n="download.windows">Windows build (itch.io)</a>
+      <span data-i18n="download.windows.note">
+        A development build for testing. Unpack the archive and run it.
+      </span>
+    </li>
+    <li>
+      <a class="button" href="https://discord.gg/5V87vSUbw"
+         target="_blank" rel="noopener noreferrer"
+         data-i18n="download.discord">Join the Discord</a>
+      <span data-i18n="download.discord.note">News, feedback, and a place to say hello.</span>
+    </li>
+  </ul>
 </section>
 
 </main>
