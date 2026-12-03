@@ -46,14 +46,59 @@ setsebool -P httpd_can_network_connect 1
 `/ws` 와 `/admin` 위치에는 `Upgrade`, `Connection` 헤더가 있어야 101 로
 올라갑니다. 그 밖의 경로는 게이트웨이가 404 로 거부합니다.
 
+## games.noizze.net, karnas.noizze.net
+
+| 주소 | 내용 | 웹 루트 | nginx |
+|---|---|---|---|
+| games.noizze.net | 게임 목록 (`public-games/`) | `/var/www/games/` | `deploy/nginx/games.conf` |
+| karnas.noizze.net | 랜딩과 `/play/` | `/var/www/mud/` (mud.noizze.net 과 같음) | `deploy/nginx/karnas.conf` |
+
+80 포트는 두 주소 모두 `deploy/nginx/games-karnas-http.conf` 가 맡습니다. ACME
+확인 경로만 열고 나머지는 443 으로 보냅니다. `/ws`, `/admin` 은 mud.noizze.net 에만
+있습니다. 기존 `conf.d/mud.conf` 는 바꾸지 않습니다.
+
+인증서는 certbot webroot 로 받습니다. 운영 certbot 에는 nginx 플러그인이 없고,
+standalone 은 nginx 를 멈춰야 합니다. 443 블록은 인증서가 없으면 `nginx -t` 를
+통과하지 못하므로 80 블록 → 인증서 → 443 블록 순서로 올립니다.
+
+```bash
+# 1. 정적 파일
+sudo mkdir -p /var/www/games /var/www/letsencrypt
+sudo cp -r public-games/* /var/www/games/
+sudo cp -r public/* /var/www/mud/          # 랜딩. /play/ 는 그대로 둔다
+
+# 2. 80 블록
+sudo cp deploy/nginx/games-karnas-http.conf /etc/nginx/conf.d/
+sudo nginx -t && sudo systemctl reload nginx
+
+# 3. 인증서 (/etc/letsencrypt/live/<도메인>/)
+sudo /usr/local/bin/certbot certonly --webroot -w /var/www/letsencrypt -d games.noizze.net
+sudo /usr/local/bin/certbot certonly --webroot -w /var/www/letsencrypt -d karnas.noizze.net
+
+# 4. 443 블록
+sudo cp deploy/nginx/games.conf deploy/nginx/karnas.conf /etc/nginx/conf.d/
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+확인:
+
+```bash
+curl -sI http://games.noizze.net/ | head -1                 # 301
+curl -sI https://games.noizze.net/ | head -1                # 200
+curl -sI https://karnas.noizze.net/play/ | grep -i cross-origin
+curl -sI https://karnas.noizze.net/play/index.wasm | grep -i content-type   # application/wasm
+```
+
+랜딩 상단의 '← noizze games' 링크 주소는 `public/app.js` 의 `GAMES_HOME` 한 곳에
+있습니다.
+
 ## 클라이언트 배포
 
-데스크톱 빌드는 디스코드에서 나눕니다. 파일을 이 사이트에 올리지 않으므로 nginx
-에 배포용 경로가 없습니다. 랜딩의 다운로드 절은 초대 링크로 안내합니다.
+웹 클라이언트는 `/play/` 에 둡니다(아래 절). Windows 개발 빌드는 itch.io
+(`noizzegame/karnas`)에서, 소식은 디스코드에서 나눕니다. 파일을 이 사이트에 올리지
+않으므로 nginx 에 내려받기 경로가 없습니다.
 
-초대 링크는 `public/app.js` 의 `DISCORD_INVITE` 와 `public/index.html` 의
-다운로드 절 두 곳에 있습니다. 링크가 바뀌면 두 곳을 함께 고칩니다. HTML 쪽은
-JS 가 막힌 환경에서 보이는 자리입니다.
+itch.io 와 디스코드 링크는 `public/index.html` 의 '플레이 방법' 절에 있습니다.
 
 ## 웹 클라이언트
 

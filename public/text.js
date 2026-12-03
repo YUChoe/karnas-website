@@ -16,6 +16,7 @@ window.LANDING_TEXT = {
     ko: '몰락 이후의 카르나스를 배경으로 한 텍스트 기반 멀티플레이 세계. '
       + '기사단은 전쟁에서 졌고 마법사들은 아직 성문을 열지 않았다.'
   },
+  'nav.home': { en: '← noizze games', ko: '← noizze games' },
   'brand': {
     en: 'The Karnas Chronicles',
     ko: '카르나스 연대기'
@@ -42,7 +43,8 @@ window.LANDING_TEXT = {
       '남은 것은 한 곳씩 붙들려 있습니다 — 요새 하나, 항구 하나, 예배당 하나. ' +
       '그 사이의 폐허에는 아직 위험을 무릅쓸 만한 것들이 남아 있습니다.'
   },
-  'hero.download': { en: 'Get the client', ko: '클라이언트 받기' },
+  'hero.play': { en: 'Play now', ko: '지금 플레이' },
+  'hero.more': { en: 'Other ways to play', ko: '다른 플레이 방법' },
 
   'about.title': { en: 'Karnas after the Fall', ko: '몰락 이후의 카르나스' },
   'about.explore.title': { en: 'Hold, then venture', ko: '거점과 폐허' },
@@ -117,19 +119,27 @@ window.LANDING_TEXT = {
     ko: '화면 이미지를 준비하고 있습니다.'
   },
 
-  'download.title': { en: 'Get the client', ko: '클라이언트 받기' },
-  'download.body': {
-    en:
-      'Builds are shared on our Discord server. The client is a standalone ' +
-      'application — unpack the archive and run it. Come and say hello while ' +
-      'you are there.',
-    ko:
-      '빌드는 디스코드에서 나눕니다. 클라이언트는 단독 실행 파일이라 압축을 ' +
-      '풀면 바로 실행됩니다. 오신 김에 인사도 남겨 주세요.'
+  'download.title': { en: 'Ways to play', ko: '플레이 방법' },
+  'download.web': { en: 'Play in the browser', ko: '브라우저에서 플레이' },
+  'download.web.note': {
+    en: 'Nothing to install. It opens in this tab.',
+    ko: '설치할 것이 없습니다. 이 탭에서 열립니다.'
+  },
+  'download.windows': {
+    en: 'Windows build (itch.io)',
+    ko: 'Windows 빌드 (itch.io)'
+  },
+  'download.windows.note': {
+    en: 'A development build for testing. Unpack the archive and run it.',
+    ko: '시험용 개발 빌드입니다. 압축을 풀고 실행합니다.'
   },
   'download.discord': {
     en: 'Join the Discord',
     ko: '디스코드 참여하기'
+  },
+  'download.discord.note': {
+    en: 'News, feedback, and a place to say hello.',
+    ko: '소식과 의견, 그리고 인사를 나누는 곳입니다.'
   },
 
 

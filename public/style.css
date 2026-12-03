@@ -83,6 +83,24 @@ footer.bar {
   color: var(--accent);
 }
 
+/* 게임 목록(games.noizze.net)으로 돌아가는 작은 링크 */
+.crumbs {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.home {
+  color: var(--ink-dim);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.home:hover {
+  color: var(--accent);
+}
+
 .langs button {
   background: transparent;
   border: 1px solid var(--line);
@@ -156,6 +174,31 @@ section {
 .button.primary {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* 플레이 방법. 버튼 폭을 맞춰 설명이 한 줄로 늘어서게 한다 */
+.ways {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ways li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+
+.ways .button {
+  min-width: 15rem;
+  text-align: center;
+}
+
+.ways span {
+  color: var(--ink-dim);
 }
 
 .cards {
