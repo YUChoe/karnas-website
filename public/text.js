@@ -4,6 +4,11 @@
  * 로직과 나누어 두는 것은 게임 클라이언트와 같은 방식이다. 문구를 고치는 일과
  * 동작을 고치는 일이 서로 섞이지 않는다.
  *
+ * 내용은 MVP 범위(기획 위키 plan.mvp-scope)와 서버 docs/world/WorldView.md 에
+ * 있는 것만 쓴다. 아직 없는 기능은 있다고 쓰지 않는다. 첫 장 결말의 실마리는
+ * 스포일러라 쓰지 않는다. 고유명사 영어 표기는 서버 번역(Greyhaven, Ash
+ * Knights, Archmage)을 따른다.
+ *
  * 영어는 영국 철자를 쓴다.
  */
 
@@ -11,10 +16,10 @@
 
 window.LANDING_TEXT = {
   'meta.description': {
-    en: 'A text-based multiplayer world set on Karnas after the Fall, where the '
-      + 'knights lost their war and the mages have not opened their gates.',
-    ko: '몰락 이후의 카르나스를 배경으로 한 텍스트 기반 멀티플레이 세계. '
-      + '기사단은 전쟁에서 졌고 마법사들은 아직 성문을 열지 않았다.'
+    en: 'A text-based multiplayer game set in what is left of the kingdom of '
+      + 'Karnas after its war with the mages.',
+    ko: '마법사들과의 전쟁에서 무너진 카르나스 왕국을 배경으로 한 텍스트 기반 '
+      + '멀티플레이 게임.'
   },
   'nav.home': { en: '← noizze games', ko: '← noizze games' },
   'brand': {
@@ -26,95 +31,98 @@ window.LANDING_TEXT = {
     ko: '카르나스 연대기: 분할된 지배권'
   },
   'hero.tagline': {
-    en: 'The knights lost the war. The mages will not open their gates. '
-      + 'What is left of Karnas belongs to whoever can hold it.',
-    ko: '기사단은 전쟁에서 졌습니다. 마법사들은 성문을 열지 않습니다. '
-      + '남은 카르나스는 지킬 수 있는 자의 것입니다.'
+    en: 'The kingdom of Karnas has fallen. The royal house has retreated to the '
+      + 'fortress at Greyhaven, and you start again inside its walls.',
+    ko: '카르나스 왕국은 무너졌습니다. 왕실은 잿빛 항구 요새로 물러났고, 당신은 '
+      + '그 성벽 안에서 다시 시작합니다.'
   },
   'hero.lede': {
     en:
-      "Two years of war ended in the knights' defeat, and the golden empire " +
-      'burned with it. A few years on, the roads are ash and the fields are ' +
-      'grey. What survives is held one place at a time — a fortress, a port, ' +
-      'a chapel — and the ruins between them still hold things worth the risk.',
+      'The mages, led by the Archmage, won the war. Everyone knows that much. ' +
+      'What nobody remembers clearly is their own past: where they came from, ' +
+      'or how they lived before. You are no different.',
     ko:
-      '2년의 전쟁은 기사단의 패배로 끝났고, 황금 제국도 그 불길에 함께 ' +
-      '무너졌습니다. 몇 해가 지난 지금 길에는 재가 깔리고 밭은 잿빛입니다. ' +
-      '남은 것은 한 곳씩 붙들려 있습니다 — 요새 하나, 항구 하나, 예배당 하나. ' +
-      '그 사이의 폐허에는 아직 위험을 무릅쓸 만한 것들이 남아 있습니다.'
+      '전쟁은 대마법사가 이끄는 마법사들의 승리로 끝났습니다. 여기까지는 누구나 ' +
+      '압니다. 하지만 자기가 어디서 왔고 전에는 어떻게 살았는지 또렷이 기억하는 ' +
+      '사람은 없습니다. 당신도 그렇습니다.'
   },
 
-  'about.title': { en: 'Karnas after the Fall', ko: '몰락 이후의 카르나스' },
-  'about.explore.title': { en: 'Hold, then venture', ko: '거점과 폐허' },
-  'about.explore.body': {
+  'about.title': { en: 'Chapter one: Greyhaven', ko: '첫 장: 잿빛 항구 요새' },
+  'about.knights.title': { en: 'The Ash Knights', ko: '잿빛 기사단' },
+  'about.knights.body': {
     en:
-      'Fort Duskfall keeps its discipline, Greyhaven Port keeps its traffic, ' +
-      'and the wasteland between them keeps everything else. You gather what ' +
-      'you need in a settlement, then walk out into the ruins.',
+      'You came to the fortress as a refugee and now serve with the Ash ' +
+      'Knights. Once Brother Marcus at the church has shown you the basics, ' +
+      'you are free to go anywhere in or around the fortress.',
     ko:
-      '황혼의 요새는 규율을 지키고 잿빛 항구는 뱃길을 지킵니다. 그 사이의 ' +
-      '황무지가 나머지 전부를 갖고 있습니다. 거점에서 필요한 것을 갖춘 뒤 ' +
-      '폐허로 걸어 나가는 것이 이 세계의 하루입니다.'
+      '당신은 요새로 들어온 난민이었고, 지금은 잿빛 기사단 소속입니다. 교회의 ' +
+      '마르쿠스 수도사에게 기본을 배우고 나면 요새 안팎 어디든 갈 수 있습니다.'
   },
-  'about.talk.title': { en: 'The ones who stayed', ko: '남은 사람들' },
-  'about.talk.body': {
+  'about.walls.title': { en: 'Outside the walls', ko: '성벽 밖' },
+  'about.walls.body': {
     en:
-      'Soldiers who came back, refugees who did not choose to be here, a monk ' +
-      'keeping a chapel lit. Each of them tells the war differently. Some ' +
-      'will sell you what they can spare; some want something in return.',
+      'Past the west gate there is a rubbish pit, and further west a village ' +
+      'that has been ordered to leave. The stories of the first chapter can be ' +
+      'taken in any order. Finish some of them and its last part opens.',
     ko:
-      '돌아온 병사, 원해서 온 것이 아닌 난민, 예배당의 불을 지키는 수사. ' +
-      '저마다 전쟁을 다르게 이야기합니다. 여분을 팔기도 하고 대가를 ' +
-      '요구하기도 합니다.'
+      '서문 밖에는 쓰레기장이 있고, 더 서쪽에는 이주 명령을 받은 마을이 있습니다. ' +
+      '첫 장의 이야기들은 순서 없이 해도 됩니다. 그중 몇 개를 마치면 마지막 ' +
+      '이야기가 열립니다.'
   },
-  'about.fight.title': { en: 'What the war left', ko: '전쟁이 남긴 것' },
-  'about.fight.body': {
+  'about.trade.title': { en: 'Traders and gear', ko: '상인과 물건' },
+  'about.trade.body': {
     en:
-      'Combat is turn-based and honest about its numbers, and the factions ' +
-      'remember whom you stood beside. One rule is not negotiable: go near ' +
-      "the mages' castles and nothing comes back.",
+      'The traders in the fortress sell gear and potions. Every item has a ' +
+      'quality grade, and anything you no longer need can be sold back.',
     ko:
-      '전투는 턴 방식이고 수치를 숨기지 않습니다. 세력들은 당신이 누구 편에 ' +
-      '섰는지 기억합니다. 다만 흥정이 통하지 않는 규칙이 하나 있습니다. ' +
-      '마법사의 성 근처로 가면 아무도 돌아오지 못합니다.'
+      '요새의 상인들은 장비와 물약을 팝니다. 물건마다 품질 등급이 있고, 쓰지 ' +
+      '않는 물건은 상인에게 되팔 수 있습니다.'
   },
   'about.language': {
     en:
-      'The game is playable in English and Korean. Your choice of language ' +
-      'changes every description, name and line of dialogue.',
+      'Each room is shown as a 9 by 9 isometric grid. You can play in English ' +
+      'or Korean, and when you log back in you carry on where you left off.',
     ko:
-      '게임은 영어와 한국어로 할 수 있습니다. 선택한 언어에 따라 설명과 이름, ' +
-      '대사가 모두 바뀝니다.'
+      '방 하나는 9x9 칸의 아이소메트릭 화면으로 보입니다. 게임은 영어와 한국어로 ' +
+      '할 수 있고, 다시 접속하면 하던 곳에서 이어집니다.'
+  },
+  'about.price': {
+    en:
+      'The whole story is free. The only things for sale will be cosmetic ' +
+      'skins, and those are not ready yet.',
+    ko:
+      '이야기는 모두 무료입니다. 파는 것은 겉모습을 바꾸는 치장뿐이고, 그것도 ' +
+      '아직 준비 중입니다.'
   },
 
   'shots.title': { en: 'Screenshots', ko: '화면' },
   'shots.town': {
-    en: 'The town square, with the people who kept it.',
-    ko: '마을 광장과 그곳을 지킨 사람들.'
+    en: 'The square inside the fortress.',
+    ko: '요새 안 광장.'
   },
   'shots.town.alt': {
-    en: 'The game client showing a town square and the people in it',
-    ko: '마을 광장과 그 안의 인물을 보여 주는 게임 화면'
+    en: 'The game client showing the square inside the fortress',
+    ko: '요새 안 광장을 보여 주는 게임 화면'
   },
   'shots.dialogue': {
-    en: 'A conversation, and what it costs.',
-    ko: '대화, 그리고 그 대가.'
+    en: 'Talking to someone in the fortress.',
+    ko: '요새 사람과 나누는 대화.'
   },
   'shots.dialogue.alt': {
-    en: 'A dialogue with an NPC and a list of replies',
+    en: 'A conversation with an NPC and a list of replies',
     ko: 'NPC 와의 대화와 선택지 목록'
   },
   'shots.combat': {
-    en: 'A fight you may not win.',
-    ko: '이기지 못할 수도 있는 싸움.'
+    en: 'A fight.',
+    ko: '전투.'
   },
   'shots.combat.alt': {
     en: 'A turn-based fight showing health and the turn order',
     ko: '체력과 턴 순서를 보여 주는 턴 방식 전투'
   },
   'shots.pending': {
-    en: 'Screenshots are being prepared.',
-    ko: '화면 이미지를 준비하고 있습니다.'
+    en: 'Screenshots are not ready yet.',
+    ko: '화면 이미지는 아직 준비 중입니다.'
   },
 
   'download.title': { en: 'Ways to play', ko: '플레이 방법' },
@@ -123,21 +131,20 @@ window.LANDING_TEXT = {
     ko: 'Windows 빌드 (itch.io)'
   },
   'download.windows.note': {
-    en: 'A development build for testing. Unpack the archive and run it.',
-    ko: '시험용 개발 빌드입니다. 압축을 풀고 실행합니다.'
+    en: 'A test build from development. Unzip it and run it.',
+    ko: '개발 중인 시험용 빌드입니다. 압축을 풀고 실행하면 됩니다.'
   },
   'download.discord': {
     en: 'Join the Discord',
     ko: '디스코드 참여하기'
   },
   'download.discord.note': {
-    en: 'News, feedback, and a place to say hello.',
-    ko: '소식과 의견, 그리고 인사를 나누는 곳입니다.'
+    en: 'We post development news there and read what players tell us.',
+    ko: '개발 소식을 올리고 플레이어 의견을 받는 곳입니다.'
   },
 
-
   'footer.note': {
-    en: 'A text-based world, played in your own words.',
-    ko: '읽고 쓰는 세계.'
+    en: 'A game you play in text.',
+    ko: '글로 하는 게임.'
   }
 };
