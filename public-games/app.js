@@ -16,12 +16,33 @@ var STORAGE_KEY = 'noizze.locale';
 var TEXT = window.LANDING_TEXT || {};
 var locale = LOCALES[0];
 
+/**
+ * 키의 문구. text.js 에 없는 키는 null 이다.
+ *
+ * 브라우저 캐시 때문에 index.html 과 text.js 의 판이 어긋날 수 있다. 그때 키
+ * 이름을 화면에 내지 않고 index.html 의 기본 문구를 그대로 둔다.
+ */
 function text(key) {
   var entry = TEXT[key];
   if (!entry) {
-    return key;
+    return null;
   }
-  return entry[locale] || entry[LOCALES[0]];
+  return entry[locale] || entry[LOCALES[0]] || null;
+}
+
+/** 문구가 있을 때만 바꾼다. 없으면 지금 값(index.html 기본 문구)을 둔다. */
+function setText(node, key) {
+  var value = text(key);
+  if (value !== null) {
+    node.textContent = value;
+  }
+}
+
+function setAttr(node, name, key) {
+  var value = text(key);
+  if (value !== null) {
+    node.setAttribute(name, value);
+  }
 }
 
 function initialLocale() {
@@ -65,10 +86,10 @@ function applyLocale(next) {
   }
 
   each('[data-i18n]', function (node) {
-    node.textContent = text(node.getAttribute('data-i18n'));
+    setText(node, node.getAttribute('data-i18n'));
   });
   each('[data-i18n-content]', function (node) {
-    node.setAttribute('content', text(node.getAttribute('data-i18n-content')));
+    setAttr(node, 'content', node.getAttribute('data-i18n-content'));
   });
   each('.langs button', function (button) {
     button.setAttribute(
