@@ -141,11 +141,6 @@ section {
   height: auto;
 }
 
-.tagline {
-  color: var(--accent);
-  font-size: 1.2rem;
-}
-
 .lede {
   max-width: 44rem;
 }

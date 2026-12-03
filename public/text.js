@@ -30,12 +30,6 @@ window.LANDING_TEXT = {
     en: 'The Karnas Chronicles: Divided Dominion',
     ko: '카르나스 연대기: 분할된 지배권'
   },
-  'hero.tagline': {
-    en: 'The kingdom of Karnas has fallen. The royal house has retreated to the '
-      + 'fortress at Greyhaven, and you start again inside its walls.',
-    ko: '카르나스 왕국은 무너졌습니다. 왕실은 잿빛 항구 요새로 물러났고, 당신은 '
-      + '그 성벽 안에서 다시 시작합니다.'
-  },
   'hero.lede': {
     en:
       'The mages, led by the Archmage, won the war. Everyone knows that much. ' +
