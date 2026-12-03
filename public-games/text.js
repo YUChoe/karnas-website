@@ -19,9 +19,9 @@ window.LANDING_TEXT = {
     ko: '카르나스 연대기'
   },
   'karnas.summary': {
-    en: 'A text-based multiplayer world set on Karnas after the Fall, where the '
-      + 'knights lost their war and the mages have not opened their gates.',
-    ko: '몰락 이후의 카르나스를 배경으로 한 텍스트 기반 멀티플레이 세계. '
-      + '기사단은 전쟁에서 졌고 마법사들은 아직 성문을 열지 않았다.'
+    en: 'A text-based multiplayer game set in what is left of the kingdom of '
+      + 'Karnas after its war with the mages.',
+    ko: '마법사들과의 전쟁에서 무너진 카르나스 왕국을 배경으로 한 텍스트 기반 '
+      + '멀티플레이 게임.'
   }
 };
