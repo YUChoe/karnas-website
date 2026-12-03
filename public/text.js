@@ -43,8 +43,6 @@ window.LANDING_TEXT = {
       '남은 것은 한 곳씩 붙들려 있습니다 — 요새 하나, 항구 하나, 예배당 하나. ' +
       '그 사이의 폐허에는 아직 위험을 무릅쓸 만한 것들이 남아 있습니다.'
   },
-  'hero.play': { en: 'Play now', ko: '지금 플레이' },
-  'hero.more': { en: 'Other ways to play', ko: '다른 플레이 방법' },
 
   'about.title': { en: 'Karnas after the Fall', ko: '몰락 이후의 카르나스' },
   'about.explore.title': { en: 'Hold, then venture', ko: '거점과 폐허' },
@@ -120,11 +118,6 @@ window.LANDING_TEXT = {
   },
 
   'download.title': { en: 'Ways to play', ko: '플레이 방법' },
-  'download.web': { en: 'Play in the browser', ko: '브라우저에서 플레이' },
-  'download.web.note': {
-    en: 'Nothing to install. It opens in this tab.',
-    ko: '설치할 것이 없습니다. 이 탭에서 열립니다.'
-  },
   'download.windows': {
     en: 'Windows build (itch.io)',
     ko: 'Windows 빌드 (itch.io)'

@@ -94,7 +94,8 @@ curl -sI https://karnas.noizze.net/play/index.wasm | grep -i content-type   # ap
 
 ## 클라이언트 배포
 
-웹 클라이언트는 `/play/` 에 둡니다(아래 절). Windows 개발 빌드는 itch.io
+웹 클라이언트는 `/play/` 에 둡니다(아래 절). 랜딩은 `/play/` 로 안내하지 않습니다
+(owner 결정 2026-12-03). Windows 개발 빌드는 itch.io
 (`noizzegame/karnas`)에서, 소식은 디스코드에서 나눕니다. 파일을 이 사이트에 올리지
 않으므로 nginx 에 내려받기 경로가 없습니다.
 
