@@ -8,6 +8,8 @@
 ```
 브라우저 ─┬→ nginx ─┬→ /            정적 랜딩 (이 저장소의 public/)
           │         ├→ /play/       웹 클라이언트 (Godot 저장소의 build/web/)
+          │         ├→ /account/    계정 페이지 (이 저장소의 public/account/)
+          │         ├→ /api/        웹 서비스 :8402 (karnas-server, 계정 인증)
           │         ├→ /ws          게이트웨이 :3000 → MUD :4000
           │         └→ /admin       게이트웨이 :3000 → MUD :4001
           │
@@ -66,7 +68,7 @@ setsebool -P httpd_can_network_connect 1
 | 주소 | 내용 | 웹 루트 | nginx |
 |---|---|---|---|
 | games.noizze.net | 게임 목록 (`public-games/`) | `/var/www/games/` | `deploy/nginx/games.conf` |
-| karnas.noizze.net | 랜딩과 `/play/` | `/var/www/mud/` (mud.noizze.net 과 같음) | `deploy/nginx/karnas.conf` |
+| karnas.noizze.net | 랜딩, `/play/`, `/account/`, `/api/` | `/var/www/mud/` (mud.noizze.net 과 같음) | `deploy/nginx/karnas.conf` |
 
 80 포트는 두 주소 모두 `deploy/nginx/games-karnas-http.conf` 가 맡습니다. ACME
 확인 경로만 열고 나머지는 443 으로 보냅니다. `/ws`, `/admin` 은 mud.noizze.net 에만
@@ -107,6 +109,27 @@ curl -sI https://karnas.noizze.net/play/index.wasm | grep -i content-type   # ap
 
 랜딩 상단의 '← noizze games' 링크 주소는 `public/app.js` 의 `GAMES_HOME` 한 곳에
 있습니다.
+
+## 계정 페이지와 웹 서비스
+
+`/account/` 는 게임 계정으로 웹에 로그인해 2단계 인증(TOTP)을 켜고 비밀번호를 바꾸는
+정적 페이지입니다. 같은 출처의 `/api/` 를 부르고, nginx 가 그것을 웹 서비스로 넘깁니다.
+웹 서비스는 `karnas-server` 의 별도 진입점이며 기동과 비밀값 설정은 그 저장소의
+`README.Docker.md` '웹 서비스' 절을 봅니다. 웹 서비스가 꺼져 있어도 게임 접속은 됩니다.
+
+- 정적 파일은 랜딩과 같이 올립니다(`public/*` 에 `account/` 가 들어 있다).
+  `account/index.html` 의 `?v=1` 도 위 '자산 버전' 절처럼 바꿉니다.
+- QR 은 `public/account/vendor/qrcode-1.4.4.js`(qrcode-generator, MIT)로 그립니다.
+  CDN 을 쓰지 않습니다.
+- 세션 쿠키는 `__Host-` 접두의 `Secure` 쿠키라 https 에서만 붙습니다.
+- 웹 서비스는 상태를 바꾸는 요청의 `Origin` 을 `WEB_ORIGIN`(기본
+  `https://karnas.noizze.net`)과 비교합니다. 주소가 바뀌면 그 값도 바꿉니다.
+
+```bash
+sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/account/index.html
+curl -s https://karnas.noizze.net/api/health          # {"ok": true, ...}
+curl -sI https://karnas.noizze.net/account/ | grep -i content-security-policy
+```
 
 ## 클라이언트 배포
 
@@ -170,5 +193,7 @@ npx wscat -c wss://<도메인>/ws    # welcome 이 오면 게이트웨이까지 
 
 ## 보안
 
-1. 게이트웨이 포트(3000)와 MUD 어드민 포트(4001)를 외부에 노출하지 않습니다.
+1. 게이트웨이 포트(3000), MUD 어드민 포트(4001), 웹 서비스 포트(8402)를 외부에
+   노출하지 않습니다. 웹 서비스는 nginx 가 넣는 `X-Real-IP` 를 믿으므로 nginx 를
+   거치지 않고 닿으면 안 됩니다.
 2. TLS 를 nginx 에서 종단합니다. 클라이언트는 `wss://` 로 붙습니다.

@@ -1,0 +1,135 @@
+/*
+ * 계정 페이지 스타일. 랜딩의 /style.css 위에 폼과 상태 표만 더한다.
+ */
+
+.account {
+  max-width: 34rem;
+}
+
+.account section {
+  margin: 2.5rem 0;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+label span {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.message {
+  margin: 1.5rem 0 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.message.error {
+  border-color: #a5523f;
+}
+
+.notice {
+  padding: 0.7rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.facts dt {
+  color: var(--ink-dim);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.steps {
+  padding-left: 1.3rem;
+}
+
+.qr {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 1rem;
+  image-rendering: pixelated;
+}
+
+.key,
+.codes {
+  font-family: 'Consolas', 'Menlo', monospace;
+}
+
+.key {
+  word-break: break-all;
+}
+
+.codes {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 0.4rem 2rem;
+  padding: 1rem 1.2rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+@media (max-width: 32rem) {
+  .codes {
+    grid-template-columns: max-content;
+  }
+}

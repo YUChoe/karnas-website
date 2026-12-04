@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Account · The Karnas Chronicles</title>
+<link rel="stylesheet" href="/style.css?v=1">
+<link rel="stylesheet" href="/account/account.css?v=1">
+</head>
+<body>
+
+<header class="bar">
+  <span class="crumbs">
+    <a class="home" href="/" data-i18n="nav.back">← The Karnas Chronicles</a>
+    <span class="brand" data-i18n="title">Account</span>
+  </span>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-locale="en" lang="en">English</button>
+    <button type="button" data-locale="ko" lang="ko">한국어</button>
+  </nav>
+</header>
+
+<main class="account">
+
+<p class="message" role="alert" hidden data-message></p>
+
+<section data-view="loading">
+  <p class="note" data-i18n="loading">Loading…</p>
+</section>
+
+<section data-view="login" hidden>
+  <h1 data-i18n="login.title">Log in</h1>
+  <p class="note" data-i18n="login.note">Use the same username and password as in the game. New accounts are made in the game.</p>
+  <form data-form="login" autocomplete="on">
+    <label><span data-i18n="field.username">Username</span>
+      <input name="username" autocomplete="username" required maxlength="64"></label>
+    <label><span data-i18n="field.password">Password</span>
+      <input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+    <button class="button primary" type="submit" data-i18n="login.submit">Log in</button>
+  </form>
+</section>
+
+<section data-view="mfa" hidden>
+  <h1 data-i18n="mfa.title">Two-step check</h1>
+  <form data-form="mfa" data-mode="code">
+    <label data-when="code"><span data-i18n="mfa.code">Code from your authenticator app</span>
+      <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*"></label>
+    <label data-when="recovery" hidden><span data-i18n="mfa.recovery">Recovery code</span>
+      <input name="recovery_code" autocomplete="off" maxlength="16"></label>
+    <button class="button primary" type="submit" data-i18n="mfa.submit">Continue</button>
+    <button class="link" type="button" data-action="toggle-recovery" data-i18n="mfa.use_recovery">Use a recovery code instead</button>
+  </form>
+</section>
+
+<section data-view="home" hidden>
+  <h1 data-name>Account</h1>
+  <dl class="facts">
+    <dt data-i18n="home.username">Username</dt><dd data-field="username"></dd>
+    <dt data-i18n="home.mfa">Two-step login</dt><dd data-field="mfa"></dd>
+    <dt data-i18n="home.recovery_left" data-if="mfa">Recovery codes left</dt><dd data-field="recovery_left" data-if="mfa"></dd>
+    <dt data-i18n="home.market_hold" data-if="hold">Market hold until</dt><dd data-field="market_hold" data-if="hold"></dd>
+  </dl>
+  <p class="notice" data-if="must_change" data-i18n="home.must_change">Please change your password before doing anything else.</p>
+  <p class="notice" data-if="resetup" data-i18n="home.resetup">You logged in with a recovery code. Set up two-step login again with your app.</p>
+  <p class="notice" data-if="no_mfa" data-i18n="home.no_mfa">Two-step login is off. The market will need it.</p>
+  <div class="actions-row">
+    <button class="button primary" type="button" data-action="setup" data-if="can_setup" data-i18n="action.setup">Set up two-step login</button>
+    <button class="button" type="button" data-action="password" data-i18n="action.password">Change password</button>
+    <button class="button" type="button" data-action="codes" data-if="can_codes" data-i18n="action.codes">New recovery codes</button>
+    <button class="button" type="button" data-action="disable" data-if="mfa" data-i18n="action.disable">Turn off two-step login</button>
+  </div>
+  <div class="actions-row">
+    <button class="link" type="button" data-action="logout" data-i18n="action.logout">Log out</button>
+    <button class="link" type="button" data-action="logout-all" data-i18n="action.logout_all">Log out on every device</button>
+  </div>
+</section>
+
+<section data-view="setup" hidden>
+  <h1 data-i18n="setup.title">Set up two-step login</h1>
+  <ol class="steps">
+    <li data-i18n="setup.step1">Open an authenticator app such as Authy or Google Authenticator and add an account.</li>
+    <li data-i18n="setup.step2">Scan this code, or type in the key below.</li>
+  </ol>
+  <canvas class="qr" width="200" height="200" data-qr aria-label="QR code"></canvas>
+  <p><span data-i18n="setup.key">Key</span>: <code class="key" data-secret></code></p>
+  <form data-form="activate">
+    <label><span data-i18n="setup.step3">Enter the 6-digit code the app shows</span>
+      <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+    <button class="button primary" type="submit" data-i18n="setup.submit">Turn on</button>
+    <button class="link" type="button" data-action="home" data-i18n="action.cancel">Cancel</button>
+  </form>
+</section>
+
+<section data-view="codes" hidden>
+  <h1 data-i18n="codes.title">Recovery codes</h1>
+  <p data-i18n="codes.note">Each code works once, if you lose your phone. They are shown only now. Keep them somewhere safe, away from your phone.</p>
+  <ul class="codes" data-codes></ul>
+  <button class="button primary" type="button" data-action="home" data-i18n="codes.done">I have saved them</button>
+</section>
+
+<section data-view="codes-confirm" hidden>
+  <h1 data-i18n="codes.new_title">New recovery codes</h1>
+  <p class="note" data-i18n="codes.new_note">Your old codes stop working.</p>
+  <form data-form="codes">
+    <label><span data-i18n="mfa.code">Code from your authenticator app</span>
+      <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+    <button class="button primary" type="submit" data-i18n="codes.submit">Make new codes</button>
+    <button class="link" type="button" data-action="home" data-i18n="action.cancel">Cancel</button>
+  </form>
+</section>
+
+<section data-view="password" hidden>
+  <h1 data-i18n="password.title">Change password</h1>
+  <p class="note" data-i18n="password.note">At least 8 characters. The game uses the new password from the next login, and anyone logged in to the game with this account is logged out.</p>
+  <form data-form="password">
+    <label><span data-i18n="password.current">Current password</span>
+      <input name="current" type="password" autocomplete="current-password" required maxlength="1024"></label>
+    <label><span data-i18n="password.new">New password</span>
+      <input name="new" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+    <label><span data-i18n="password.confirm">New password again</span>
+      <input name="confirm" type="password" autocomplete="new-password" required maxlength="72"></label>
+    <label data-if="mfa"><span data-i18n="mfa.code">Code from your authenticator app</span>
+      <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+    <button class="button primary" type="submit" data-i18n="password.submit">Change password</button>
+    <button class="link" type="button" data-action="home" data-i18n="action.cancel">Cancel</button>
+  </form>
+</section>
+
+<section data-view="disable" hidden>
+  <h1 data-i18n="disable.title">Turn off two-step login</h1>
+  <p class="note" data-i18n="disable.note">Without it you cannot use the market.</p>
+  <form data-form="disable">
+    <label><span data-i18n="field.password">Password</span>
+      <input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+    <label><span data-i18n="mfa.code">Code from your authenticator app</span>
+      <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+    <button class="button primary" type="submit" data-i18n="disable.submit">Turn off</button>
+    <button class="link" type="button" data-action="home" data-i18n="action.cancel">Cancel</button>
+  </form>
+</section>
+
+</main>
+
+<footer class="bar">
+  <span data-i18n="footer.lost">Lost your password or your phone? Ask on Discord and an admin will check it is you.</span>
+</footer>
+
+<script src="/account/vendor/qrcode-1.4.4.js"></script>
+<script src="/account/text.js?v=1"></script>
+<script src="/account/account.js?v=1"></script>
+</body>
+</html>
