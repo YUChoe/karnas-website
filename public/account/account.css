@@ -133,3 +133,29 @@ button:disabled {
     grid-template-columns: max-content;
   }
 }
+
+/* 지갑 칸(wallet) */
+.packs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+.box {
+  padding: 1rem 1.2rem;
+  margin: 0 0 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+table.list {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+}
+
+table.list td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}

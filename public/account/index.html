@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Account · The Karnas Chronicles</title>
 <link rel="stylesheet" href="/style.css?v=1">
-<link rel="stylesheet" href="/account/account.css?v=1">
+<link rel="stylesheet" href="/account/account.css?v=2">
 </head>
 <body>
 
@@ -66,6 +66,7 @@
   <p class="notice" data-if="no_mfa" data-i18n="home.no_mfa">Two-step login is off. The market will need it.</p>
   <div class="actions-row">
     <button class="button primary" type="button" data-action="setup" data-if="can_setup" data-i18n="action.setup">Set up two-step login</button>
+    <button class="button" type="button" data-action="wallet" data-i18n="action.wallet">Wallet</button>
     <button class="button" type="button" data-action="password" data-i18n="action.password">Change password</button>
     <button class="button" type="button" data-action="codes" data-if="can_codes" data-i18n="action.codes">New recovery codes</button>
     <button class="button" type="button" data-action="disable" data-if="mfa" data-i18n="action.disable">Turn off two-step login</button>
@@ -140,6 +141,34 @@
   </form>
 </section>
 
+<section data-view="wallet" hidden>
+  <h1 data-i18n="wallet.title">Wallet</h1>
+  <p class="notice" data-wallet-test hidden data-i18n="wallet.test_mode">Test payments: no real money moves.</p>
+  <p class="notice" data-wallet-order hidden></p>
+  <dl class="facts" data-wallet-balance></dl>
+  <p class="notice" data-wallet-debt hidden></p>
+  <h2 data-i18n="wallet.packs">Top up</h2>
+  <div class="packs" data-wallet-packs></div>
+  <div class="box" data-wallet-checkout hidden>
+    <h2 data-i18n="wallet.checkout.title">Before you pay</h2>
+    <dl class="facts" data-wallet-checkout-facts></dl>
+    <ul class="steps">
+      <li data-i18n="wallet.checkout.tax">Prices include VAT where it applies. (Placeholder until sales start.)</li>
+      <li data-i18n="wallet.checkout.refund">You can get a refund within 14 days if you have not used any of it. (Placeholder until sales start.)</li>
+      <li data-i18n="wallet.checkout.no_cash">The currency cannot be cashed out, sent to other players or turned into silver.</li>
+      <li data-i18n="wallet.checkout.terms">Terms and privacy policy: to be published before sales start.</li>
+    </ul>
+    <p class="notice" data-wallet-checkout-debt hidden></p>
+    <button class="button primary" type="button" data-action="wallet-pay" data-i18n="wallet.checkout.continue">Continue to payment</button>
+    <button class="link" type="button" data-action="wallet-cancel" data-i18n="action.cancel">Cancel</button>
+  </div>
+  <h2 data-i18n="wallet.history">History</h2>
+  <div data-wallet-history></div>
+  <h2 data-i18n="wallet.orders">Orders</h2>
+  <div data-wallet-orders></div>
+  <button class="link" type="button" data-action="home" data-i18n="wallet.back">Back to account</button>
+</section>
+
 </main>
 
 <footer class="bar">
@@ -148,6 +177,7 @@
 
 <script src="/account/vendor/qrcode-1.4.4.js"></script>
 <script src="/account/text.js?v=1"></script>
-<script src="/account/account.js?v=1"></script>
+<script src="/account/account.js?v=2"></script>
+<script src="/account/wallet.js?v=1"></script>
 </body>
 </html>
