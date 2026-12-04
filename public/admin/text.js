@@ -11,6 +11,10 @@ window.ADMIN_TEXT = {
   'empty': { en: 'Nothing to show.', ko: '보일 것이 없습니다.' },
   'done': { en: 'Done.', ko: '처리했습니다.' },
   'later': { en: '(arrives with the wallet / market)', ko: '(지갑·경매장과 함께 나옵니다)' },
+  'presence.unconfirmed': {
+    en: '(The game server did not answer the online check, so this went ahead as if the player were offline. The audit log notes it.)',
+    ko: '(게임 서버가 접속 확인에 답하지 않아 접속 중이 아닌 것으로 보고 진행했습니다. 감사 기록에 남습니다.)'
+  },
   'pending.game': { en: 'Sending to the game server…', ko: '게임 서버에 보내는 중…' },
 
   'tab.dashboard': { en: 'Dashboard', ko: '대시보드' },

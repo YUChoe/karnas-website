@@ -105,7 +105,12 @@ var Admin = (function () {
   /* 결과를 보여 주고 성공 여부를 돌려준다. 504 면 게임 서버를 확인하라고 적는다 */
   function report(result, okKey) {
     if (result.status >= 200 && result.status < 300) {
-      message(okKey ? text(okKey) || okKey : text('done'), false);
+      var done = okKey ? text(okKey) || okKey : text('done');
+      // 게임 서버가 접속 확인에 답하지 않아 접속 아님으로 보고 진행했다(감사에 남는다)
+      if (result.body && result.body.presence === 'unconfirmed') {
+        done += ' ' + text('presence.unconfirmed');
+      }
+      message(done, false);
       return true;
     }
     message(errorText(result), true);
