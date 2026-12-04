@@ -108,6 +108,9 @@ function show(view) {
   each('[data-view]', function (section) {
     section.hidden = section.getAttribute('data-view') !== view;
   });
+  if (view === 'wallet' && window.AccountWallet) {
+    window.AccountWallet.open();
+  }
   var first = document.querySelector('[data-view="' + view + '"] input:not([hidden])');
   if (first && first.offsetParent !== null) {
     first.focus();
@@ -203,12 +206,17 @@ function loadMe(view, stay) {
   });
 }
 
+/* 게임의 "웹에서 충전" 버튼과 결제 뒤 돌아오는 주소는 #wallet 이다 */
+function landingView() {
+  return window.location.hash.indexOf('#wallet') === 0 ? 'wallet' : 'home';
+}
+
 function afterStep(next) {
   if (next === 'mfa') {
     show('mfa');
     return;
   }
-  loadMe(next === 'change_password' ? 'password' : 'home');
+  loadMe(next === 'change_password' ? 'password' : landingView());
 }
 
 function drawQr(uri) {
@@ -397,7 +405,7 @@ function start() {
     });
   });
   applyLocale(initialLocale());
-  loadMe('home');
+  loadMe(landingView());
 }
 
 if (document.readyState === 'loading') {

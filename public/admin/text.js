@@ -23,6 +23,7 @@ window.ADMIN_TEXT = {
   'tab.map': { en: 'Map', ko: '맵' },
   'tab.actions': { en: 'Actions', ko: '액션' },
   'tab.audit': { en: 'Audit', ko: '감사' },
+  'tab.wallet': { en: 'Wallet', ko: '지갑' },
 
   'denied.title': { en: 'Administrator sign-in needed', ko: '관리자 로그인이 필요합니다' },
   'denied.note': {
@@ -160,5 +161,37 @@ window.ADMIN_TEXT = {
   },
   'error.RATE_LIMITED': { en: 'Too many requests. Wait a moment.', ko: '요청이 너무 많습니다. 잠시 뒤에 하십시오.' },
   'error.CSRF': { en: 'Request blocked. Reload the page.', ko: '요청이 막혔습니다. 페이지를 새로 여십시오.' },
-  'error.NETWORK': { en: 'Cannot reach the server.', ko: '서버에 닿지 않습니다.' }
+  'error.NETWORK': { en: 'Cannot reach the server.', ko: '서버에 닿지 않습니다.' },
+  'error.INSUFFICIENT_FUNDS': { en: 'Not enough units to take back.', ko: '회수할 단위가 모자랍니다.' },
+  'error.ALREADY_OWNED': { en: 'The player already owns that skin.', ko: '이미 가진 스킨입니다.' },
+  'error.UNKNOWN_SKIN': { en: 'No such skin in the catalogue.', ko: '카탈로그에 없는 스킨입니다.' },
+
+  'wallet.title': { en: 'Wallet', ko: '지갑' },
+  'wallet.open': { en: 'Wallet', ko: '지갑' },
+  'wallet.find': { en: 'Open', ko: '열기' },
+  'wallet.find_hint': { en: 'username or id', ko: '아이디 또는 id' },
+  'wallet.audit': { en: 'Recount every ledger', ko: '전체 원장 재계산' },
+  'wallet.audit_ok': { en: 'Every ledger matches its balance.', ko: '모든 원장이 잔액과 맞습니다.' },
+  'wallet.audit_bad': { en: '{count} account(s) do not match. See the table.', ko: '{count}개 계정이 맞지 않습니다. 표를 보십시오.' },
+  'wallet.summary': {
+    en: 'available {available} · pending {pending} · in bids {reserved} · debt {negative}',
+    ko: '사용 가능 {available} · 보류 {pending} · 입찰 묶음 {reserved} · 빚 {negative}'
+  },
+  'wallet.grant': { en: 'Grant units', ko: '지급' },
+  'wallet.revoke': { en: 'Take back units', ko: '회수' },
+  'wallet.units': { en: 'How many units?', ko: '몇 단위?' },
+  'wallet.reason': { en: 'Reason (kept in the audit log)', ko: '사유(감사 기록에 남습니다)' },
+  'wallet.skin_grant': { en: 'Give skin', ko: '스킨 지급' },
+  'wallet.skin_revoke': { en: 'Take skin', ko: '스킨 회수' },
+  'wallet.skin_pick': { en: 'Skin id to give: {ids}', ko: '지급할 스킨 id: {ids}' },
+  'wallet.changed': { en: 'Done. The game shows it within a second.', ko: '처리했습니다. 게임에도 1초 안에 보입니다.' },
+  'wallet.no_limit': {
+    en: 'There is no grant limit. Every change needs a reason and is audited. Granted units have no money value and cannot be spent on the market.',
+    ko: '지급 한도는 없습니다. 모든 변경은 사유가 필요하고 감사에 남습니다. 지급분은 가치 0 이고 경매에 쓸 수 없습니다.'
+  },
+  'wallet.lots': { en: 'Lots', ko: 'lot' },
+  'wallet.ledger': { en: 'Recent ledger', ko: '최근 원장' },
+  'wallet.orders': { en: 'Orders', ko: '주문' },
+  'wallet.skins': { en: 'Skins', ko: '스킨' },
+  'wallet.accruals': { en: 'Creator share from this buyer', ko: '이 구매자가 만든 크리에이터 적립' }
 };

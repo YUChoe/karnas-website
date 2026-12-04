@@ -25,6 +25,7 @@
 <nav class="tabs" data-tabs hidden>
   <button type="button" data-tab="dashboard" data-i18n="tab.dashboard">Dashboard</button>
   <button type="button" data-tab="accounts" data-i18n="tab.accounts">Accounts</button>
+  <button type="button" data-tab="wallet" data-i18n="tab.wallet">Wallet</button>
   <button type="button" data-tab="world" data-i18n="tab.world">World</button>
   <button type="button" data-tab="map" data-i18n="tab.map">Map</button>
   <button type="button" data-tab="actions" data-i18n="tab.actions">Actions</button>
@@ -73,6 +74,17 @@
       <button class="button primary" type="submit" data-i18n="accounts.create_submit">Create</button>
     </form>
   </details>
+</section>
+
+<section data-view="wallet" hidden>
+  <h1 data-i18n="wallet.title">Wallet</h1>
+  <form data-form="wallet-find" class="row">
+    <input name="q" data-i18n-placeholder="wallet.find_hint" placeholder="username or id">
+    <button class="button primary" type="submit" data-i18n="wallet.find">Open</button>
+    <button class="button" type="button" data-wallet-audit data-i18n="wallet.audit">Recount every ledger</button>
+  </form>
+  <div data-wallet-matches></div>
+  <div data-wallet-detail hidden></div>
 </section>
 
 <section data-view="world" hidden>
@@ -127,9 +139,10 @@
 
 </main>
 
-<script src="/admin/text.js?v=1"></script>
+<script src="/admin/text.js?v=2"></script>
 <script src="/admin/admin.js?v=1"></script>
-<script src="/admin/accounts.js?v=1"></script>
+<script src="/admin/accounts.js?v=2"></script>
+<script src="/admin/wallet.js?v=1"></script>
 <script src="/admin/world.js?v=1"></script>
 <script src="/admin/map.js?v=1"></script>
 </body>
