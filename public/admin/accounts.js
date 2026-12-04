@@ -12,6 +12,7 @@
   var A = Admin;
   var t = A.text;
   var current = null;
+  var flash = null;
 
   function askReason(key) {
     var reason = window.prompt(t(key || 'accounts.reason'));
@@ -78,26 +79,121 @@
     withReason('/api/admin/accounts/' + id + '/sanctions', extra, 'done');
   }
 
-  function remove(id, username) {
-    if (!window.confirm(t('accounts.delete_confirm', { name: username }))) {
-      return;
+  /* 서버가 거절한 이유를 사람이 읽는 문구와 코드로 */
+  function explain(result) {
+    var error = (result.body && result.body.error) || {};
+    var code = error.code || 'UNKNOWN';
+    var status = result.status ? ' ' + result.status : '';
+    return (t('error.' + code) || t('error.UNKNOWN')) + ' (' + code + status + ')';
+  }
+
+  function closeConfirm() {
+    var slot = document.querySelector('[data-confirm]');
+    slot.textContent = '';
+    slot.hidden = true;
+  }
+
+  /*
+   * 버튼 아래에 확인 칸을 연다. fields 는 { label, input }, isReady 가 참일 때만 확인을 누를 수 있다.
+   * submit 은 서버 호출 결과(Promise)를 돌려주고, 성공하면 done 을 부른다. 실패는 칸 안에 보인다.
+   */
+  function openConfirm(lead, fields, isReady, submit, done) {
+    var slot = document.querySelector('[data-confirm]');
+    var line = A.el('p', { class: 'message', role: 'alert', hidden: 'hidden' });
+    var ok = A.el('button', { class: 'button danger', type: 'button', text: t('accounts.confirm_ok') });
+    var cancel = A.el('button', { class: 'button', type: 'button', text: t('accounts.confirm_cancel'), onclick: closeConfirm });
+
+    function refresh() {
+      ok.disabled = !isReady();
     }
-    var reason = askReason();
-    if (!reason) {
-      return;
+
+    function say(textValue, isError) {
+      line.textContent = textValue;
+      line.className = isError ? 'message error' : 'message';
+      line.hidden = false;
     }
-    A.pending(true);
-    A.api('DELETE', '/api/admin/accounts/' + id, { reason: reason }).then(function (result) {
-      if (A.report(result, 'accounts.deleted')) {
-        current = null;
-        document.querySelector('[data-account-detail]').hidden = true;
-        search('');
-      }
+
+    ok.addEventListener('click', function () {
+      ok.disabled = true;
+      cancel.disabled = true;
+      say(t('accounts.sending'), false);
+      submit().then(function (result) {
+        cancel.disabled = false;
+        if (result.status >= 200 && result.status < 300) {
+          done(result);
+          return;
+        }
+        var failure = explain(result);
+        say(failure, true);
+        // 인증이 풀리면 화면이 로그인 안내로 바뀌므로 위쪽 메시지에도 남긴다
+        var code = result.body && result.body.error && result.body.error.code;
+        if (code === 'MFA_REQUIRED' || code === 'SESSION_EXPIRED') {
+          A.message(failure, true);
+        }
+        refresh();
+      });
+    });
+
+    var rows = fields.map(function (field) {
+      field.input.addEventListener('input', refresh);
+      return A.el('label', { class: 'inline' }, [A.el('span', { text: field.label }), field.input]);
+    });
+    slot.textContent = '';
+    slot.appendChild(A.el('p', { text: lead }));
+    rows.forEach(function (row) {
+      slot.appendChild(A.el('div', { class: 'row' }, [row]));
+    });
+    slot.appendChild(A.el('div', { class: 'row' }, [ok, cancel]));
+    slot.appendChild(line);
+    slot.hidden = false;
+    refresh();
+    if (fields.length) {
+      fields[0].input.focus();
+    } else {
+      ok.focus();
+    }
+  }
+
+  function confirmMark(base) {
+    openConfirm(t('accounts.mark_lead'), [], function () { return true; }, function () {
+      return A.api('POST', base + '/test-mark', { on: true, note: 'admin screen' });
+    }, function () {
+      flash = t('accounts.marked');
+      load(current);
+    });
+  }
+
+  function confirmRemove(id, username) {
+    var reason = A.el('input', { type: 'text', size: '40', autocomplete: 'off' });
+    var retype = A.el('input', { type: 'text', size: '24', autocomplete: 'off' });
+    openConfirm(t('accounts.delete_lead', { name: username }), [
+      { label: t('accounts.delete_reason'), input: reason },
+      { label: t('accounts.delete_retype', { name: username }), input: retype }
+    ], function () {
+      return reason.value.trim() !== '' && retype.value === username;
+    }, function () {
+      return A.api('DELETE', '/api/admin/accounts/' + id, { reason: reason.value.trim() });
+    }, function (result) {
+      A.report(result, 'accounts.deleted');
+      current = null;
+      closeConfirm();
+      document.querySelector('[data-account-detail]').hidden = true;
+      search('');
     });
   }
 
   function button(key, handler) {
     return A.el('button', { class: 'button', type: 'button', text: t(key), onclick: handler });
+  }
+
+  /* 시험 계정으로 표시하기 전에는 삭제를 막고 이유를 옆에 쓴다 */
+  function deleteButton(marked, handler) {
+    var node = button('accounts.delete', handler);
+    if (marked) {
+      return node;
+    }
+    node.disabled = true;
+    return A.el('span', { class: 'row' }, [node, A.el('span', { class: 'note', text: t('accounts.delete_needs_mark') })]);
   }
 
   function facts(pairs) {
@@ -113,6 +209,8 @@
     var p = data.player;
     var s = data.security;
     var id = p.id;
+    var flashed = flash;
+    flash = null;
     var base = '/api/admin/accounts/' + id;
     var lifts = data.active_sanctions.map(function (row) {
       return button('accounts.lift', function () {
@@ -136,7 +234,11 @@
           withReason(base + '/admin', { on: !p.is_admin }, 'done');
         }),
         button(data.test_mark ? 'accounts.test_off' : 'accounts.test_on', function () {
-          post(base + '/test-mark', { on: !data.test_mark, note: 'admin screen' }, 'done');
+          if (data.test_mark) {
+            post(base + '/test-mark', { on: false, note: 'admin screen' }, 'done');
+          } else {
+            confirmMark(base);
+          }
         }),
         button('accounts.kick', function () { withReason(base + '/kick', {}, 'done'); }),
         button('accounts.display_name', function () {
@@ -145,9 +247,11 @@
             withReason(base + '/display-name', { display_name: name }, 'done');
           }
         }),
-        button('accounts.delete', function () { remove(id, p.username); }),
+        deleteButton(!!data.test_mark, function () { confirmRemove(id, p.username); }),
         button('wallet.open', function () { window.AdminWallet.show(id); })
       ].concat(lifts)),
+      A.el('div', { class: 'box', hidden: 'hidden', 'data-confirm': '' }),
+      flashed ? A.el('p', { class: 'message', text: flashed }) : '',
       A.el('h3', { text: t('accounts.sanctions') }),
       A.table(data.sanctions, ['id', 'kind', 'reason', 'starts_at', 'ends_at', 'created_by', 'lifted_at', 'lifted_by']),
       A.el('h3', { text: t('accounts.inventory') }),

@@ -77,10 +77,18 @@ window.ADMIN_TEXT = {
   'accounts.display_name': { en: 'Change display name', ko: '표시 이름 바꾸기' },
   'accounts.new_display_name': { en: 'New display name:', ko: '새 표시 이름:' },
   'accounts.delete': { en: 'Delete test account', ko: '시험 계정 삭제' },
-  'accounts.delete_confirm': {
-    en: 'Delete {name} and all its rows permanently?',
-    ko: '{name} 계정과 딸린 행을 완전히 지울까요?'
+  'accounts.delete_needs_mark': { en: 'Mark it as a test account first.', ko: '먼저 시험 계정으로 표시하십시오.' },
+  'accounts.delete_lead': {
+    en: 'Delete {name} and all its rows permanently.',
+    ko: '{name} 계정과 딸린 행을 완전히 지웁니다.'
   },
+  'accounts.delete_reason': { en: 'Reason (required)', ko: '사유(필수)' },
+  'accounts.delete_retype': { en: 'Type "{name}" again', ko: '아이디 "{name}" 다시 입력' },
+  'accounts.mark_lead': { en: 'Mark this account as a test account.', ko: '이 계정을 시험 계정으로 표시합니다.' },
+  'accounts.marked': { en: 'Marked as a test account.', ko: '시험 계정으로 표시했습니다.' },
+  'accounts.sending': { en: 'Sending…', ko: '보내는 중…' },
+  'accounts.confirm_ok': { en: 'Confirm', ko: '확인' },
+  'accounts.confirm_cancel': { en: 'Cancel', ko: '취소' },
   'accounts.deleted': { en: 'Account deleted.', ko: '계정을 지웠습니다.' },
   'accounts.sanctions': { en: 'Sanctions', ko: '제재' },
   'accounts.inventory': { en: 'Inventory', ko: '인벤토리' },
@@ -142,7 +150,10 @@ window.ADMIN_TEXT = {
   'audit.chain_broken': { en: 'Hash chain broken at row {id}.', ko: '해시 사슬이 {id}번 행에서 깨졌습니다.' },
 
   'error.SESSION_EXPIRED': { en: 'Please log in again.', ko: '다시 로그인하십시오.' },
-  'error.MFA_REQUIRED': { en: 'Enter your authenticator code again.', ko: '인증 앱 코드를 다시 넣으십시오.' },
+  'error.MFA_REQUIRED': {
+    en: 'Enter your authenticator code again. Log in again on the account page, then come back here.',
+    ko: '인증 앱 코드를 다시 넣어야 합니다. 계정 페이지에서 다시 로그인한 뒤 돌아오십시오.'
+  },
   'error.NOT_FOUND': { en: 'Not found.', ko: '찾을 수 없습니다.' },
   'error.INVALID_PARAMS': { en: 'Invalid request.', ko: '요청 값이 틀렸습니다.' },
   'error.VALIDATION_FAILED': { en: 'Value rejected.', ko: '값이 거절됐습니다.' },
@@ -161,6 +172,9 @@ window.ADMIN_TEXT = {
   },
   'error.RATE_LIMITED': { en: 'Too many requests. Wait a moment.', ko: '요청이 너무 많습니다. 잠시 뒤에 하십시오.' },
   'error.CSRF': { en: 'Request blocked. Reload the page.', ko: '요청이 막혔습니다. 페이지를 새로 여십시오.' },
+  'error.INTERNAL_ERROR': { en: 'The server failed. Try again later.', ko: '서버 안에서 오류가 났습니다. 잠시 뒤에 다시 하십시오.' },
+  'error.SERVICE_UNAVAILABLE': { en: 'The service is not ready.', ko: '서비스가 준비되지 않았습니다.' },
+  'error.UNKNOWN': { en: 'Unknown error.', ko: '알 수 없는 오류입니다.' },
   'error.NETWORK': { en: 'Cannot reach the server.', ko: '서버에 닿지 않습니다.' },
   'error.INSUFFICIENT_FUNDS': { en: 'Not enough units to take back.', ko: '회수할 단위가 모자랍니다.' },
   'error.ALREADY_OWNED': { en: 'The player already owns that skin.', ko: '이미 가진 스킨입니다.' },
