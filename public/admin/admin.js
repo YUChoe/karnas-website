@@ -248,6 +248,8 @@ var Admin = (function () {
       var online = (stats.players && stats.players.online) || [];
       var box = el('div', {}, [
         table([stats.counts || {}]),
+        el('h3', { text: text('dashboard.engine') }),
+        table(stats.engine ? [stats.engine] : []),
         el('h3', { text: text('dashboard.online') + ' (' + online.length + ')' }),
         table(online, ['username', 'current_room', 'ip_address'])
       ]);

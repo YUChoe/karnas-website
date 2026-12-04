@@ -30,6 +30,7 @@ window.ADMIN_TEXT = {
   'dashboard.title': { en: 'Dashboard', ko: '대시보드' },
   'dashboard.stats': { en: 'Game server', ko: '게임 서버' },
   'dashboard.load_stats': { en: 'Load server stats', ko: '서버 통계 불러오기' },
+  'dashboard.engine': { en: 'Engine', ko: '엔진' },
   'dashboard.online': { en: 'Online players', ko: '접속 중' },
   'dashboard.recent': { en: 'Recent admin actions', ko: '최근 관리 작업' },
   'dashboard.later': {
