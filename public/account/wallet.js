@@ -5,6 +5,8 @@
  * 이상)이면 볼 수 있고 2단계 인증은 충전 조건이 아니다. 충전은 묶음을 고르고 고지(판매자,
  * 가격, 받는 수량, 환불·철회, 출금 불가, 약관 자리)를 본 뒤 "계속" 을 누르면 사업자 결제
  * 페이지로 넘어간다. 돌아오면(#wallet?order=…) 주문 상태를 확인할 때까지 "확인 중" 을 보인다.
+ * 판매자는 서버 설정(KARNAS_PAY_SELLER)이 있을 때만 보인다(seller 가 null 이면 줄을 숨긴다).
+ * 결제 사업자가 없으면(providers 빈 목록) 충전 버튼을 끄고 "준비 중" 안내를 보인다.
  * 재화 이름은 가칭이다(나중에 문구만 바꾼다).
  */
 
@@ -28,6 +30,7 @@ Object.assign(window.ACCOUNT_TEXT, {
     ko: '차지백으로 {units} 의 빚이 있습니다. 쓸 수 없으며 다음 충전에서 먼저 갚습니다.'
   },
   'wallet.packs': { en: 'Top up', ko: '충전' },
+  'wallet.soon': { en: 'Top-ups are not open yet.', ko: '충전은 준비 중입니다.' },
   'wallet.pack': { en: '{units} for {price}', ko: '{units} · {price}' },
   'wallet.buy': { en: 'Choose', ko: '고르기' },
   'wallet.checkout.title': { en: 'Before you pay', ko: '결제 전 안내' },
@@ -160,6 +163,7 @@ window.AccountWallet = (function () {
 
   function renderPacks() {
     document.querySelector('[data-wallet-test]').hidden = !packs.test_mode;
+    document.querySelector('[data-wallet-soon]').hidden = packs.providers.length > 0;
     var box = document.querySelector('[data-wallet-packs]');
     box.textContent = '';
     packs.packs.forEach(function (pack) {
@@ -178,9 +182,13 @@ window.AccountWallet = (function () {
     chosen = pack;
     var dl = document.querySelector('[data-wallet-checkout-facts]');
     dl.textContent = '';
-    [['wallet.checkout.seller', packs.seller],
+    var rows = [
       ['wallet.checkout.price', money(pack.price_minor, pack.currency)],
-      ['wallet.checkout.units', pack.units + ' ' + text('wallet.currency')]].forEach(function (row) {
+      ['wallet.checkout.units', pack.units + ' ' + text('wallet.currency')]];
+    if (packs.seller) {
+      rows.unshift(['wallet.checkout.seller', packs.seller]);
+    }
+    rows.forEach(function (row) {
       dl.appendChild(cell('dt', text(row[0])));
       dl.appendChild(cell('dd', row[1]));
     });
