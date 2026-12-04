@@ -1,6 +1,6 @@
 /*
  * 관리 화면: 계정(검색, 상세, 임시 비밀번호, 2단계 인증 재설정, 정지·경매 중단, 관리자 지정,
- * 시험 계정 표시·삭제, 표시 이름, 강제 종료, 생성). admin.js 의 Admin 을 쓴다.
+ * 계정 삭제, 표시 이름, 강제 종료, 생성). admin.js 의 Admin 을 쓴다.
  *
  * 작업마다 사유를 받는다. 임시 비밀번호의 사유 칸에는 본인 확인 근거를 적는다.
  * 임시 비밀번호는 이 화면에 한 번만 보이고 어디에도 저장되지 않는다.
@@ -12,7 +12,6 @@
   var A = Admin;
   var t = A.text;
   var current = null;
-  var flash = null;
 
   function askReason(key) {
     var reason = window.prompt(t(key || 'accounts.reason'));
@@ -26,7 +25,7 @@
         return;
       }
       A.fill('[data-account-list]', A.table(result.body.rows,
-        ['username', 'display_name', 'is_admin', 'mfa', 'suspended', 'test', 'last_login', 'id'],
+        ['username', 'display_name', 'is_admin', 'mfa', 'suspended', 'last_login', 'id'],
         function (row) { load(row.id); }));
     });
   }
@@ -154,15 +153,6 @@
     }
   }
 
-  function confirmMark(base) {
-    openConfirm(t('accounts.mark_lead'), [], function () { return true; }, function () {
-      return A.api('POST', base + '/test-mark', { on: true, note: 'admin screen' });
-    }, function () {
-      flash = t('accounts.marked');
-      load(current);
-    });
-  }
-
   function confirmRemove(id, username) {
     var reason = A.el('input', { type: 'text', size: '40', autocomplete: 'off' });
     var retype = A.el('input', { type: 'text', size: '24', autocomplete: 'off' });
@@ -172,7 +162,14 @@
     ], function () {
       return reason.value.trim() !== '' && retype.value === username;
     }, function () {
-      return A.api('DELETE', '/api/admin/accounts/' + id, { reason: reason.value.trim() });
+      return A.api('DELETE', '/api/admin/accounts/' + id, { reason: reason.value.trim() }).then(function (result) {
+        // NOT_APPLICABLE: 옛 서버는 시험 표시가 없을 때(detail 에 test-marked), 새 서버는 관리자 계정일 때만 돌려준다
+        var error = result.body && result.body.error;
+        if (error && error.code === 'NOT_APPLICABLE') {
+          result.body.error = { code: /test-marked/.test(error.detail || '') ? 'OLD_SERVER_RULE' : 'ADMIN_ACCOUNT' };
+        }
+        return result;
+      });
     }, function (result) {
       A.report(result, 'accounts.deleted');
       current = null;
@@ -186,14 +183,14 @@
     return A.el('button', { class: 'button', type: 'button', text: t(key), onclick: handler });
   }
 
-  /* 시험 계정으로 표시하기 전에는 삭제를 막고 이유를 옆에 쓴다 */
-  function deleteButton(marked, handler) {
+  /* 관리자 계정은 삭제를 막고 이유를 옆에 쓴다 */
+  function deleteButton(isAdmin, handler) {
     var node = button('accounts.delete', handler);
-    if (marked) {
+    if (!isAdmin) {
       return node;
     }
     node.disabled = true;
-    return A.el('span', { class: 'row' }, [node, A.el('span', { class: 'note', text: t('accounts.delete_needs_mark') })]);
+    return A.el('span', { class: 'row' }, [node, A.el('span', { class: 'note', text: t('accounts.delete_admin') })]);
   }
 
   function facts(pairs) {
@@ -209,8 +206,6 @@
     var p = data.player;
     var s = data.security;
     var id = p.id;
-    var flashed = flash;
-    flash = null;
     var base = '/api/admin/accounts/' + id;
     var lifts = data.active_sanctions.map(function (row) {
       return button('accounts.lift', function () {
@@ -221,7 +216,7 @@
       A.el('h2', { text: p.username + (p.display_name ? ' · ' + p.display_name : '') }),
       facts([['field.id', id], ['field.created', p.created_at], ['field.last_login', p.last_login],
         ['field.admin', !!p.is_admin], ['field.mfa', s.mfa || '-'], ['field.locked', s.locked_until || '-'],
-        ['field.must_change', s.must_change_password], ['field.test', data.test_mark ? data.test_mark.note || 'yes' : '-'],
+        ['field.must_change', s.must_change_password],
         ['field.position', p.last_room_x + ', ' + p.last_room_y],
         ['field.wallet', data.wallet ? t('wallet.summary', data.wallet) : '-'], ['field.market', t('later')]]),
       A.el('p', { class: 'notice', hidden: 'hidden', 'data-temp-password': '' }),
@@ -233,13 +228,6 @@
         button(p.is_admin ? 'accounts.admin_off' : 'accounts.admin_on', function () {
           withReason(base + '/admin', { on: !p.is_admin }, 'done');
         }),
-        button(data.test_mark ? 'accounts.test_off' : 'accounts.test_on', function () {
-          if (data.test_mark) {
-            post(base + '/test-mark', { on: false, note: 'admin screen' }, 'done');
-          } else {
-            confirmMark(base);
-          }
-        }),
         button('accounts.kick', function () { withReason(base + '/kick', {}, 'done'); }),
         button('accounts.display_name', function () {
           var name = window.prompt(t('accounts.new_display_name'), p.display_name || '');
@@ -247,11 +235,10 @@
             withReason(base + '/display-name', { display_name: name }, 'done');
           }
         }),
-        deleteButton(!!data.test_mark, function () { confirmRemove(id, p.username); }),
+        deleteButton(!!p.is_admin, function () { confirmRemove(id, p.username); }),
         button('wallet.open', function () { window.AdminWallet.show(id); })
       ].concat(lifts)),
       A.el('div', { class: 'box', hidden: 'hidden', 'data-confirm': '' }),
-      flashed ? A.el('p', { class: 'message', text: flashed }) : '',
       A.el('h3', { text: t('accounts.sanctions') }),
       A.table(data.sanctions, ['id', 'kind', 'reason', 'starts_at', 'ends_at', 'created_by', 'lifted_at', 'lifted_by']),
       A.el('h3', { text: t('accounts.inventory') }),
