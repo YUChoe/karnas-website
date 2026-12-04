@@ -124,7 +124,8 @@
       facts([['field.id', id], ['field.created', p.created_at], ['field.last_login', p.last_login],
         ['field.admin', !!p.is_admin], ['field.mfa', s.mfa || '-'], ['field.locked', s.locked_until || '-'],
         ['field.must_change', s.must_change_password], ['field.test', data.test_mark ? data.test_mark.note || 'yes' : '-'],
-        ['field.position', p.last_room_x + ', ' + p.last_room_y], ['field.wallet', t('later')], ['field.market', t('later')]]),
+        ['field.position', p.last_room_x + ', ' + p.last_room_y],
+        ['field.wallet', data.wallet ? t('wallet.summary', data.wallet) : '-'], ['field.market', t('later')]]),
       A.el('p', { class: 'notice', hidden: 'hidden', 'data-temp-password': '' }),
       A.el('div', { class: 'actions' }, [
         button('accounts.temp_password', function () { tempPassword(id); }),
@@ -144,7 +145,8 @@
             withReason(base + '/display-name', { display_name: name }, 'done');
           }
         }),
-        button('accounts.delete', function () { remove(id, p.username); })
+        button('accounts.delete', function () { remove(id, p.username); }),
+        button('wallet.open', function () { window.AdminWallet.show(id); })
       ].concat(lifts)),
       A.el('h3', { text: t('accounts.sanctions') }),
       A.table(data.sanctions, ['id', 'kind', 'reason', 'starts_at', 'ends_at', 'created_by', 'lifted_at', 'lifted_by']),
