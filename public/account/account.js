@@ -175,13 +175,14 @@ function renderHome() {
   });
 }
 
-/* 관리 화면에서 넘어온 경우(?next=/admin/) 2단계 확인 뒤 돌려보낸다. 다른 주소는 받지 않는다 */
+/* 관리 화면에서 넘어온 경우(?next=/admin/) 2단계 확인 뒤 돌려보낸다. 다른 주소는 받지 않는다.
+ * 복구 코드를 보여 줄 때는 돌려보내지 않고, 코드 화면의 'I have saved them'(loadMe) 에서 돌려보낸다 */
 function nextTarget() {
   var params = new URLSearchParams(window.location.search);
   return params.get('next') === '/admin/' ? '/admin/' : null;
 }
 
-function loadMe(view) {
+function loadMe(view, stay) {
   return api('GET', '/api/auth/me').then(function (result) {
     if (result.status !== 200) {
       me = null;
@@ -194,7 +195,7 @@ function loadMe(view) {
       show('mfa');
     } else if (me.must_change_password) {
       show('password');
-    } else if (me.level === 'mfa' && nextTarget()) {
+    } else if (me.level === 'mfa' && nextTarget() && !stay) {
       window.location.assign(nextTarget());
     } else {
       show(view || 'home');
@@ -275,7 +276,7 @@ var FORMS = {
       if (result.status !== 200) {
         return showError(result);
       }
-      return loadMe('home').then(function () {
+      return loadMe('home', true).then(function () {
         showCodes(result.body.recovery_codes);
       });
     });
@@ -285,7 +286,7 @@ var FORMS = {
       if (result.status !== 200) {
         return showError(result);
       }
-      return loadMe('home').then(function () {
+      return loadMe('home', true).then(function () {
         showCodes(result.body.recovery_codes);
       });
     });
