@@ -163,10 +163,10 @@
       return reason.value.trim() !== '' && retype.value === username;
     }, function () {
       return A.api('DELETE', '/api/admin/accounts/' + id, { reason: reason.value.trim() }).then(function (result) {
-        // 시험 표시 없는 일반 계정이 NOT_APPLICABLE 로 거절되면 서버가 아직 옛 규칙이다
+        // NOT_APPLICABLE: 옛 서버는 시험 표시가 없을 때(detail 에 test-marked), 새 서버는 관리자 계정일 때만 돌려준다
         var error = result.body && result.body.error;
         if (error && error.code === 'NOT_APPLICABLE') {
-          result.body.error = { code: 'OLD_SERVER_RULE' };
+          result.body.error = { code: /test-marked/.test(error.detail || '') ? 'OLD_SERVER_RULE' : 'ADMIN_ACCOUNT' };
         }
         return result;
       });

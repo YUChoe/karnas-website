@@ -75,7 +75,7 @@ window.ADMIN_TEXT = {
   'accounts.display_name': { en: 'Change display name', ko: '표시 이름 바꾸기' },
   'accounts.new_display_name': { en: 'New display name:', ko: '새 표시 이름:' },
   'accounts.delete': { en: 'Delete account', ko: '계정 삭제' },
-  'accounts.delete_admin': { en: 'Remove admin rights first.', ko: '관리자 계정은 지울 수 없습니다. 먼저 관리자를 해제하십시오.' },
+  'accounts.delete_admin': { en: 'Admin accounts cannot be deleted. Remove admin rights first.', ko: '관리자 계정은 지울 수 없습니다. 먼저 관리자를 해제하십시오.' },
   'accounts.delete_lead': {
     en: 'Delete {name} and all its rows permanently.',
     ko: '{name} 계정과 딸린 행을 완전히 지웁니다.'
@@ -159,6 +159,7 @@ window.ADMIN_TEXT = {
   'error.PLAYER_ONLINE': { en: 'The player is online. Kick first.', ko: '접속 중입니다. 먼저 강제 종료하십시오.' },
   'error.PLAYER_NOT_ONLINE': { en: 'The player is not online.', ko: '접속 중이 아닙니다.' },
   'error.HAS_FINANCIAL_RECORDS': { en: 'The account has payment or trade records.', ko: '결제나 거래 기록이 있어 지울 수 없습니다.' },
+  'error.ADMIN_ACCOUNT': { en: 'Admin accounts cannot be deleted.', ko: '관리자 계정은 지울 수 없습니다.' },
   'error.OLD_SERVER_RULE': { en: 'The server still uses the old rule (test-account mark required).', ko: '서버가 아직 옛 규칙입니다. 시험 계정 표시가 있어야 지울 수 있습니다.' },
   'error.NOT_APPLICABLE': { en: 'Not allowed for this target.', ko: '이 대상에는 할 수 없습니다.' },
   'error.WRONG_STATE': { en: 'Already done.', ko: '이미 처리됐습니다.' },
