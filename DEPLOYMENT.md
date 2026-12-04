@@ -9,7 +9,8 @@
 브라우저 ─┬→ nginx ─┬→ /            정적 랜딩 (이 저장소의 public/)
           │         ├→ /play/       웹 클라이언트 (Godot 저장소의 build/web/)
           │         ├→ /account/    계정 페이지 (이 저장소의 public/account/)
-          │         ├→ /api/        웹 서비스 :8402 (karnas-server, 계정 인증)
+          │         ├→ /admin/      관리 화면 (이 저장소의 public/admin/, karnas.noizze.net)
+          │         ├→ /api/        웹 서비스 :8402 (karnas-server, 계정 인증·관리 API)
           │         ├→ /ws          게이트웨이 :3000 → MUD :4000
           │         └→ /admin       게이트웨이 :3000 → MUD :4001
           │
@@ -129,6 +130,26 @@ curl -sI https://karnas.noizze.net/play/index.wasm | grep -i content-type   # ap
 sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/account/index.html
 curl -s https://karnas.noizze.net/api/health          # {"ok": true, ...}
 curl -sI https://karnas.noizze.net/account/ | grep -i content-security-policy
+```
+
+## 관리 화면
+
+`/admin/` 은 karnas.noizze.net 의 관리 화면(정적, 바닐라 JS)입니다. 같은 출처의
+`/api/admin/*` 를 부릅니다. 관리자는 `/account/` 에서 비밀번호와 2단계 인증 코드로
+로그인한 뒤 들어오고(`/account/?next=/admin/`), 관리 화면을 15분 쓰지 않으면 코드를 다시
+넣습니다. 관리자 지정은 관리 화면의 계정 상세에서 합니다.
+
+- 정적 파일은 랜딩과 같이 올립니다(`public/*` 에 `admin/` 이 들어 있다).
+  `admin/index.html` 의 `?v=1` 도 '자산 버전' 절처럼 바꿉니다.
+- `deploy/nginx/karnas.conf` 의 `/admin/` 위치가 `X-Frame-Options: DENY` 와 CSP 를 붙입니다.
+  접속 주소를 묶으려면 그 위치의 `allow`/`deny` 주석을 풉니다.
+- 지갑·경매·설정 화면은 지갑과 경매장 기능이 들어오면 붙습니다.
+- mud.noizze.net 의 `/admin`(게이트웨이 → 4001, Godot 어드민 패널)은 관리 화면 확인 뒤
+  닫습니다(별도 단계, owner 지시 때).
+
+```bash
+sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/admin/index.html
+curl -sI https://karnas.noizze.net/admin/ | grep -i x-frame-options   # DENY
 ```
 
 ## 클라이언트 배포
