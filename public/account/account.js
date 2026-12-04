@@ -175,6 +175,12 @@ function renderHome() {
   });
 }
 
+/* 관리 화면에서 넘어온 경우(?next=/admin/) 2단계 확인 뒤 돌려보낸다. 다른 주소는 받지 않는다 */
+function nextTarget() {
+  var params = new URLSearchParams(window.location.search);
+  return params.get('next') === '/admin/' ? '/admin/' : null;
+}
+
 function loadMe(view) {
   return api('GET', '/api/auth/me').then(function (result) {
     if (result.status !== 200) {
@@ -188,6 +194,8 @@ function loadMe(view) {
       show('mfa');
     } else if (me.must_change_password) {
       show('password');
+    } else if (me.level === 'mfa' && nextTarget()) {
+      window.location.assign(nextTarget());
     } else {
       show(view || 'home');
     }

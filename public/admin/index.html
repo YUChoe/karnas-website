@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · The Karnas Chronicles</title>
+<link rel="stylesheet" href="/style.css?v=1">
+<link rel="stylesheet" href="/admin/admin.css?v=1">
+</head>
+<body>
+
+<header class="bar">
+  <span class="crumbs">
+    <a class="home" href="/" data-i18n="nav.back">← The Karnas Chronicles</a>
+    <span class="brand" data-i18n="title">Admin</span>
+    <span class="who" data-who></span>
+  </span>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-locale="en" lang="en">English</button>
+    <button type="button" data-locale="ko" lang="ko">한국어</button>
+  </nav>
+</header>
+
+<nav class="tabs" data-tabs hidden>
+  <button type="button" data-tab="dashboard" data-i18n="tab.dashboard">Dashboard</button>
+  <button type="button" data-tab="accounts" data-i18n="tab.accounts">Accounts</button>
+  <button type="button" data-tab="world" data-i18n="tab.world">World</button>
+  <button type="button" data-tab="map" data-i18n="tab.map">Map</button>
+  <button type="button" data-tab="actions" data-i18n="tab.actions">Actions</button>
+  <button type="button" data-tab="audit" data-i18n="tab.audit">Audit</button>
+</nav>
+
+<main class="admin">
+
+<p class="message" role="alert" hidden data-message></p>
+
+<section data-view="loading">
+  <p class="note" data-i18n="loading">Loading…</p>
+</section>
+
+<section data-view="denied" hidden>
+  <h1 data-i18n="denied.title">Administrator sign-in needed</h1>
+  <p data-i18n="denied.note">Log in on the account page with your password and authenticator code, then come back.</p>
+  <p><a class="button primary" href="/account/?next=/admin/" data-i18n="denied.login">Go to account page</a></p>
+</section>
+
+<section data-view="dashboard" hidden>
+  <h1 data-i18n="dashboard.title">Dashboard</h1>
+  <dl class="facts" data-counts></dl>
+  <h2 data-i18n="dashboard.stats">Game server</h2>
+  <p><button class="button" type="button" data-load-stats data-i18n="dashboard.load_stats">Load server stats</button></p>
+  <div data-stats></div>
+  <h2 data-i18n="dashboard.recent">Recent admin actions</h2>
+  <div data-recent></div>
+  <p class="note" data-i18n="dashboard.later">Wallet, market and settings screens arrive with the wallet and auction-house features.</p>
+</section>
+
+<section data-view="accounts" hidden>
+  <h1 data-i18n="accounts.title">Accounts</h1>
+  <form data-form="search" class="row">
+    <input name="q" data-i18n-placeholder="accounts.search_hint" placeholder="username, display name or id">
+    <button class="button primary" type="submit" data-i18n="accounts.search">Search</button>
+  </form>
+  <div data-account-list></div>
+  <div data-account-detail hidden></div>
+  <details class="box">
+    <summary data-i18n="accounts.create">Create account</summary>
+    <form data-form="create-account">
+      <label><span data-i18n="field.username">Username</span><input name="username" required maxlength="16"></label>
+      <label><span data-i18n="field.password">Password</span><input name="password" type="password" required maxlength="72" autocomplete="new-password"></label>
+      <label><span data-i18n="field.email">Email (optional)</span><input name="email" type="email"></label>
+      <button class="button primary" type="submit" data-i18n="accounts.create_submit">Create</button>
+    </form>
+  </details>
+</section>
+
+<section data-view="world" hidden>
+  <h1 data-i18n="world.title">World</h1>
+  <form data-form="query" class="row">
+    <select name="resource" data-resources></select>
+    <input name="filter" data-i18n-placeholder="world.filter_hint" placeholder='filter JSON, e.g. {"x": 0}'>
+    <input name="sort" data-i18n-placeholder="world.sort_hint" placeholder="sort column">
+    <select name="order"><option value="asc">asc</option><option value="desc">desc</option></select>
+    <button class="button primary" type="submit" data-i18n="world.apply">Apply</button>
+    <button class="button" type="button" data-new-row data-i18n="world.new">New row</button>
+  </form>
+  <div data-world-table></div>
+  <div class="pager"><button class="button" type="button" data-page="-1">‹</button>
+    <span data-page-label></span><button class="button" type="button" data-page="1">›</button></div>
+  <div data-world-form hidden></div>
+</section>
+
+<section data-view="map" hidden>
+  <h1 data-i18n="map.title">World map</h1>
+  <p class="row"><button class="button" type="button" data-map-refresh data-i18n="map.refresh">Refresh</button>
+    <label class="inline"><input type="checkbox" data-map-auto checked> <span data-i18n="map.auto">Auto refresh (15 s)</span></label>
+    <span class="note" data-map-legend data-i18n="map.legend">P player · M monster · I item</span></p>
+  <div class="map-wrap"><div class="map" data-map></div></div>
+  <div data-map-detail></div>
+  <div data-map-far></div>
+</section>
+
+<section data-view="actions" hidden>
+  <h1 data-i18n="actions.title">Live actions</h1>
+  <form data-form="action">
+    <label><span data-i18n="actions.action">Action</span><select name="action" data-actions></select></label>
+    <div data-action-params></div>
+    <button class="button primary" type="submit" data-i18n="actions.run">Run</button>
+  </form>
+  <pre class="result" data-action-result hidden></pre>
+</section>
+
+<section data-view="audit" hidden>
+  <h1 data-i18n="audit.title">Audit log</h1>
+  <form data-form="audit" class="row">
+    <input name="actor" data-i18n-placeholder="audit.actor" placeholder="admin">
+    <input name="op" data-i18n-placeholder="audit.op" placeholder="operation prefix">
+    <input name="target" data-i18n-placeholder="audit.target" placeholder="target id">
+    <input name="from" placeholder="YYYY-MM-DD">
+    <input name="to" placeholder="YYYY-MM-DD">
+    <button class="button primary" type="submit" data-i18n="audit.search">Search</button>
+    <button class="button" type="button" data-audit-verify data-i18n="audit.verify">Verify chain</button>
+  </form>
+  <div data-audit-rows></div>
+</section>
+
+</main>
+
+<script src="/admin/text.js?v=1"></script>
+<script src="/admin/admin.js?v=1"></script>
+<script src="/admin/accounts.js?v=1"></script>
+<script src="/admin/world.js?v=1"></script>
+<script src="/admin/map.js?v=1"></script>
+</body>
+</html>
