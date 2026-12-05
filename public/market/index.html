@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Market · The Karnas Chronicles</title>
+<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/account/account.css?v=2">
+<link rel="stylesheet" href="/market/market.css?v=1">
+</head>
+<body>
+
+<header class="bar">
+  <span class="crumbs">
+    <a class="home" href="/" data-i18n="nav.back">← The Karnas Chronicles</a>
+    <span class="brand" data-i18n="title">Market</span>
+    <a class="home" href="/account/" data-i18n="nav.account">Account</a>
+  </span>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-locale="en" lang="en">English</button>
+    <button type="button" data-locale="ko" lang="ko">한국어</button>
+  </nav>
+</header>
+
+<nav class="tabs" data-tabs hidden>
+  <button type="button" data-tab="browse" data-i18n="tab.browse">Browse</button>
+  <button type="button" data-tab="sell" data-i18n="tab.sell" hidden>Sell</button>
+  <button type="button" data-tab="mine" data-i18n="tab.mine" hidden>My market</button>
+</nav>
+
+<main class="market">
+
+<p class="notice" data-test-banner hidden data-i18n="test.banner">Test currency period.</p>
+<p class="notice" data-need-mfa hidden><span data-i18n="need_mfa">Buying, selling and bidding need two-step login.</span>
+  <a href="/account/" data-i18n="need_mfa.link">Go to account</a></p>
+<p class="message" role="alert" hidden data-message></p>
+
+<section data-view="loading">
+  <p class="note" data-i18n="loading">Loading…</p>
+</section>
+
+<section data-view="closed" hidden>
+  <h1 data-i18n="closed.title">The market is not open yet</h1>
+  <p class="note" data-i18n="closed.note">Trading on the web will open soon.</p>
+</section>
+
+<section data-view="browse" hidden>
+  <h1 data-i18n="title">Market</h1>
+  <form class="search" data-search role="search">
+    <label class="grow"><span data-i18n="search.q">Name</span>
+      <input name="q" type="search" maxlength="50" autocomplete="off"></label>
+    <label><span data-i18n="search.category">Kind</span><select name="category"></select></label>
+    <label><span data-i18n="search.mode">Sale type</span><select name="mode"></select></label>
+    <label><span data-i18n="search.sort">Sort</span><select name="sort"></select></label>
+    <button class="button primary" type="submit" data-i18n="search.submit">Search</button>
+  </form>
+  <div data-list></div>
+  <div class="pager" data-pager hidden></div>
+</section>
+
+<section data-view="detail" hidden>
+  <a class="link" href="#browse" data-i18n="detail.back">← Back to the list</a>
+  <h1 data-detail-name></h1>
+  <p data-detail-desc></p>
+  <dl class="facts" data-detail-facts></dl>
+  <div data-detail-notes></div>
+  <div class="action" data-detail-action></div>
+  <div class="actions-row" data-detail-cancel></div>
+  <p class="note" data-detail-refresh></p>
+</section>
+
+<section data-view="sell" hidden>
+  <h1 data-i18n="sell.title">Sell</h1>
+  <p class="notice" data-sell-cannot hidden></p>
+  <p class="note" data-i18n="sell.note">Pick something from your bag.</p>
+  <form class="box sell-form" data-sell-form hidden></form>
+  <h2 data-i18n="sell.items">Items in your bag</h2>
+  <div data-sell-items></div>
+  <h2 data-i18n="sell.skins">Cosmetics</h2>
+  <div data-sell-skins></div>
+</section>
+
+<section data-view="mine" hidden>
+  <h1 data-i18n="mine.title">My market</h1>
+  <h2 data-i18n="mine.wallet">Balance</h2>
+  <dl class="facts" data-mine-wallet></dl>
+  <p><a href="/account/#wallet" data-i18n="mine.wallet_link">Full history in your wallet</a></p>
+  <h2 data-i18n="mine.claims">Claims</h2>
+  <p class="note" data-i18n="mine.claims_note">Things you bought or got back.</p>
+  <div data-mine-claims></div>
+  <h2 data-i18n="mine.listings">My listings</h2>
+  <div data-mine-listings></div>
+  <h2 data-i18n="mine.bids">My bids</h2>
+  <div data-mine-bids></div>
+</section>
+
+</main>
+
+<footer class="bar">
+  <span data-i18n="no_cash">The currency cannot be cashed out, sent to other players or turned into silver.</span>
+</footer>
+
+<script src="/market/text.js?v=1"></script>
+<script src="/market/text-sell.js?v=1"></script>
+<script src="/market/core.js?v=1"></script>
+<script src="/market/browse.js?v=1"></script>
+<script src="/market/bid.js?v=1"></script>
+<script src="/market/sell.js?v=1"></script>
+<script src="/market/mine.js?v=1"></script>
+</body>
+</html>
