@@ -48,6 +48,7 @@ window.ACCOUNT_TEXT = {
     ko: '2단계 인증이 꺼져 있습니다. 경매장을 쓰려면 켜야 합니다.'
   },
 
+  'action.market': { en: 'Market', ko: '경매장' },
   'action.setup': { en: 'Set up two-step login', ko: '2단계 인증 설정' },
   'action.password': { en: 'Change password', ko: '비밀번호 바꾸기' },
   'action.codes': { en: 'New recovery codes', ko: '복구 코드 새로 받기' },

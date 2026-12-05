@@ -178,11 +178,14 @@ function renderHome() {
   });
 }
 
-/* 관리 화면에서 넘어온 경우(?next=/admin/) 2단계 확인 뒤 돌려보낸다. 다른 주소는 받지 않는다.
- * 복구 코드를 보여 줄 때는 돌려보내지 않고, 코드 화면의 'I have saved them'(loadMe) 에서 돌려보낸다 */
+/* 관리 화면·경매장에서 넘어온 경우(?next=/admin/, ?next=/market/) 2단계 확인 뒤 돌려보낸다. 다른
+ * 주소는 받지 않는다. 복구 코드를 보여 줄 때는 돌려보내지 않고, 코드 화면의 'I have saved them'(loadMe)
+ * 에서 돌려보낸다 */
+var NEXT_TARGETS = ['/admin/', '/market/'];
+
 function nextTarget() {
-  var params = new URLSearchParams(window.location.search);
-  return params.get('next') === '/admin/' ? '/admin/' : null;
+  var next = new URLSearchParams(window.location.search).get('next');
+  return NEXT_TARGETS.indexOf(next) !== -1 ? next : null;
 }
 
 function loadMe(view, stay) {
@@ -198,7 +201,8 @@ function loadMe(view, stay) {
       show('mfa');
     } else if (me.must_change_password) {
       show('password');
-    } else if (me.level === 'mfa' && nextTarget() && !stay) {
+    } else if (nextTarget() && !stay && (me.level === 'mfa' || (nextTarget() === '/market/' && !me.mfa))) {
+      // 경매장은 2단계 인증이 없어도 둘러보기는 된다(사고팔기는 경매장 화면이 계정으로 안내한다)
       window.location.assign(nextTarget());
     } else {
       show(view || 'home');

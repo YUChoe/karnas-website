@@ -9,6 +9,7 @@
 브라우저 ─┬→ nginx ─┬→ /            정적 랜딩 (이 저장소의 public/)
           │         ├→ /play/       웹 클라이언트 (Godot 저장소의 build/web/)
           │         ├→ /account/    계정 페이지 (이 저장소의 public/account/)
+          │         ├→ /market/     경매장 (이 저장소의 public/market/)
           │         ├→ /admin/      관리 화면 (이 저장소의 public/admin/, karnas.noizze.net)
           │         ├→ /api/        웹 서비스 :8402 (karnas-server, 계정 인증·관리 API)
           │         ├→ /ws          게이트웨이 :3000 → MUD :4000
@@ -69,7 +70,7 @@ setsebool -P httpd_can_network_connect 1
 | 주소 | 내용 | 웹 루트 | nginx |
 |---|---|---|---|
 | games.noizze.net | 게임 목록 (`public-games/`) | `/var/www/games/` | `deploy/nginx/games.conf` |
-| karnas.noizze.net | 랜딩, `/play/`, `/account/`, `/api/` | `/var/www/mud/` (mud.noizze.net 과 같음) | `deploy/nginx/karnas.conf` |
+| karnas.noizze.net | 랜딩, `/play/`, `/account/`, `/market/`, `/admin/`, `/api/` | `/var/www/mud/` (mud.noizze.net 과 같음) | `deploy/nginx/karnas.conf` |
 
 80 포트는 두 주소 모두 `deploy/nginx/games-karnas-http.conf` 가 맡습니다. ACME
 확인 경로만 열고 나머지는 443 으로 보냅니다. `/ws`, `/admin` 은 mud.noizze.net 에만
@@ -130,6 +131,28 @@ curl -sI https://karnas.noizze.net/play/index.wasm | grep -i content-type   # ap
 sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/account/index.html
 curl -s https://karnas.noizze.net/api/health          # {"ok": true, ...}
 curl -sI https://karnas.noizze.net/account/ | grep -i content-security-policy
+```
+
+## 경매장
+
+`/market/` 은 웹 전용 위탁 거래(고정가와 입찰) 페이지입니다(정적, 바닐라 JS). 같은 출처의
+`/api/market/*` 를 부르며 nginx 는 바꿀 것 없이 기존 `/api/` 프록시를 씁니다. 로그인은 계정
+페이지에서 하고 돌아옵니다(`/account/?next=/market/`). 목록·상세는 웹 로그인이면 보이고, 팔기·사기·
+입찰·수령은 2단계 인증을 마친 세션만 됩니다. 계정 페이지 첫 화면에 경매장 링크가 있습니다.
+
+- 정적 파일은 랜딩과 같이 올립니다(`public/*` 에 `market/` 이 들어 있다).
+  `market/index.html` 과 `account/index.html` 의 `?v=` 도 '자산 버전' 절처럼 바꿉니다.
+- `deploy/nginx/karnas.conf` 의 `/market/` 위치가 `/account/` 와 같은 CSP·`X-Frame-Options: DENY`·
+  `Cache-Control: no-store` 를 붙입니다. 운영 conf 에 이 위치를 더한 뒤 `nginx -t` 로 확인합니다.
+- 경매장을 열고 닫는 것은 서버 설정 `market.enabled`(`ops_settings`, 기본 꺼짐)입니다. 꺼져 있으면
+  API 가 `SERVICE_UNAVAILABLE` 이고 페이지는 "준비 중" 을 보입니다. 페이지를 먼저 올려 두어도 됩니다.
+- 시험 재화 기간(서버 설정 `market.test_units`)에는 가격·잔액마다 "시험 재화" 표시가 붙고 실제 통화
+  환산값을 숨깁니다. 판매자 표시는 지갑 화면처럼 웹 서비스의 `KARNAS_PAY_SELLER` 가 있을 때만 보입니다.
+
+```bash
+sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/market/index.html /var/www/mud/account/index.html
+curl -sI https://karnas.noizze.net/market/ | grep -i content-security-policy
+curl -s https://karnas.noizze.net/api/market/listings      # 로그인 없이 401 SESSION_EXPIRED
 ```
 
 ## 관리 화면
