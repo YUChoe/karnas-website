@@ -26,6 +26,7 @@
   <button type="button" data-tab="dashboard" data-i18n="tab.dashboard">Dashboard</button>
   <button type="button" data-tab="accounts" data-i18n="tab.accounts">Accounts</button>
   <button type="button" data-tab="wallet" data-i18n="tab.wallet">Wallet</button>
+  <button type="button" data-tab="market" data-i18n="tab.market">Market</button>
   <button type="button" data-tab="world" data-i18n="tab.world">World</button>
   <button type="button" data-tab="map" data-i18n="tab.map">Map</button>
   <button type="button" data-tab="actions" data-i18n="tab.actions">Actions</button>
@@ -54,7 +55,6 @@
   <div data-stats></div>
   <h2 data-i18n="dashboard.recent">Recent admin actions</h2>
   <div data-recent></div>
-  <p class="note" data-i18n="dashboard.later">Wallet, market and settings screens arrive with the wallet and auction-house features.</p>
 </section>
 
 <section data-view="accounts" hidden>
@@ -85,6 +85,27 @@
   </form>
   <div data-wallet-matches></div>
   <div data-wallet-detail hidden></div>
+</section>
+
+<section data-view="market" hidden>
+  <h1 data-i18n="market.title">Market</h1>
+  <div class="actions" data-market-modes>
+    <button class="button" type="button" data-market-mode="flags" data-i18n="market.flags">Flag queue</button>
+    <button class="button" type="button" data-market-mode="listings" data-i18n="market.listings">Listings</button>
+    <button class="button" type="button" data-market-mode="trades" data-i18n="market.trades">Trades</button>
+    <button class="button" type="button" data-market-mode="bids" data-i18n="market.bids">Bids</button>
+    <button class="button" type="button" data-market-mode="settings" data-i18n="market.settings">Settings</button>
+  </div>
+  <form data-form="market-filter" class="row">
+    <input name="player" data-i18n-placeholder="market.f_player" placeholder="account (username or id)">
+    <input name="template" data-i18n-placeholder="market.f_template" placeholder="template id">
+    <input name="status" data-i18n-placeholder="market.f_status" placeholder="status">
+    <input name="from" placeholder="YYYY-MM-DD">
+    <input name="to" placeholder="YYYY-MM-DD">
+    <button class="button primary" type="submit" data-i18n="market.search">Search</button>
+  </form>
+  <div data-market-list></div>
+  <div data-market-detail hidden></div>
 </section>
 
 <section data-view="world" hidden>
@@ -140,9 +161,11 @@
 </main>
 
 <script src="/admin/text.js?v=5"></script>
-<script src="/admin/admin.js?v=1"></script>
+<script src="/admin/text-market.js?v=1"></script>
+<script src="/admin/admin.js?v=2"></script>
 <script src="/admin/accounts.js?v=5"></script>
 <script src="/admin/wallet.js?v=1"></script>
+<script src="/admin/market.js?v=1"></script>
 <script src="/admin/world.js?v=1"></script>
 <script src="/admin/map.js?v=1"></script>
 </body>

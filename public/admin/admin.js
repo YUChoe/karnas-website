@@ -238,6 +238,9 @@ var Admin = (function () {
       });
       counts.appendChild(el('dt', { text: text('count.sanctioned') }));
       counts.appendChild(el('dd', { text: String(result.body.sanctioned_accounts) }));
+      // 경매 탐지 큐의 열린 표시(admin-console C8). 경매 탭의 탐지 큐에서 처리한다
+      counts.appendChild(el('dt', { text: text('count.open_flags') }));
+      counts.appendChild(el('dd', { text: String(result.body.open_flags || 0) }));
       fill('[data-recent]', table(result.body.recent_audit,
         ['ts', 'actor_name', 'channel', 'operation', 'target_id', 'result', 'reason_code']));
     });
