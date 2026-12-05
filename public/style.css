@@ -26,7 +26,18 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font: 16px/1.7 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  /*
+   * 영문은 Georgia 세리프를 쓰고, 한글은 산세리프로 그린다. Georgia 와 Times 에는
+   * 한글 글리프가 없으므로 끝을 serif 로 두면 한글이 바탕·명조로 떨어진다.
+   */
+  font: 16px/1.7 Georgia, 'Times New Roman', 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+
+/* 한국어 화면은 숫자·영문까지 산세리프로 맞춘다(게임 목록 페이지와 같은 스택) */
+html:lang(ko) body {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 
 h1,
