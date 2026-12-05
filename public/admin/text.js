@@ -80,8 +80,6 @@ window.ADMIN_TEXT = {
     en: 'Delete {name} and all its rows permanently.',
     ko: '{name} 계정과 딸린 행을 완전히 지웁니다.'
   },
-  'accounts.delete_reason': { en: 'Reason (required)', ko: '사유(필수)' },
-  'accounts.delete_retype': { en: 'Type "{name}" again', ko: '아이디 "{name}" 다시 입력' },
   'accounts.sending': { en: 'Sending…', ko: '보내는 중…' },
   'accounts.confirm_ok': { en: 'Confirm', ko: '확인' },
   'accounts.confirm_cancel': { en: 'Cancel', ko: '취소' },

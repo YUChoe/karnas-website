@@ -153,16 +153,14 @@
     }
   }
 
+  // 서버가 사유를 필수로 받으므로 화면이 고정 사유를 보낸다. 감사 기록에 이 사유가 남는다
+  var DELETE_REASON = '관리 화면에서 삭제';
+
   function confirmRemove(id, username) {
-    var reason = A.el('input', { type: 'text', size: '40', autocomplete: 'off' });
-    var retype = A.el('input', { type: 'text', size: '24', autocomplete: 'off' });
-    openConfirm(t('accounts.delete_lead', { name: username }), [
-      { label: t('accounts.delete_reason'), input: reason },
-      { label: t('accounts.delete_retype', { name: username }), input: retype }
-    ], function () {
-      return reason.value.trim() !== '' && retype.value === username;
+    openConfirm(t('accounts.delete_lead', { name: username }), [], function () {
+      return true;
     }, function () {
-      return A.api('DELETE', '/api/admin/accounts/' + id, { reason: reason.value.trim() }).then(function (result) {
+      return A.api('DELETE', '/api/admin/accounts/' + id, { reason: DELETE_REASON }).then(function (result) {
         // NOT_APPLICABLE: 옛 서버는 시험 표시가 없을 때(detail 에 test-marked), 새 서버는 관리자 계정일 때만 돌려준다
         var error = result.body && result.body.error;
         if (error && error.code === 'NOT_APPLICABLE') {
