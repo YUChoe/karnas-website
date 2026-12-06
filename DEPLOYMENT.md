@@ -12,8 +12,7 @@
           │         ├→ /market/     경매장 (이 저장소의 public/market/)
           │         ├→ /admin/      관리 화면 (이 저장소의 public/admin/, karnas.noizze.net)
           │         ├→ /api/        웹 서비스 :8402 (karnas-server, 계정 인증·관리 API)
-          │         ├→ /ws          게이트웨이 :3000 → MUD :4000
-          │         └→ /admin       게이트웨이 :3000 → MUD :4001
+          │         └→ /ws          게이트웨이 :3000 → MUD :4000
           │
 Godot ────┴→ nginx → /ws → 게이트웨이 → MUD 서버
 ```
@@ -62,7 +61,7 @@ SELinux 가 enforcing 이면 nginx 가 상위로 나갈 수 있어야 합니다.
 setsebool -P httpd_can_network_connect 1
 ```
 
-`/ws` 와 `/admin` 위치에는 `Upgrade`, `Connection` 헤더가 있어야 101 로
+`/ws` 위치에는 `Upgrade`, `Connection` 헤더가 있어야 101 로
 올라갑니다. 그 밖의 경로는 게이트웨이가 404 로 거부합니다.
 
 ## games.noizze.net, karnas.noizze.net
@@ -73,7 +72,7 @@ setsebool -P httpd_can_network_connect 1
 | karnas.noizze.net | 랜딩, `/play/`, `/account/`, `/market/`, `/admin/`, `/api/` | `/var/www/mud/` (mud.noizze.net 과 같음) | `deploy/nginx/karnas.conf` |
 
 80 포트는 두 주소 모두 `deploy/nginx/games-karnas-http.conf` 가 맡습니다. ACME
-확인 경로만 열고 나머지는 443 으로 보냅니다. `/ws`, `/admin` 은 mud.noizze.net 에만
+확인 경로만 열고 나머지는 443 으로 보냅니다. `/ws` 는 mud.noizze.net 에만
 있습니다. 기존 `conf.d/mud.conf` 는 바꾸지 않습니다.
 
 인증서는 certbot webroot 로 받습니다. 운영 certbot 에는 nginx 플러그인이 없고,
@@ -167,8 +166,9 @@ curl -s https://karnas.noizze.net/api/market/listings      # 로그인 없이 40
 - `deploy/nginx/karnas.conf` 의 `/admin/` 위치가 `X-Frame-Options: DENY` 와 CSP 를 붙입니다.
   접속 주소를 묶으려면 그 위치의 `allow`/`deny` 주석을 풉니다.
 - 지갑·경매·설정 화면은 지갑과 경매장 기능이 들어오면 붙습니다.
-- mud.noizze.net 의 `/admin`(게이트웨이 → 4001, Godot 어드민 패널)은 관리 화면 확인 뒤
-  닫습니다(별도 단계, owner 지시 때).
+- mud.noizze.net 의 옛 `/admin`(게이트웨이 → 4001, Godot 어드민 패널)은 닫습니다(item 99).
+  저장소의 `nginx.conf` 는 그 위치를 `return 404` 로 바꿨습니다(같은 웹 루트의 `admin/` 정적 파일이
+  보안 헤더 없이 열리지 않게). 운영 `conf.d/mud.conf` 반영은 운영 반영 절차를 따릅니다.
 
 ```bash
 sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/admin/index.html
