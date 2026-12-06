@@ -22,6 +22,11 @@ window.LANDING_TEXT = {
       + '멀티플레이 게임.'
   },
   'nav.home': { en: '← noizze games', ko: '← noizze games' },
+  'nav.login': { en: 'Log in', ko: '로그인' },
+  'nav.login.note': { en: 'New accounts are made in the game.', ko: '새 계정은 게임에서 만듭니다.' },
+  'nav.account': { en: 'Account', ko: '계정' },
+  'nav.market': { en: 'Market', ko: '경매장' },
+  'nav.logout': { en: 'Log out', ko: '로그아웃' },
   'brand': {
     en: 'The Karnas Chronicles',
     ko: '카르나스 연대기'
