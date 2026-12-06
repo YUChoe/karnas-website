@@ -167,7 +167,8 @@ curl -s https://karnas.noizze.net/api/market/listings      # 로그인 없이 40
   접속 주소를 묶으려면 그 위치의 `allow`/`deny` 주석을 풉니다.
 - 지갑·경매·설정 화면은 지갑과 경매장 기능이 들어오면 붙습니다.
 - mud.noizze.net 의 옛 `/admin`(게이트웨이 → 4001, Godot 어드민 패널)은 닫습니다(item 99).
-  저장소의 `nginx.conf` 에서는 지웠고, 운영 `conf.d/mud.conf` 반영은 운영 반영 절차를 따릅니다.
+  저장소의 `nginx.conf` 는 그 위치를 `return 404` 로 바꿨습니다(같은 웹 루트의 `admin/` 정적 파일이
+  보안 헤더 없이 열리지 않게). 운영 `conf.d/mud.conf` 반영은 운영 반영 절차를 따릅니다.
 
 ```bash
 sudo sed -i "s/?v=[0-9A-Za-z]*/?v=$V/g" /var/www/mud/admin/index.html
