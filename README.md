@@ -9,7 +9,7 @@
 
 | 저장소 | 역할 |
 |---|---|
-| `karnas-gateway` | WebSocket ↔ TCP 게이트웨이. nginx 가 `/ws`, `/admin` 을 프록시한다 |
+| `karnas-gateway` | WebSocket ↔ TCP 게이트웨이. nginx 가 `/ws` 를 프록시한다 |
 | `karnas-client` | Godot 클라이언트. 웹 빌드는 `/play/` 에 배포한다 |
 | `karnas-server` | MUD 서버. 프로토콜 계약은 `docs/protocol/` |
 
@@ -18,7 +18,7 @@
 ```
 ├── public/        랜딩 정적 자산 (index.html, style.css, app.js, text.js, title-logo.png)
 ├── public-games/  게임 목록 페이지 games.noizze.net (index.html, style.css, app.js, text.js, fonts/)
-├── nginx.conf     정적 루트, /play/, /ws·/admin 프록시
+├── nginx.conf     정적 루트, /play/, /ws 프록시
 ├── deploy/nginx/  games.noizze.net, karnas.noizze.net 운영 server 블록
 └── DEPLOYMENT.md  배포 절차
 ```

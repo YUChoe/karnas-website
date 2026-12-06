@@ -254,8 +254,14 @@ var Admin = (function () {
       }
       var stats = result.body;
       var online = (stats.players && stats.players.online) || [];
+      var rooms = stats.rooms || {};
+      var objects = stats.objects || {};
       var box = el('div', {}, [
         table([stats.counts || {}]),
+        el('h3', { text: text('dashboard.rooms') }),
+        table([rooms], ['total_rooms', 'rooms_with_players']),
+        el('h3', { text: text('dashboard.objects') + ' (' + (objects.total_objects || 0) + ')' }),
+        table(objects.by_location_type ? [objects.by_location_type] : []),
         el('h3', { text: text('dashboard.engine') }),
         table(stats.engine ? [stats.engine] : []),
         el('h3', { text: text('dashboard.online') + ' (' + online.length + ')' }),
