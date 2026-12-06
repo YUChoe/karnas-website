@@ -5,7 +5,8 @@
  * 랜딩만 영어로 두면 한국어 사용자가 소개조차 읽지 못한다.
  *
  * 계정 생성은 여기에 없다. Godot 클라이언트가 게임 채널의 `register` 로 직접
- * 만든다. 이 페이지는 소개와 플레이 방법 안내만 한다.
+ * 만든다. 이 페이지는 소개와 플레이 방법 안내, 위 막대의 로그인 입구만 둔다.
+ * 로그인 자체는 계정 페이지(/account/?next=/)가 하고 끝나면 여기로 돌려보낸다.
  */
 
 'use strict';
@@ -161,6 +162,63 @@ function hideMissingShots() {
   }
 }
 
+/* 위 막대의 로그인 상태 ------------------------------------------------- */
+
+/**
+ * 계정 페이지와 같은 웹 서비스 API 를 부른다. 세션은 HttpOnly 쿠키라 스크립트가
+ * 만지지 않고, 상태를 바꾸는 요청에는 서버가 요구하는 X-Karnas-Request 헤더를
+ * 붙인다(CSRF 방어).
+ */
+function api(method, path) {
+  var options = {
+    method: method,
+    credentials: 'same-origin',
+    headers: { 'Accept': 'application/json' }
+  };
+  if (method !== 'GET') {
+    options.headers['Content-Type'] = 'application/json';
+    options.headers['X-Karnas-Request'] = '1';
+    options.body = '{}';
+  }
+  return fetch(path, options).then(function (response) {
+    return response.json().catch(function () {
+      return {};
+    }).then(function (data) {
+      return { status: response.status, body: data };
+    });
+  }, function () {
+    return { status: 0, body: {} };
+  });
+}
+
+/**
+ * me 가 null 이면 로그아웃 상태로 그린다.
+ *
+ * 2단계 인증을 켰는데 아직 코드를 넣지 않은 세션(level 'password')도 로그인
+ * 전으로 본다. '로그인'을 누르면 계정 페이지가 코드 입력부터 이어 간다.
+ */
+function renderSession(me) {
+  var signedIn = !!me && (me.level === 'mfa' || !me.mfa);
+  document.querySelector('[data-session="out"]').hidden = signedIn;
+  document.querySelector('[data-session="in"]').hidden = !signedIn;
+  document.querySelector('[data-session-name]').textContent =
+    signedIn ? (me.display_name || me.username) : '';
+}
+
+function loadSession() {
+  api('GET', '/api/auth/me').then(function (result) {
+    renderSession(result.status === 200 ? result.body : null);
+  });
+}
+
+function logout(button) {
+  button.disabled = true;
+  api('POST', '/api/auth/logout').then(function () {
+    button.disabled = false;
+    loadSession();
+  });
+}
+
 function start() {
   each('.langs button', function (button) {
     button.addEventListener('click', function () {
@@ -172,8 +230,15 @@ function start() {
     link.href = GAMES_HOME;
   });
 
+  each('[data-logout]', function (button) {
+    button.addEventListener('click', function () {
+      logout(button);
+    });
+  });
+
   hideMissingShots();
   applyLocale(initialLocale());
+  loadSession();
 }
 
 if (document.readyState === 'loading') {

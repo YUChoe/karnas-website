@@ -6,7 +6,7 @@
 <title>The Karnas Chronicles: Divided Dominion</title>
 <meta name="description" data-i18n-content="meta.description"
       content="A text-based multiplayer game set in what is left of the kingdom of Karnas after its war with the mages.">
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 
@@ -15,10 +15,22 @@
     <a class="home" data-games-home data-i18n="nav.home">← noizze games</a>
     <span class="brand" data-i18n="brand">The Karnas Chronicles</span>
   </span>
-  <nav class="langs" aria-label="Language">
-    <button type="button" data-locale="en" lang="en">English</button>
-    <button type="button" data-locale="ko" lang="ko">한국어</button>
-  </nav>
+  <span class="bar-end">
+    <span class="session" data-session="out" hidden>
+      <span class="session-note" data-i18n="nav.login.note">New accounts are made in the game.</span>
+      <a class="session-login" href="/account/?next=/" data-i18n="nav.login">Log in</a>
+    </span>
+    <span class="session" data-session="in" hidden>
+      <span class="session-name" data-session-name></span>
+      <a href="/account/" data-i18n="nav.account">Account</a>
+      <a href="/market/" data-i18n="nav.market">Market</a>
+      <button type="button" class="session-logout" data-logout data-i18n="nav.logout">Log out</button>
+    </span>
+    <nav class="langs" aria-label="Language">
+      <button type="button" data-locale="en" lang="en">English</button>
+      <button type="button" data-locale="ko" lang="ko">한국어</button>
+    </nav>
+  </span>
 </header>
 
 <main>
@@ -97,7 +109,7 @@
   <span data-i18n="footer.note">A game you play in text.</span>
 </footer>
 
-<script src="/text.js?v=1"></script>
-<script src="/app.js?v=1"></script>
+<script src="/text.js?v=2"></script>
+<script src="/app.js?v=2"></script>
 </body>
 </html>

@@ -112,6 +112,58 @@ footer.bar {
   color: var(--accent);
 }
 
+/* 위 막대 오른쪽: 로그인 입구와 언어 단추. 좁은 화면에서는 줄을 바꿔 넘치지 않게 한다 */
+.bar-end,
+.session {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+
+.bar-end {
+  justify-content: flex-end;
+}
+
+.session {
+  font-size: 0.9rem;
+}
+
+.session-note,
+.session-name {
+  color: var(--ink-dim);
+}
+
+.session a {
+  text-decoration: none;
+}
+
+.session a:hover,
+.session-logout:hover {
+  text-decoration: underline;
+}
+
+/* 선택된 언어 단추(테두리만 강조)와 헷갈리지 않게 채운 단추로 둔다 */
+.session a.session-login {
+  background: var(--accent);
+  color: var(--ground);
+  padding: 0.25rem 0.8rem;
+}
+
+.session a.session-login:hover {
+  text-decoration: none;
+  filter: brightness(1.1);
+}
+
+.session-logout {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+}
+
 .langs button {
   background: transparent;
   border: 1px solid var(--line);
@@ -260,6 +312,14 @@ figcaption {
 @media (max-width: 32rem) {
   h1 {
     font-size: 1.7rem;
+  }
+
+  .bar {
+    padding: 0.8rem 1rem;
+  }
+
+  .bar-end {
+    justify-content: flex-start;
   }
 
   main {

@@ -23,8 +23,8 @@
 └── DEPLOYMENT.md  배포 절차
 ```
 
-랜딩은 소개와 내려받기 안내뿐입니다. 계정 생성은 없고, Godot 클라이언트가 게임
-채널의 `register` 로 직접 합니다. 빌드 도구 없는 HTML, CSS, 바닐라
+랜딩은 소개와 내려받기 안내, 위 막대의 로그인 입구(`/account/?next=/`)만 둡니다.
+계정 생성은 없고, Godot 클라이언트가 게임 채널의 `register` 로 직접 합니다. 빌드 도구 없는 HTML, CSS, 바닐라
 JavaScript 입니다.
 
 문구는 `public/text.js` 에 영어와 한국어로 있습니다. 영어 문구는 영국 영어로
