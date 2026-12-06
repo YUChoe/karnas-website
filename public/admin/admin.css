@@ -247,6 +247,12 @@ tr.pick:hover td {
   color: var(--accent);
 }
 
+/* 제단 방(교회 제단, 돌 제단). 플레이어·몬스터 테두리와 겹쳐도 보이게 바탕색으로 */
+.cell.has-altar {
+  background: #2a3a52;
+  font-weight: 700;
+}
+
 .result {
   padding: 0.8rem;
   border: 1px solid var(--line);

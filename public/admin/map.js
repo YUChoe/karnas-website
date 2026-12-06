@@ -40,8 +40,13 @@
 
   /* 맵 ------------------------------------------------------------------ */
 
+  /* 제단: 서버가 저장된 레이아웃의 제단 사물(altar, altar_stone)로 정한다. 방에는 이름 열이 없어 제단 이름을 쓴다 */
+  function altarName(room) {
+    return room.altar ? (t('map.altar.' + room.altar) || room.altar) : '';
+  }
+
   function marker(room) {
-    var parts = [];
+    var parts = room.altar ? ['◆'] : [];
     if (room.player_count) { parts.push('P' + room.player_count); }
     if (room.creature_count) { parts.push('M' + room.creature_count); }
     if (room.item_count) { parts.push('I' + room.item_count); }
@@ -50,7 +55,8 @@
 
   function tooltip(room) {
     var blocked = (room.blocked_exits || []).join(', ') || '-';
-    return '(' + room.x + ', ' + room.y + ') ' + room.room_type + '\n' + t('map.blocked') + ': ' + blocked +
+    return (room.altar ? altarName(room) + '\n' : '') +
+      '(' + room.x + ', ' + room.y + ') ' + room.room_type + '\n' + t('map.blocked') + ': ' + blocked +
       '\n' + t('map.counts', { p: room.player_count, m: room.creature_count, i: room.item_count });
   }
 
@@ -65,7 +71,7 @@
         runAction('room_info', { x: room.x, y: room.y });
       } });
       A.fill('[data-map-detail]', A.el('div', { class: 'box' }, [
-        A.el('h2', { text: '(' + room.x + ', ' + room.y + ') ' + row.room_type }),
+        A.el('h2', { text: '(' + room.x + ', ' + room.y + ') ' + row.room_type + (room.altar ? ' · ' + altarName(room) : '') }),
         A.el('p', { text: row.description_en || '' }),
         A.el('p', { text: row.description_ko || '' }),
         A.table([{ id: row.id, blocked_exits: row.blocked_exits, tags: row.tags, factions: room.factions }]),
@@ -114,7 +120,8 @@
           grid.appendChild(A.el('span', { class: 'cell empty', title: '(' + x + ', ' + y + ')' }));
           continue;
         }
-        var cls = 'cell room' + (room.player_count ? ' has-player' : '') + (room.creature_count ? ' has-monster' : '');
+        var cls = 'cell room' + (room.player_count ? ' has-player' : '') + (room.creature_count ? ' has-monster' : '') +
+          (room.altar ? ' has-altar' : '');
         grid.appendChild(A.el('button', {
           type: 'button', class: cls, title: tooltip(room), text: marker(room),
           onclick: (function (r) { return function () { detail(r); }; }(room))
