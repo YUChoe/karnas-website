@@ -182,7 +182,8 @@ curl -sI https://karnas.noizze.net/admin/ | grep -i x-frame-options   # DENY
 (`noizzegame/karnas`)에서, 소식은 디스코드에서 나눕니다. 파일을 이 사이트에 올리지
 않으므로 nginx 에 내려받기 경로가 없습니다.
 
-itch.io 와 디스코드 링크는 `public/index.html` 의 '플레이 방법' 절에 있습니다.
+랜딩에는 내려받기 링크가 없습니다(item 132, 2026-12-12). 스토어 단추(Steam, Google Play,
+App Store)는 스토어 페이지가 열릴 때까지 링크 없는 'COMING SOON' 글자 단추입니다.
 
 ## 웹 클라이언트
 

@@ -1,11 +1,11 @@
 /*
  * 랜딩 사이트 스타일.
  *
- * 빌드 도구를 쓰지 않는다. 게임 소개, 스크린샷, 다운로드, 회원가입 폼 하나에
- * 번들러를 도입할 이득이 없다.
+ * 빌드 도구를 쓰지 않는다. 한 화면 남짓의 소개 페이지(로고와 세 문장, 대표 이미지,
+ * 특징 다섯 줄과 게임 화면, 스토어 단추)에 번들러를 도입할 이득이 없다.
  *
  * 한국어와 영어를 같은 문서에서 전환하므로 글자 수 차이를 견디는 배치를 쓴다.
- * 고정 높이를 두지 않고 흐름에 맡긴다.
+ * 고정 높이를 두지 않고 흐름에 맡긴다. 영문은 Georgia 세리프, 한글은 산세리프다.
  */
 
 :root {
@@ -15,7 +15,11 @@
   --panel: #1e1b17;
   --line: #34302a;
   --accent: #c8a45c;
-  --measure: 62rem;
+  --green: #2c4a33;
+  --shot-bg: #211c17;
+  --measure: 76rem;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 
 * {
@@ -26,58 +30,23 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  /*
-   * 영문은 Georgia 세리프를 쓰고, 한글은 산세리프로 그린다. Georgia 와 Times 에는
-   * 한글 글리프가 없으므로 끝을 serif 로 두면 한글이 바탕·명조로 떨어진다.
-   */
-  font: 16px/1.7 Georgia, 'Times New Roman', 'Apple SD Gothic Neo',
+  font: 16px/1.6 Georgia, 'Times New Roman', 'Apple SD Gothic Neo',
     'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 
-/* 한국어 화면은 숫자·영문까지 산세리프로 맞춘다(게임 목록 페이지와 같은 스택) */
 html:lang(ko) body {
-  font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo',
-    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-family: var(--sans);
+  word-break: keep-all;
 }
 
-h1,
-h2,
-h3 {
-  font-weight: 600;
-  line-height: 1.3;
-  margin: 0 0 0.6em;
-}
-
-h1 {
-  font-size: 2.2rem;
-}
-
-h2 {
-  font-size: 1.5rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 0.4em;
-}
-
-h3 {
-  font-size: 1.1rem;
-  color: var(--accent);
-}
-
-p {
-  margin: 0 0 1em;
-}
-
-a {
-  color: var(--accent);
-}
-
+/* 위 막대. 브랜드 앞에 K 아이콘을 둔다 */
 .bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  padding: 0.8rem 1.5rem;
+  padding: 0.7rem 1.5rem;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
 }
@@ -86,33 +55,10 @@ footer.bar {
   border-bottom: 0;
   border-top: 1px solid var(--line);
   color: var(--ink-dim);
-  font-size: 0.9rem;
-}
-
-.brand {
-  letter-spacing: 0.04em;
-  color: var(--accent);
-}
-
-/* 게임 목록(games.noizze.net)으로 돌아가는 작은 링크 */
-.crumbs {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.3rem 1rem;
-}
-
-.home {
-  color: var(--ink-dim);
   font-size: 0.85rem;
-  text-decoration: none;
 }
 
-.home:hover {
-  color: var(--accent);
-}
-
-/* 위 막대 오른쪽: 로그인 입구와 언어 단추. 좁은 화면에서는 줄을 바꿔 넘치지 않게 한다 */
+.crumbs,
 .bar-end,
 .session {
   display: flex;
@@ -125,6 +71,29 @@ footer.bar {
   justify-content: flex-end;
 }
 
+/* 게임 목록(games.noizze.net)으로 돌아가는 작은 링크 */
+.home {
+  color: var(--ink-dim);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.home:hover {
+  color: var(--accent);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.brand img {
+  border-radius: 4px;
+}
+
 .session {
   font-size: 0.9rem;
 }
@@ -135,6 +104,7 @@ footer.bar {
 }
 
 .session a {
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -182,140 +152,157 @@ footer.bar {
 main {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 0 1.5rem 4rem;
+  padding: 2.2rem 1.5rem 2.5rem;
 }
 
-section {
-  margin: 3rem 0;
-}
-
+/* 첫 화면: 왼쪽 로고와 문장, 오른쪽 대표 이미지 */
 .hero {
-  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem;
+  align-items: center;
 }
 
-/*
- * 제목 로고. 원본이 562px 로 작아 그보다 넓게 늘리면 흐려진다. 좁은 화면에서만
- * 줄이고 비율은 width/height 속성과 height: auto 로 지킨다.
- */
+.title-logo {
+  margin: 0 0 1.2rem;
+}
+
 .title-logo img {
   display: block;
   width: 100%;
-  max-width: 562px;
+  max-width: 460px;
   height: auto;
 }
 
-.lede {
-  max-width: 44rem;
+.lead {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.65;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+.lead span {
+  display: block;
 }
 
-.button {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  background: var(--panel);
-  text-decoration: none;
-  cursor: pointer;
-  font: inherit;
-}
-
-.button:hover {
-  border-color: var(--accent);
-}
-
-.button.primary {
-  border-color: var(--accent);
+.lead span:first-child {
+  margin-bottom: 0.5em;
   color: var(--accent);
 }
 
-/* 플레이 방법. 버튼 폭을 맞춰 설명이 한 줄로 늘어서게 한다 */
-.ways {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.9rem;
-}
-
-.ways li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 1rem;
-}
-
-.ways .button {
-  min-width: 15rem;
-  text-align: center;
-}
-
-.ways span {
-  color: var(--ink-dim);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1.2rem;
-}
-
-.cards article {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  padding: 1.2rem;
-}
-
-.cards p {
-  margin: 0;
-  color: var(--ink-dim);
-}
-
-.shots {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 1.2rem;
-}
-
-figure {
+/* 대표 이미지(게임 화면) */
+.key-art {
   margin: 0;
   border: 1px solid var(--line);
-  background: var(--panel);
+  background: var(--shot-bg);
 }
 
-figure img {
+.key-art img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-figcaption {
-  padding: 0.7rem 1rem;
-  color: var(--ink-dim);
-  font-size: 0.9rem;
+/* 특징 다섯 줄: 제목 아래에 실제 게임 화면. 넓은 화면은 3 + 2 로 가운데 맞춘다 */
+.features {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.8rem 1.5rem;
 }
 
-.note {
+.features li {
+  flex: 0 1 calc((100% - 3rem) / 3);
+  min-width: 0;
+}
+
+.features strong {
+  display: block;
+  margin-bottom: 0.55rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--accent);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* 캡처마다 비율이 달라 16:9 상자에 넣고 남는 곳은 게임 바탕색으로 채운다 */
+.features img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  background: var(--shot-bg);
+}
+
+/* 스토어 단추. 스토어 페이지가 아직 없어 링크 없는 글자 단추다(공식 배지는 링크할 페이지가 있어야 쓴다) */
+.stores {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.stores h2 {
+  margin: 0 0 0.9rem;
+  font: 600 0.85rem/1 var(--sans);
+  letter-spacing: 0.25em;
   color: var(--ink-dim);
-  font-size: 0.9rem;
+}
+
+.store-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.store {
+  display: inline-block;
+  min-width: 11rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  color: var(--ink);
+  font: 600 1rem/1.2 var(--sans);
+  text-decoration: none;
+}
+
+.store small {
+  color: var(--ink-dim);
+  font-weight: 400;
 }
 
 [hidden] {
   display: none;
 }
 
-@media (max-width: 32rem) {
-  h1 {
-    font-size: 1.7rem;
+@media (max-width: 64rem) {
+  .features li {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
   }
 
+  .title-logo img {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 32rem) {
   .bar {
-    padding: 0.8rem 1rem;
+    padding: 0.7rem 1rem;
   }
 
   .bar-end {
@@ -323,6 +310,22 @@ figcaption {
   }
 
   main {
-    padding: 0 1rem 3rem;
+    padding: 1.6rem 1rem 2rem;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+  }
+
+  .features li {
+    flex-basis: 100%;
+  }
+
+  .store {
+    width: 100%;
+  }
+
+  .store-list li {
+    width: 100%;
   }
 }

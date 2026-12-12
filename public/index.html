@@ -5,19 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Karnas Chronicles: Divided Dominion</title>
 <meta name="description" data-i18n-content="meta.description"
-      content="A text-based multiplayer game set in what is left of the kingdom of Karnas after its war with the mages.">
+      content="The war ended in victory for the mages, led by the Archmage. In a fortress full of broken soldiers and refugees, can you become a hero?">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Karnas Chronicles">
+<meta property="og:title" content="The Karnas Chronicles: Divided Dominion">
+<meta property="og:description"
+      content="The war ended in victory for the mages, led by the Archmage. In a fortress full of broken soldiers and refugees, can you become a hero?">
+<meta property="og:url" content="https://karnas.noizze.net/">
+<meta property="og:image" content="https://karnas.noizze.net/img/og-church.jpg">
+<meta property="og:image:width" content="826">
+<meta property="og:image:height" content="434">
+<meta property="og:image:alt" content="A church hall lined with bookshelves in The Karnas Chronicles">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
 
 <header class="bar">
   <span class="crumbs">
     <a class="home" data-games-home data-i18n="nav.home">← noizze games</a>
-    <span class="brand" data-i18n="brand">The Karnas Chronicles</span>
+    <span class="brand">
+      <img src="/favicon.svg" width="22" height="22" alt="">
+      <span data-i18n="brand">The Karnas Chronicles</span>
+    </span>
   </span>
   <span class="bar-end">
     <span class="session" data-session="out" hidden>
@@ -40,80 +56,59 @@
 <main>
 
 <section class="hero">
-  <h1 class="title-logo">
-    <img src="/title-logo.png" width="562" height="275"
-         alt="The Karnas Chronicles: Divided Dominion">
-  </h1>
-  <p class="lede" data-i18n="hero.lede">The mages, led by the Archmage, won the war. Everyone knows that much. What nobody remembers clearly is their own past: where they came from, or how they lived before. You are no different.</p>
-  <p class="actions">
-    <a class="button primary" href="#download" data-i18n="download.title">Ways to play</a>
-  </p>
-</section>
-
-<section id="about">
-  <h2 data-i18n="about.title">Chapter one: Greyhaven</h2>
-  <div class="cards">
-    <article>
-      <h3 data-i18n="about.knights.title">The Ash Knights</h3>
-      <p data-i18n="about.knights.body">You came to the fortress as a refugee and now serve with the Ash Knights. Once Brother Marcus at the church has shown you the basics, you are free to go anywhere in or around the fortress.</p>
-    </article>
-    <article>
-      <h3 data-i18n="about.walls.title">Outside the walls</h3>
-      <p data-i18n="about.walls.body">Past the west gate there is a rubbish pit, and further west a village that has been ordered to leave. The stories of the first chapter can be taken in any order. Finish some of them and its last part opens.</p>
-    </article>
-    <article>
-      <h3 data-i18n="about.trade.title">Traders and gear</h3>
-      <p data-i18n="about.trade.body">The traders in the fortress sell gear and potions. Every item has a quality grade, and anything you no longer need can be sold back.</p>
-    </article>
+  <div class="pitch">
+    <h1 class="title-logo">
+      <img src="/title-logo.png" width="562" height="275"
+           alt="The Karnas Chronicles: Divided Dominion">
+    </h1>
+    <p class="lead">
+      <span data-i18n="pitch.1">The war ended in victory for the mages, led by the Archmage.</span>
+      <span data-i18n="pitch.2">In this fortress of broken soldiers and refugees,</span>
+      <span data-i18n="pitch.3">can you find your way through curses and conspiracy, carve out your own fate and become a hero?</span>
+    </p>
   </div>
-  <p class="note" data-i18n="about.language">Each room is shown as a 9 by 9 isometric grid. You can play in English or Korean, and when you log back in you carry on where you left off.</p>
-  <p class="note" data-i18n="about.price">The whole story is free. The only things for sale will be cosmetic skins, and those are not ready yet.</p>
+  <!-- 게임 화면은 언어별로 따로 찍었다. src 는 영어판, data-src-ko 는 한국어판(app.js 가 바꾼다) -->
+  <figure class="key-art">
+    <img src="/img/key-church-en.webp" data-src-ko="/img/key-church.webp" width="826" height="434"
+         alt="A church hall lined with bookshelves, with the priest and other figures" data-i18n-alt="img.key">
+  </figure>
 </section>
 
-<section id="screenshots">
-  <h2 data-i18n="shots.title">Screenshots</h2>
-  <div class="shots">
-    <figure data-shot>
-      <img src="/screenshots/town-square.png" alt="" data-i18n-alt="shots.town.alt">
-      <figcaption data-i18n="shots.town">The square inside the fortress.</figcaption>
-    </figure>
-    <figure data-shot>
-      <img src="/screenshots/dialogue.png" alt="" data-i18n-alt="shots.dialogue.alt">
-      <figcaption data-i18n="shots.dialogue">Talking to someone in the fortress.</figcaption>
-    </figure>
-    <figure data-shot>
-      <img src="/screenshots/combat.png" alt="" data-i18n-alt="shots.combat.alt">
-      <figcaption data-i18n="shots.combat">A fight.</figcaption>
-    </figure>
-  </div>
-  <p class="note" data-shots-empty hidden data-i18n="shots.pending">Screenshots are not ready yet.</p>
-</section>
+<ul class="features">
+  <li><strong data-i18n="f.world">A deep, layered world</strong>
+    <img src="/img/world-dialogue-en.webp" data-src-ko="/img/world-dialogue.webp" width="862" height="412"
+         alt="A conversation with the priest, with a list of replies" data-i18n-alt="img.world"></li>
+  <li><strong data-i18n="f.mmo">A classic semi-MMO adventure</strong>
+    <img src="/img/mmo-square-en.webp" data-src-ko="/img/mmo-square.webp" width="826" height="434"
+         alt="Four players standing together in the fortress square" data-i18n-alt="img.mmo"></li>
+  <li><strong data-i18n="f.turn">Turn-based combat</strong>
+    <img src="/img/combat-en.webp" data-src-ko="/img/combat.webp" width="1086" height="466"
+         alt="The combat screen, with damage numbers over a rat and the player" data-i18n-alt="img.turn"></li>
+  <li><strong data-i18n="f.growth">Grow your character your way</strong>
+    <img src="/img/growth-inventory-en.webp" data-src-ko="/img/growth-inventory.webp" width="638" height="418"
+         alt="The inventory, with a club, a leather cap and a leather jerkin equipped" data-i18n-alt="img.growth"></li>
+  <li><strong data-i18n="f.dungeon">Build your own dungeons and play them with friends</strong>
+    <img src="/img/dungeon-duo-en.webp" data-src-ko="/img/dungeon-duo.webp" width="1086" height="466"
+         alt="Two players fighting a cave lurker together in a dark cave" data-i18n-alt="img.dungeon"></li>
+</ul>
 
-<section id="download">
-  <h2 data-i18n="download.title">Ways to play</h2>
-  <ul class="ways">
-    <li>
-      <a class="button primary" href="https://noizzegame.itch.io/karnas"
-         target="_blank" rel="noopener noreferrer"
-         data-i18n="download.windows">Windows build (itch.io)</a>
-      <span data-i18n="download.windows.note">A test build from development. Unzip it and run it.</span>
-    </li>
-    <li>
-      <a class="button" href="https://discord.gg/5V87vSUbw"
-         target="_blank" rel="noopener noreferrer"
-         data-i18n="download.discord">Join the Discord</a>
-      <span data-i18n="download.discord.note">We post development news there and read what players tell us.</span>
-    </li>
+<section class="stores" aria-labelledby="stores-title">
+  <h2 id="stores-title">COMING SOON</h2>
+  <!-- 스토어 페이지가 아직 없어 링크 없는 글자 단추다. 열리면 각 스토어의 공식 배지와 링크로 바꾼다 -->
+  <ul class="store-list">
+    <li><span class="store">Steam</span></li>
+    <li><span class="store">Google Play</span></li>
+    <li><span class="store">App Store <small>(iPad)</small></span></li>
   </ul>
 </section>
 
 </main>
 
 <footer class="bar">
-  <span data-i18n="footer.note">A game you play in text.</span>
+  <span data-i18n="footer.note">The Karnas Chronicles: Divided Dominion · noizze games</span>
 </footer>
 
-<script src="/text.js?v=2"></script>
-<script src="/app.js?v=2"></script>
+<script src="/text.js?v=3"></script>
+<script src="/app.js?v=3"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
 ## 구성
 
 ```
-├── public/        랜딩 정적 자산 (index.html, style.css, app.js, text.js, title-logo.png)
+├── public/        랜딩 정적 자산 (index.html, style.css, app.js, text.js, title-logo.png, img/)
 ├── public-games/  게임 목록 페이지 games.noizze.net (index.html, style.css, app.js, text.js, fonts/)
 ├── icons/         사이트 아이콘(K) 원본 SVG 와 생성 스크립트 build.py
 ├── nginx.conf     정적 루트, /play/, /ws 프록시
@@ -24,7 +24,8 @@
 └── DEPLOYMENT.md  배포 절차
 ```
 
-랜딩은 소개와 내려받기 안내, 위 막대의 로그인 입구(`/account/?next=/`)만 둡니다.
+랜딩은 소개(세 문장, 특징 다섯 줄과 게임 화면, 출시 예정 스토어 단추)와 위 막대의 로그인 입구(`/account/?next=/`)만 둡니다.
+게임 화면(`public/img/`)은 언어별 webp 이고, 공유 미리보기(og:image)는 `img/og-church.jpg` 입니다.
 계정 생성은 없고, Godot 클라이언트가 게임 채널의 `register` 로 직접 합니다. 빌드 도구 없는 HTML, CSS, 바닐라
 JavaScript 입니다.
 

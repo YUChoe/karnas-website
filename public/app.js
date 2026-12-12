@@ -5,7 +5,7 @@
  * 랜딩만 영어로 두면 한국어 사용자가 소개조차 읽지 못한다.
  *
  * 계정 생성은 여기에 없다. Godot 클라이언트가 게임 채널의 `register` 로 직접
- * 만든다. 이 페이지는 소개와 플레이 방법 안내, 위 막대의 로그인 입구만 둔다.
+ * 만든다. 이 페이지는 소개와 위 막대의 로그인 입구만 둔다.
  * 로그인 자체는 계정 페이지(/account/?next=/)가 하고 끝나면 여기로 돌려보낸다.
  */
 
@@ -106,6 +106,7 @@ function applyLocale(next) {
     );
   });
 
+  applyImages();
   document.title = text('hero.title') || document.title;
 
   var select = document.getElementById('preferredLocale');
@@ -122,44 +123,19 @@ function each(selector, visit) {
 }
 
 /**
- * 이미지가 없으면 그 자리를 비운다.
- *
- * 깨진 이미지 표시를 남기면 준비 중인 자산이 결함처럼 보인다.
+ * 게임 화면 캡처를 언어에 맞춘다. 캡처는 언어별로 따로 찍었다(게임 UI 언어와 캐릭터
+ * 이름이 다르다). index.html 의 src 는 영어판, data-src-ko 는 한국어판이다.
  */
-function hideMissingShots() {
-  var figures = document.querySelectorAll('[data-shot]');
-  var remaining = figures.length;
-  var pending = document.querySelector('[data-shots-empty]');
-
-  function settle() {
-    remaining -= 1;
-    if (remaining <= 0 && pending) {
-      pending.hidden = document.querySelectorAll('[data-shot]:not([hidden])')
-        .length > 0;
+function applyImages() {
+  each('img[data-src-ko]', function (image) {
+    if (!image.dataset.srcEn) {
+      image.dataset.srcEn = image.getAttribute('src');
     }
-  }
-
-  for (var i = 0; i < figures.length; i += 1) {
-    (function (figure) {
-      var image = figure.querySelector('img');
-      if (!image) {
-        settle();
-        return;
-      }
-      if (image.complete) {
-        if (image.naturalWidth === 0) {
-          figure.hidden = true;
-        }
-        settle();
-        return;
-      }
-      image.addEventListener('load', settle);
-      image.addEventListener('error', function () {
-        figure.hidden = true;
-        settle();
-      });
-    })(figures[i]);
-  }
+    var next = locale === 'ko' ? image.dataset.srcKo : image.dataset.srcEn;
+    if (image.getAttribute('src') !== next) {
+      image.setAttribute('src', next);
+    }
+  });
 }
 
 /* 위 막대의 로그인 상태 ------------------------------------------------- */
@@ -236,7 +212,6 @@ function start() {
     });
   });
 
-  hideMissingShots();
   applyLocale(initialLocale());
   loadSession();
 }

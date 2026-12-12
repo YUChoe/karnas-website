@@ -4,10 +4,8 @@
  * 로직과 나누어 두는 것은 게임 클라이언트와 같은 방식이다. 문구를 고치는 일과
  * 동작을 고치는 일이 서로 섞이지 않는다.
  *
- * 내용은 MVP 범위(기획 위키 plan.mvp-scope)와 서버 docs/world/WorldView.md 에
- * 있는 것만 쓴다. 아직 없는 기능은 있다고 쓰지 않는다. 첫 장 결말의 실마리는
- * 스포일러라 쓰지 않는다. 고유명사 영어 표기는 서버 번역(Greyhaven, Ash
- * Knights, Archmage)을 따른다.
+ * 소개 문구는 owner 가 정한 피칭(item 132, 2026-12-12)이다. 세 문장과 특징 다섯 줄을
+ * 바꿀 때는 owner 확인을 받는다. 고유명사 영어 표기는 서버 번역(Archmage)을 따른다.
  *
  * 영어는 영국 철자를 쓴다.
  */
@@ -16,10 +14,10 @@
 
 window.LANDING_TEXT = {
   'meta.description': {
-    en: 'A text-based multiplayer game set in what is left of the kingdom of '
-      + 'Karnas after its war with the mages.',
-    ko: '마법사들과의 전쟁에서 무너진 카르나스 왕국을 배경으로 한 텍스트 기반 '
-      + '멀티플레이 게임.'
+    en: 'The war ended in victory for the mages, led by the Archmage. In a '
+      + 'fortress full of broken soldiers and refugees, can you become a hero?',
+    ko: '전쟁은 대마법사가 이끄는 마법사들의 승리로 끝났습니다. 패잔병과 난민으로 '
+      + '가득한 요새에서, 당신은 영웅이 될 수 있을까요?'
   },
   'nav.home': { en: '← noizze games', ko: '← noizze games' },
   'nav.login': { en: 'Log in', ko: '로그인' },
@@ -35,115 +33,57 @@ window.LANDING_TEXT = {
     en: 'The Karnas Chronicles: Divided Dominion',
     ko: '카르나스 연대기: 분할된 지배권'
   },
-  'hero.lede': {
-    en:
-      'The mages, led by the Archmage, won the war. Everyone knows that much. ' +
-      'What nobody remembers clearly is their own past: where they came from, ' +
-      'or how they lived before. You are no different.',
-    ko:
-      '전쟁은 대마법사가 이끄는 마법사들의 승리로 끝났습니다. 여기까지는 누구나 ' +
-      '압니다. 하지만 자기가 어디서 왔고 전에는 어떻게 살았는지 또렷이 기억하는 ' +
-      '사람은 없습니다. 당신도 그렇습니다.'
+
+  'pitch.1': {
+    en: 'The war ended in victory for the mages, led by the Archmage.',
+    ko: '전쟁은 대마법사가 이끄는 마법사들의 승리로 끝났습니다.'
+  },
+  'pitch.2': {
+    en: 'In this fortress of broken soldiers and refugees,',
+    ko: '패잔병과 난민으로 가득한 이 요새에서'
+  },
+  'pitch.3': {
+    en: 'can you find your way through curses and conspiracy, carve out your '
+      + 'own fate and become a hero?',
+    ko: '당신은 저주와 음모를 헤치고 운명을 개척해 영웅이 될 수 있을까요?'
   },
 
-  'about.title': { en: 'Chapter one: Greyhaven', ko: '첫 장: 잿빛 항구 요새' },
-  'about.knights.title': { en: 'The Ash Knights', ko: '잿빛 기사단' },
-  'about.knights.body': {
-    en:
-      'You came to the fortress as a refugee and now serve with the Ash ' +
-      'Knights. Once Brother Marcus at the church has shown you the basics, ' +
-      'you are free to go anywhere in or around the fortress.',
-    ko:
-      '당신은 요새로 들어온 난민이었고, 지금은 잿빛 기사단 소속입니다. 교회의 ' +
-      '마르쿠스 수도사에게 기본을 배우고 나면 요새 안팎 어디든 갈 수 있습니다.'
-  },
-  'about.walls.title': { en: 'Outside the walls', ko: '성벽 밖' },
-  'about.walls.body': {
-    en:
-      'Past the west gate there is a rubbish pit, and further west a village ' +
-      'that has been ordered to leave. The stories of the first chapter can be ' +
-      'taken in any order. Finish some of them and its last part opens.',
-    ko:
-      '서문 밖에는 쓰레기장이 있고, 더 서쪽에는 이주 명령을 받은 마을이 있습니다. ' +
-      '첫 장의 이야기들은 순서 없이 해도 됩니다. 그중 몇 개를 마치면 마지막 ' +
-      '이야기가 열립니다.'
-  },
-  'about.trade.title': { en: 'Traders and gear', ko: '상인과 물건' },
-  'about.trade.body': {
-    en:
-      'The traders in the fortress sell gear and potions. Every item has a ' +
-      'quality grade, and anything you no longer need can be sold back.',
-    ko:
-      '요새의 상인들은 장비와 물약을 팝니다. 물건마다 품질 등급이 있고, 쓰지 ' +
-      '않는 물건은 상인에게 되팔 수 있습니다.'
-  },
-  'about.language': {
-    en:
-      'Each room is shown as a 9 by 9 isometric grid. You can play in English ' +
-      'or Korean, and when you log back in you carry on where you left off.',
-    ko:
-      '방 하나는 9x9 칸의 아이소메트릭 화면으로 보입니다. 게임은 영어와 한국어로 ' +
-      '할 수 있고, 다시 접속하면 하던 곳에서 이어집니다.'
-  },
-  'about.price': {
-    en:
-      'The whole story is free. The only things for sale will be cosmetic ' +
-      'skins, and those are not ready yet.',
-    ko:
-      '이야기는 모두 무료입니다. 파는 것은 겉모습을 바꾸는 치장뿐이고, 그것도 ' +
-      '아직 준비 중입니다.'
+  'f.world': { en: 'A deep, layered world', ko: '깊이 있는 세계관' },
+  'f.mmo': { en: 'A classic semi-MMO adventure', ko: '정통 세미 MMO 어드벤처' },
+  'f.turn': { en: 'Turn-based combat', ko: '턴 기반 전투' },
+  'f.growth': { en: 'Grow your character your way', ko: '자유로운 캐릭터 육성' },
+  'f.dungeon': {
+    en: 'Build your own dungeons and play them with friends',
+    ko: '직접 만든 던전으로 친구들과 함께 즐기세요'
   },
 
-  'shots.title': { en: 'Screenshots', ko: '화면' },
-  'shots.town': {
-    en: 'The square inside the fortress.',
-    ko: '요새 안 광장.'
+  'img.key': {
+    en: 'A church hall lined with bookshelves, with the priest and other figures',
+    ko: '책장이 늘어선 교회 안, 사제와 사람들'
   },
-  'shots.town.alt': {
-    en: 'The game client showing the square inside the fortress',
-    ko: '요새 안 광장을 보여 주는 게임 화면'
+  'img.world': {
+    en: 'A conversation with the priest, with a list of replies',
+    ko: '사제와 나누는 대화와 선택지'
   },
-  'shots.dialogue': {
-    en: 'Talking to someone in the fortress.',
-    ko: '요새 사람과 나누는 대화.'
+  'img.mmo': {
+    en: 'Four players standing together in the fortress square',
+    ko: '요새 광장에 함께 선 플레이어 넷'
   },
-  'shots.dialogue.alt': {
-    en: 'A conversation with an NPC and a list of replies',
-    ko: 'NPC 와의 대화와 선택지 목록'
+  'img.turn': {
+    en: 'The combat screen, with damage numbers over a rat and the player',
+    ko: '쥐와 플레이어 위에 데미지 숫자가 뜬 전투 화면'
   },
-  'shots.combat': {
-    en: 'A fight.',
-    ko: '전투.'
+  'img.growth': {
+    en: 'The inventory, with a club, a leather cap and a leather jerkin equipped',
+    ko: '곤봉, 가죽 모자, 가죽 조끼를 장착한 인벤토리'
   },
-  'shots.combat.alt': {
-    en: 'A turn-based fight showing health and the turn order',
-    ko: '체력과 턴 순서를 보여 주는 턴 방식 전투'
-  },
-  'shots.pending': {
-    en: 'Screenshots are not ready yet.',
-    ko: '화면 이미지는 아직 준비 중입니다.'
-  },
-
-  'download.title': { en: 'Ways to play', ko: '플레이 방법' },
-  'download.windows': {
-    en: 'Windows build (itch.io)',
-    ko: 'Windows 빌드 (itch.io)'
-  },
-  'download.windows.note': {
-    en: 'A test build from development. Unzip it and run it.',
-    ko: '개발 중인 시험용 빌드입니다. 압축을 풀고 실행하면 됩니다.'
-  },
-  'download.discord': {
-    en: 'Join the Discord',
-    ko: '디스코드 참여하기'
-  },
-  'download.discord.note': {
-    en: 'We post development news there and read what players tell us.',
-    ko: '개발 소식을 올리고 플레이어 의견을 받는 곳입니다.'
+  'img.dungeon': {
+    en: 'Two players fighting a cave lurker together in a dark cave',
+    ko: '어두운 동굴에서 둘이 함께 동굴 잠복자와 싸우는 장면'
   },
 
   'footer.note': {
-    en: 'A game you play in text.',
-    ko: '글로 하는 게임.'
+    en: 'The Karnas Chronicles: Divided Dominion · noizze games',
+    ko: '카르나스 연대기: 분할된 지배권 · noizze games'
   }
 };
