@@ -18,6 +18,7 @@
 ```
 ├── public/        랜딩 정적 자산 (index.html, style.css, app.js, text.js, title-logo.png)
 ├── public-games/  게임 목록 페이지 games.noizze.net (index.html, style.css, app.js, text.js, fonts/)
+├── icons/         사이트 아이콘(K) 원본 SVG 와 생성 스크립트 build.py
 ├── nginx.conf     정적 루트, /play/, /ws 프록시
 ├── deploy/nginx/  games.noizze.net, karnas.noizze.net 운영 server 블록
 └── DEPLOYMENT.md  배포 절차
@@ -51,3 +52,9 @@ python -m http.server 8081 -d public-games    # 게임 목록 페이지
 ## 라이선스
 
 MIT
+
+사이트 아이콘의 K 는 Berkshire Swash 글꼴의 글리프를 외곽선 path 로 바꾼 것입니다.
+(c) 2012 Brian J. Bonislawsky DBA Astigmatic, Reserved Font Name "Berkshire Swash",
+SIL Open Font License 1.1([icons/OFL-BerkshireSwash.txt](./icons/OFL-BerkshireSwash.txt)).
+글꼴 파일은 저장소에 넣지 않습니다. 게임 목록 페이지의 Anton 글꼴(SIL OFL 1.1)은
+`public-games/fonts/OFL-Anton.txt` 를 보십시오.
