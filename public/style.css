@@ -389,3 +389,117 @@ html:lang(ko) .market h2 {
     width: 100%;
   }
 }
+
+/* 게임 화면 크게 보기(app.js 가 만든다). 원본 비율로 화면에 맞추고 설명은 아래에 둔다 */
+.key-art img,
+.features img {
+  cursor: zoom-in;
+}
+
+html.lb-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 3.5rem 1.5rem;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 9rem);
+  object-fit: contain;
+}
+
+.lightbox figcaption {
+  margin-top: 0.75rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.lightbox button {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox button:hover,
+.lightbox button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lb-close {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.lb-prev,
+.lb-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-prev {
+  left: 0.4rem;
+}
+
+.lb-next {
+  right: 0.4rem;
+}
+
+.lb-single .lb-prev,
+.lb-single .lb-next {
+  display: none;
+}
+
+@media (max-width: 32rem) {
+  .lightbox {
+    padding: 3.5rem 0.5rem 4.5rem;
+  }
+
+  .lb-prev,
+  .lb-next {
+    top: auto;
+    bottom: 0.75rem;
+    transform: none;
+  }
+
+  .lb-prev {
+    left: calc(50% - 3.5rem);
+  }
+
+  .lb-next {
+    right: calc(50% - 3.5rem);
+  }
+}

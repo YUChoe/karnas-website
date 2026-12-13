@@ -138,6 +138,123 @@ function applyImages() {
   });
 }
 
+/* 게임 화면 크게 보기 ------------------------------------------------- */
+
+/** 확대할 게임 화면. 묶음(대표 화면, 특징 목록) 안에서만 좌우로 넘긴다. */
+var ZOOM_GROUPS = ['.key-art img', '.features img'];
+
+var zoom = { box: null, image: null, caption: null, group: [], index: 0, opener: null };
+
+function buildZoom() {
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.hidden = true;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>'
+    + '<button type="button" class="lb-close">×</button>'
+    + '<button type="button" class="lb-prev">‹</button>'
+    + '<button type="button" class="lb-next">›</button>';
+  document.body.appendChild(box);
+
+  zoom.box = box;
+  zoom.image = box.querySelector('img');
+  zoom.caption = box.querySelector('figcaption');
+
+  // 버튼이 아닌 곳(어두운 바탕, 그림)을 누르면 닫는다. 그림 상자는 화면에 맞춰 커서 여백도 그림 요소다
+  box.addEventListener('click', function (event) {
+    if (event.target.tagName !== 'BUTTON') {
+      closeZoom();
+    }
+  });
+  box.querySelector('.lb-close').addEventListener('click', closeZoom);
+  box.querySelector('.lb-prev').addEventListener('click', function () { stepZoom(-1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { stepZoom(1); });
+  box.addEventListener('keydown', zoomKey);
+}
+
+function showZoom() {
+  var source = zoom.group[zoom.index];
+  zoom.image.src = source.getAttribute('src');
+  zoom.image.alt = source.alt;
+  zoom.caption.textContent = source.alt;
+}
+
+function openZoom(group, index) {
+  zoom.group = group;
+  zoom.index = index;
+  zoom.opener = group[index];
+  zoom.box.setAttribute('aria-label', text('lb.dialog') || 'Enlarged game screen');
+  [['.lb-close', 'lb.close', 'Close'], ['.lb-prev', 'lb.prev', 'Previous image'],
+    ['.lb-next', 'lb.next', 'Next image']].forEach(function (item) {
+    zoom.box.querySelector(item[0]).setAttribute('aria-label', text(item[1]) || item[2]);
+  });
+  zoom.box.classList.toggle('lb-single', group.length < 2);
+  showZoom();
+  zoom.box.hidden = false;
+  document.documentElement.classList.add('lb-open');
+  zoom.box.querySelector('.lb-close').focus();
+}
+
+function closeZoom() {
+  zoom.box.hidden = true;
+  document.documentElement.classList.remove('lb-open');
+  if (zoom.opener) {
+    zoom.opener.focus();
+  }
+}
+
+function stepZoom(delta) {
+  var count = zoom.group.length;
+  if (count < 2) {
+    return;
+  }
+  zoom.index = (zoom.index + delta + count) % count;
+  zoom.opener = zoom.group[zoom.index];
+  showZoom();
+}
+
+/** Esc 닫기, 좌우 화살표 넘기기, Tab 은 대화 상자 안의 버튼 사이에서만 돈다. */
+function zoomKey(event) {
+  if (event.key === 'Escape') {
+    closeZoom();
+  } else if (event.key === 'ArrowLeft') {
+    stepZoom(-1);
+  } else if (event.key === 'ArrowRight') {
+    stepZoom(1);
+  } else if (event.key === 'Tab') {
+    var buttons = Array.prototype.filter.call(
+      zoom.box.querySelectorAll('button'),
+      function (button) { return button.offsetParent !== null; }
+    );
+    var at = buttons.indexOf(document.activeElement);
+    var next = (at + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+    buttons[next].focus();
+  } else {
+    return;
+  }
+  event.preventDefault();
+}
+
+function initZoom() {
+  buildZoom();
+  ZOOM_GROUPS.forEach(function (selector) {
+    var group = Array.prototype.slice.call(document.querySelectorAll(selector));
+    group.forEach(function (image, index) {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
+      image.addEventListener('click', function () { openZoom(group, index); });
+      image.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openZoom(group, index);
+        }
+      });
+    });
+  });
+}
+
 /* 위 막대의 로그인 상태 ------------------------------------------------- */
 
 /**
@@ -213,6 +330,7 @@ function start() {
   });
 
   applyLocale(initialLocale());
+  initZoom();
   loadSession();
 }
 
