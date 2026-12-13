@@ -104,7 +104,7 @@ window.LANDING_TEXT = {
   },
   'm.c3.title': {
     en: 'Pay-to-win risk, designed out',
-    ko: 'Pay-to-win 논란을 설계에서 막았습니다'
+    ko: '설계에서 막은 Pay-to-win 위험'
   },
   'm.c3.body': {
     en: 'Essence of Life, the resource that makes a character stronger, binds to the '
