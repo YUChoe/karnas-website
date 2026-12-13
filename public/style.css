@@ -209,6 +209,11 @@ main {
   border-top: 1px solid var(--line);
 }
 
+/* 한글은 넓은 자간이면 글자가 떨어져 보여 경매장 제목만 줄인다 */
+html:lang(ko) .market h2 {
+  letter-spacing: 0.05em;
+}
+
 .market-headline {
   margin: 0 0 0.8rem;
   font-size: 1.5rem;
