@@ -166,6 +166,11 @@ window.LANDING_TEXT = {
     ko: '어두운 동굴에서 둘이 함께 동굴 잠복자와 싸우는 장면'
   },
 
+  'lb.dialog': { en: 'Enlarged game screen', ko: '크게 본 게임 화면' },
+  'lb.close': { en: 'Close', ko: '닫기' },
+  'lb.prev': { en: 'Previous image', ko: '이전 그림' },
+  'lb.next': { en: 'Next image', ko: '다음 그림' },
+
   'footer.note': {
     en: 'The Karnas Chronicles: Divided Dominion · noizze games',
     ko: '카르나스 연대기: 분할된 지배권 · noizze games'
