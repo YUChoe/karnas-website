@@ -2,7 +2,7 @@
  * 랜딩 사이트 스타일.
  *
  * 빌드 도구를 쓰지 않는다. 한 화면 남짓의 소개 페이지(로고와 세 문장, 대표 이미지,
- * 특징 다섯 줄과 게임 화면, 스토어 단추)에 번들러를 도입할 이득이 없다.
+ * 경매장 소개, 특징 다섯 줄과 게임 화면, 스토어 단추)에 번들러를 도입할 이득이 없다.
  *
  * 한국어와 영어를 같은 문서에서 전환하므로 글자 수 차이를 견디는 배치를 쓴다.
  * 고정 높이를 두지 않고 흐름에 맡긴다. 영문은 Georgia 세리프, 한글은 산세리프다.
@@ -202,6 +202,56 @@ main {
   height: auto;
 }
 
+/* 경매장 소개: 제목, 큰 문장, 본문, 카드 넷, 작은 글씨. 카드 제목은 특징 제목과 같은 모양이다 */
+.market {
+  margin-top: 2.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+/* 한글은 넓은 자간이면 글자가 떨어져 보여 경매장 제목만 줄인다 */
+html:lang(ko) .market h2 {
+  letter-spacing: 0.05em;
+}
+
+.market-headline {
+  margin: 0 0 0.8rem;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+.market-body {
+  max-width: 48rem;
+  margin: 0;
+}
+
+.market-cards {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.market-cards li {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.market-cards p {
+  margin: 0;
+  color: var(--ink-dim);
+}
+
+.market-note {
+  margin: 1.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+}
+
 /* 특징 다섯 줄: 제목 아래에 실제 게임 화면. 넓은 화면은 3 + 2 로 가운데 맞춘다 */
 .features {
   list-style: none;
@@ -220,7 +270,8 @@ main {
   min-width: 0;
 }
 
-.features strong {
+.features strong,
+.market-cards strong {
   display: block;
   margin-bottom: 0.55rem;
   padding-left: 0.7rem;
@@ -246,7 +297,8 @@ main {
   text-align: center;
 }
 
-.stores h2 {
+.stores h2,
+.market h2 {
   margin: 0 0 0.9rem;
   font: 600 0.85rem/1 var(--sans);
   letter-spacing: 0.25em;
@@ -298,6 +350,10 @@ main {
   .title-logo img {
     margin: 0 auto;
   }
+
+  .market-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 32rem) {
@@ -315,6 +371,10 @@ main {
 
   .lead {
     font-size: 1.05rem;
+  }
+
+  .market-headline {
+    font-size: 1.25rem;
   }
 
   .features li {
