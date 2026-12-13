@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
 
@@ -74,6 +74,24 @@
   </figure>
 </section>
 
+<!-- 경매장 소개(item 140). 문구는 owner 가 승인한 투자자용 피칭이다. 링크는 두지 않는다 -->
+<section class="market" aria-labelledby="market-title">
+  <h2 id="market-title" data-i18n="m.title">The Market</h2>
+  <p class="market-headline" data-i18n="m.headline">A player-driven economy, brokered by the house.</p>
+  <p class="market-body" data-i18n="m.body">Players in Karnas do not trade items with each other directly. A seller consigns an item to the company, and the company sells it to the buyer. Every trade is settled in premium currency, and fees apply at listing and at sale. Demand between players becomes a revenue path for the company.</p>
+  <ul class="market-cards">
+    <li><strong data-i18n="m.c1.title">Every listing is a currency sink</strong>
+      <p data-i18n="m.c1.body">A listing fee is burned when an item goes up, and 10% of the sale price is taken when it sells. Fixed-price sales and auctions are both supported, and stacks can be split, which keeps trades small and frequent. Purchases can be relisted immediately, so the same item can change hands several times, removing currency each time.</p></li>
+    <li><strong data-i18n="m.c2.title">Engagement that outlasts the play session</strong>
+      <p data-i18n="m.c2.body">The market runs on the web, outside the game client. Players check prices, bid and collect wins from a phone browser. That gives them a reason to come back to their account on days they do not play, through a channel the company runs itself, with no app-store cut.</p></li>
+    <li><strong data-i18n="m.c3.title">Pay-to-win risk, designed out</strong>
+      <p data-i18n="m.c3.body">Essence of Life, the resource that makes a character stronger, binds to the character the moment it is earned and cannot be traded. The story is free, and the only thing the company sells directly is cosmetics. Money buys items in the market, not progression, which limits both the pay-to-win reputation risk and regulatory exposure in some markets.</p></li>
+    <li><strong data-i18n="m.c4.title">Built to keep fraud and takeover costs low</strong>
+      <p data-i18n="m.c4.body">Listing, buying, bidding and claiming all require a session that has passed one-time-code two-step verification. Sale proceeds are held for seven days, accounts have weekly trade caps and anomaly flags, and held trades can be reversed on a chargeback. Support and refund costs from account theft and real-money trading are kept low by design.</p></li>
+  </ul>
+  <p class="market-note" data-i18n="m.note">The market is live on the production server with test currency. Once a payment provider is connected, the same system switches to real currency. Fees and caps can be adjusted from the admin console while it runs.</p>
+</section>
+
 <ul class="features">
   <li><strong data-i18n="f.world">A deep, layered world</strong>
     <img src="/img/world-dialogue-en.webp" data-src-ko="/img/world-dialogue.webp" width="862" height="412"
@@ -108,7 +126,7 @@
   <span data-i18n="footer.note">The Karnas Chronicles: Divided Dominion · noizze games</span>
 </footer>
 
-<script src="/text.js?v=3"></script>
+<script src="/text.js?v=4"></script>
 <script src="/app.js?v=3"></script>
 </body>
 </html>
