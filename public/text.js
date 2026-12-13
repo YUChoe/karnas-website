@@ -158,8 +158,8 @@ window.LANDING_TEXT = {
     ko: '쥐와 플레이어 위에 데미지 숫자가 뜬 전투 화면'
   },
   'img.growth': {
-    en: 'The inventory, with a club, a leather cap and a leather jerkin equipped',
-    ko: '곤봉, 가죽 모자, 가죽 조끼를 장착한 인벤토리'
+    en: 'The inventory, showing the character with a club and a leather cap equipped',
+    ko: '곤봉과 가죽 모자를 장착한 캐릭터가 보이는 인벤토리'
   },
   'img.dungeon': {
     en: 'Two players fighting a cave lurker together in a dark cave',
