@@ -2,7 +2,8 @@
  * 관리 화면 아이템 탭: 아이콘 시트에서 번호 고르기(content-editor 단계 2, R4·E2.2).
  *
  * 서버가 관리자에게만 주는 시트(GET /api/admin/items/icon-sheet, Shikashi v2 512×867, 32px 칸)와 번호표
- * (GET /api/admin/items/icon-sheet/index)를 한 번 받아 둔다. 시트는 blob 주소 하나로 모든 칸이 같이 쓴다.
+ * (GET /api/admin/items/icon-sheet/index)를 한 번 받아 둔다. 시트는 같은 출처 주소를 그대로 CSS 배경으로 쓴다.
+ * 관리 화면 CSP 가 default-src 'self' 라 blob:·data: 그림은 막힌다(item 164). 인증은 같은 출처 세션 쿠키로 된다.
  * 번호는 클라이언트 IconSheet 와 같은 1~284 다.
  */
 
@@ -11,6 +12,7 @@
 var ItemsIcons = (function () {
   var A = Admin;
   var t = A.text;
+  var SHEET_URL = '/api/admin/items/icon-sheet';
   var loaded = null;
 
   function load() {
@@ -18,11 +20,12 @@ var ItemsIcons = (function () {
       return loaded;
     }
     var index = A.api('GET', '/api/admin/items/icon-sheet/index');
-    var sheet = fetch('/api/admin/items/icon-sheet', { credentials: 'same-origin' }).then(function (response) {
-      if (!response.ok) {
-        throw new Error('icon sheet ' + response.status);
-      }
-      return response.blob();
+    // 한 번 미리 읽어 실패(권한 없음·파일 없음)를 알리고, 뒤의 배경 그림이 같은 그림을 다시 쓰게 한다
+    var sheet = new Promise(function (resolve, reject) {
+      var image = new Image();
+      image.onload = function () { resolve(image); };
+      image.onerror = function () { reject(new Error('icon sheet')); };
+      image.src = SHEET_URL;
     });
     loaded = Promise.all([index, sheet]).then(function (parts) {
       if (parts[0].status !== 200) {
@@ -34,7 +37,8 @@ var ItemsIcons = (function () {
           byNumber[icon[0]] = { n: icon[0], x: icon[1], y: icon[2], name: icon[3], group: group.name };
         });
       });
-      return { index: parts[0].body, byNumber: byNumber, url: URL.createObjectURL(parts[1]) };
+      // image 를 쥐고 있어 읽은 그림이 메모리에서 빠지지 않게 한다
+      return { index: parts[0].body, byNumber: byNumber, url: SHEET_URL, image: parts[1] };
     });
     loaded.catch(function () { loaded = null; });
     return loaded;
