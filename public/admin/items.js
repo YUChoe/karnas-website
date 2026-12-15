@@ -82,7 +82,7 @@ var ItemsUI = (function () {
       A.fill('[data-items-list]', A.el('div', {}, [
         A.el('p', { class: 'note', text: t('items.count', { n: rows.length, total: body.total }) }),
         A.table(rows, ['id', 'ko', 'en', 'class', 'slot', 'weight', 'price', 'icon', 'objects', 'status'],
-          function (row) { open(row.id); })
+          function (row) { A.message('', false); open(row.id); })
       ]));
     });
   }
@@ -120,10 +120,10 @@ var ItemsUI = (function () {
 
   function open(tid, pane) {
     return A.api('GET', '/api/admin/items/' + encodeURIComponent(tid)).then(function (result) {
-      if (!A.report(result, ' ')) {
+      if (result.status !== 200) {
+        A.report(result);
         return;
       }
-      A.message('', false);
       state.detail = result.body;
       showPane(pane || 'basic');
     });
@@ -137,9 +137,10 @@ var ItemsUI = (function () {
   function startNew() {
     var cls = document.querySelector('[data-items-new-class]').value || 'misc';
     A.api('GET', '/api/admin/items/_starter?class=' + encodeURIComponent(cls)).then(function (result) {
-      if (A.report(result, ' ')) {
-        A.message('', false);
+      if (result.status === 200) {
         openNew(result.body.doc, null);
+      } else {
+        A.report(result);
       }
     });
   }
@@ -168,10 +169,10 @@ var ItemsUI = (function () {
 
   function showDiff(box, tid, commit) {
     A.api('GET', '/api/admin/items/' + encodeURIComponent(tid) + '/history/' + commit).then(function (result) {
-      if (!A.report(result, ' ')) {
+      if (result.status !== 200) {
+        A.report(result);
         return;
       }
-      A.message('', false);
       var nodes = [A.el('h3', { text: t('items.diff_title', { commit: short(commit) }) })];
       if (!result.body.exists) {
         nodes.push(A.el('p', { class: 'note', text: t('items.diff_gone') }));
@@ -201,10 +202,10 @@ var ItemsUI = (function () {
   function loadHistory(box) {
     var tid = state.detail.template_id;
     A.api('GET', '/api/admin/items/' + encodeURIComponent(tid) + '/history').then(function (result) {
-      if (!A.report(result, ' ')) {
+      if (result.status !== 200) {
+        A.report(result);
         return;
       }
-      A.message('', false);
       if (!result.body.git) {
         box.appendChild(A.el('p', { class: 'note', text: t('items.history_none') }));
         return;

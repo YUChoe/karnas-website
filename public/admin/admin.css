@@ -290,7 +290,7 @@ tr.pick:hover td {
 
 .item-edit {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 1fr);
   gap: 1rem;
   align-items: start;
 }
@@ -348,4 +348,13 @@ tr.pick:hover td {
   .item-edit {
     grid-template-columns: 1fr;
   }
+}
+
+.item-preview td {
+  white-space: normal;
+  max-width: none;
+}
+
+.items [hidden] {
+  display: none;
 }
