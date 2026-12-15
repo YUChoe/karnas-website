@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/admin/apple-touch-icon.png">
 <link rel="manifest" href="/admin/manifest.json">
 <link rel="stylesheet" href="/style.css?v=3">
-<link rel="stylesheet" href="/admin/admin.css?v=1">
+<link rel="stylesheet" href="/admin/admin.css?v=2">
 </head>
 <body>
 
@@ -31,6 +31,7 @@
   <button type="button" data-tab="accounts" data-i18n="tab.accounts">Accounts</button>
   <button type="button" data-tab="wallet" data-i18n="tab.wallet">Wallet</button>
   <button type="button" data-tab="market" data-i18n="tab.market">Market</button>
+  <button type="button" data-tab="items" data-i18n="tab.items">Items</button>
   <button type="button" data-tab="world" data-i18n="tab.world">World</button>
   <button type="button" data-tab="map" data-i18n="tab.map">Map</button>
   <button type="button" data-tab="actions" data-i18n="tab.actions">Actions</button>
@@ -112,6 +113,33 @@
   <div data-market-detail hidden></div>
 </section>
 
+<section data-view="items" class="items" hidden>
+  <h1 data-i18n="items.title">Item definitions</h1>
+  <div class="items-layout">
+    <div class="items-list">
+      <form data-form="items-filter" class="row">
+        <input name="q" data-i18n-placeholder="items.search_hint" placeholder="id or name">
+        <select name="class"></select>
+        <select name="slot"></select>
+        <select name="status"></select>
+        <button class="button primary" type="submit" data-i18n="items.search">Search</button>
+      </form>
+      <div class="actions">
+        <select data-items-new-class>
+          <option value="weapon">weapon</option><option value="armor">armor</option>
+          <option value="ring">ring</option><option value="amulet">amulet</option>
+          <option value="consumable">consumable</option><option value="readable">readable</option>
+          <option value="misc" selected>misc</option>
+        </select>
+        <button class="button" type="button" data-items-new data-i18n="items.new">New</button>
+        <a class="button" href="/api/admin/content/export" data-i18n="items.export">Export content (.tar.gz)</a>
+      </div>
+      <div data-items-list></div>
+    </div>
+    <div class="items-detail" data-items-detail hidden></div>
+  </div>
+</section>
+
 <section data-view="world" hidden>
   <h1 data-i18n="world.title">World</h1>
   <form data-form="query" class="row">
@@ -166,10 +194,14 @@
 
 <script src="/admin/text.js?v=6"></script>
 <script src="/admin/text-market.js?v=1"></script>
-<script src="/admin/admin.js?v=3"></script>
+<script src="/admin/text-items.js?v=1"></script>
+<script src="/admin/admin.js?v=4"></script>
 <script src="/admin/accounts.js?v=5"></script>
 <script src="/admin/wallet.js?v=1"></script>
 <script src="/admin/market.js?v=1"></script>
+<script src="/admin/items.js?v=1"></script>
+<script src="/admin/items-form.js?v=1"></script>
+<script src="/admin/items-grant.js?v=1"></script>
 <script src="/admin/world.js?v=1"></script>
 <script src="/admin/map.js?v=1"></script>
 </body>
