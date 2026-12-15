@@ -1,5 +1,5 @@
 /*
- * 관리 화면 아이템 탭 문구(영어·한국어, content-editor 단계 1). text.js 의 ADMIN_TEXT 에 더한다.
+ * 관리 화면 아이템 탭 문구(영어·한국어, content-editor 단계 1·2). text.js 의 ADMIN_TEXT 에 더한다.
  */
 
 'use strict';
@@ -109,6 +109,62 @@ Object.assign(window.ADMIN_TEXT, {
   'items.grade.3': { en: '3 standard', ko: '3 보통' },
   'items.grade.4': { en: '4 fine', ko: '4 우수' },
   'items.grade.5': { en: '5 masterwork', ko: '5 명품' },
+
+  'items.icon_pick': { en: 'Pick from sheet', ko: '시트에서 고르기' },
+  'items.icon_clear': { en: 'Clear', ko: '비우기' },
+  'items.icon_none': { en: 'No icon number: the client uses its own table or the class icon.', ko: '아이콘 번호 없음: 클라이언트가 자기 표나 종류 기본 아이콘을 씁니다.' },
+  'items.icon_out': { en: 'Not on the sheet (1–284)', ko: '시트에 없는 번호(1~284)' },
+  'items.icon_loading': { en: 'Loading the icon sheet…', ko: '아이콘 시트를 불러오는 중…' },
+  'items.icon_failed': { en: 'Could not load the icon sheet.', ko: '아이콘 시트를 불러오지 못했습니다.' },
+
+  'items.pv_combat': { en: 'Combat preview', ko: '전투 미리보기' },
+  'items.pv_str': { en: 'Example STR', ko: '예시 STR' },
+  'items.pv_dex': { en: 'Example DEX', ko: '예시 DEX' },
+  'items.pv_con': { en: 'Example CON', ko: '예시 CON' },
+  'items.pv_tier': { en: 'Weapon skill', ko: '무기 숙련' },
+  'items.tier.0': { en: '0 unskilled', ko: '0 미숙' },
+  'items.tier.1': { en: '1 basic', ko: '1 기초' },
+  'items.tier.2': { en: '2 skilled', ko: '2 숙련' },
+  'items.tier.3': { en: '3 expert', ko: '3 전문' },
+  'items.pv_grade': { en: 'grade', ko: '등급' },
+  'items.pv_ench': { en: 'ench', ko: '강화' },
+  'items.pv_hit_bonus': { en: 'to-hit', ko: '명중 보너스' },
+  'items.pv_dice': { en: 'damage', ko: '피해' },
+  'items.pv_weapon_hit': { en: 'weapon to-hit', ko: '무기 명중 보정' },
+  'items.pv_target': { en: 'AC {ac}/−{red}', ko: 'AC {ac}/−{red}' },
+  'items.pv_attacker': { en: 'to-hit {hit}', ko: '명중 {hit}' },
+  'items.pv_weapon_note': {
+    en: 'Each cell: chance to hit · expected damage per swing. Columns are monster AC/damage reduction (natural 20 rolls the dice twice, natural 1 misses, at least 1). Same formula as the game.',
+    ko: '칸마다 명중 확률 · 한 번 휘두를 때 기대 피해. 열은 몬스터 AC/피해 감소(자연 20 은 주사위 두 번, 자연 1 은 빗나감, 최소 1). 게임과 같은 공식입니다.'
+  },
+  'items.pv_dice_missing': {
+    en: 'This id has no row in tables/item_quality.json weapon_dice, so every grade rolls the same dice.',
+    ko: '이 id 는 tables/item_quality.json 의 weapon_dice 에 행이 없어 모든 등급이 같은 주사위를 굴립니다.'
+  },
+  'items.pv_armor_note': {
+    en: 'Slot {slot}. AC of the example character wearing only this piece, and the chance that monsters with this to-hit land a blow.',
+    ko: '칸 {slot}. 이 장비 하나만 입은 예시 캐릭터의 AC 와, 그 명중 보너스의 몬스터가 맞힐 확률입니다.'
+  },
+  'items.pv_bare': { en: 'none', ko: '없음' },
+  'items.pv_bonus_note': { en: 'Bonuses while worn (grades and enchantment do not change them).', ko: '착용 중 보너스(등급·강화가 바꾸지 않음).' },
+  'items.pv_compare': { en: 'Similar definitions', ko: '비슷한 정의 비교' },
+  'items.pv_compare_note': { en: 'Standard grade, +0, the example character above.', ko: '보통 등급, 강화 0, 위 예시 캐릭터 기준.' },
+  'items.pv_cmp_damage': { en: 'per swing AC {ac}/−{red}', ko: '기대 피해 AC {ac}/−{red}' },
+  'items.pv_name': { en: 'name (ko)', ko: '이름' },
+  'items.pv_other_bonus': { en: 'other bonus', ko: '그 밖 보너스' },
+
+  'items.pv_look': { en: 'Appearance', ko: '겉모습' },
+  'items.pv_look_hidden': { en: 'Slot {slot} is not drawn on the character.', ko: '칸 {slot} 은 캐릭터 겉모습에 보이지 않습니다.' },
+  'items.pv_gear': { en: 'Material look (gear_look): {gear}. Material: {material}.', ko: '재질 겉모습(gear_look): {gear}. 재질: {material}.' },
+  'items.pv_gear_none': { en: 'none (the look keys cover it)', ko: '없음(look 키가 덮음)' },
+  'items.pv_worn': { en: 'Clothing keys when worn alone (● = changed from bare)', ko: '이것만 입었을 때 옷 키(● = 맨몸과 다름)' },
+  'items.pv_look_values': { en: 'look values', ko: 'look 값' },
+  'items.pv_look_note': {
+    en: 'Enabled free catalog values. Click to set look in "Other top-level fields" (click again to remove). The number is how many other definitions use it.',
+    ko: '켜진 무료 카탈로그 값입니다. 누르면 "그 밖의 최상위 필드" 의 look 에 적고, 다시 누르면 지웁니다. 숫자는 그 값을 쓰는 다른 정의 수입니다.'
+  },
+  'items.pv_bare_value': { en: 'bare', ko: '맨몸' },
+  'items.pv_used_by': { en: 'used by', ko: '쓰는 정의' },
 
   'count.content': { en: 'Content root', ko: '콘텐츠 루트' },
   'count.content_head': { en: 'Content HEAD', ko: '콘텐츠 HEAD' },

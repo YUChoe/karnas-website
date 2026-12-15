@@ -4,6 +4,7 @@
  * 양식 칸(이름·설명·분류·칸·무게·묶음·아이콘·등급·가격)과 JSON 칸 둘(properties, 그 밖의 최상위 필드).
  * 칸을 고치면 잠시 뒤 서버 검사(POST /api/admin/items/validate)를 불러 오류·경고·조립 이름 표와
  * "기존 개체에 적용 안 됨 / 바로 바뀜" 을 오른쪽 미리보기에 보인다. 저장 전에 같은 내용을 확인 창으로 묻는다.
+ * 전투 표·비교·겉모습은 양식 아래(items-preview.js), 아이콘 시트 고르기는 items-icons.js(단계 2).
  */
 
 'use strict';
@@ -127,6 +128,7 @@ var ItemsForm = (function () {
       nodes.push(A.el('p', { class: 'note', text: t('items.josa') + ': ' + names.josa.join(' · ') }));
     }
     A.fill('[data-items-preview]', A.el('div', {}, nodes));
+    ItemsPreview.render(body);
   }
 
   function check() {
@@ -135,7 +137,7 @@ var ItemsForm = (function () {
       return Promise.resolve(null);
     }
     var detail = U.state.detail;
-    var body = { doc: doc, price: price() };
+    var body = { doc: doc, price: price(), character: ItemsPreview.character() };
     if (detail.template_id) {
       body.original_id = detail.template_id;
     }
@@ -266,6 +268,55 @@ var ItemsForm = (function () {
     return row;
   }
 
+  /* 겉모습 값 고르기: "그 밖의 최상위 필드" JSON 의 look[key] 를 바꾸고(null 이면 지움) 다시 검사 */
+  function setLook(key, value) {
+    var extra;
+    try {
+      extra = JSON.parse(form.elements.extra.value || '{}');
+    } catch (error) {
+      A.message(t('items.bad_json', { field: t('items.f_extra') }), true);
+      return;
+    }
+    var look = Object.assign({}, extra.look || {});
+    if (value === null) {
+      delete look[key];
+    } else {
+      look[key] = value;
+    }
+    if (Object.keys(look).length) {
+      extra.look = look;
+    } else {
+      delete extra.look;
+    }
+    form.elements.extra.value = JSON.stringify(extra, null, 2);
+    schedule();
+  }
+
+  function iconRow() {
+    var swatch = A.el('span', { class: 'icon-swatch' });
+    var picker = A.el('div', { class: 'icon-picker' });
+    var input = form.elements.icon;
+    function current() {
+      var n = parseInt(input.value, 10);
+      return isNaN(n) ? null : n;
+    }
+    input.addEventListener('input', function () { ItemsIcons.swatch(swatch, current()); });
+    ItemsIcons.swatch(swatch, current());
+    var pick = U.button(t('items.icon_pick'), function () {
+      ItemsIcons.toggle(picker, current(), function (n) {
+        input.value = String(n);
+        ItemsIcons.swatch(swatch, n);
+        schedule();
+      });
+    });
+    var clear = U.button(t('items.icon_clear'), function () {
+      input.value = '';
+      ItemsIcons.swatch(swatch, null);
+      schedule();
+    });
+    return [A.el('div', { class: 'icon-row' }, [swatch, pick, clear]), picker];
+  }
+
   function render(box, detail) {
     var doc = detail.doc || {};
     var p = detail.price || {};
@@ -297,10 +348,16 @@ var ItemsForm = (function () {
     ]);
     form.addEventListener('input', schedule);
     form.addEventListener('submit', function (event) { event.preventDefault(); });
+    var icons = iconRow();
+    var iconGrid = form.elements.icon.closest('.grid4');
+    form.insertBefore(icons[1], iconGrid.nextSibling);
+    form.insertBefore(icons[0], icons[1]);
     box.appendChild(A.el('div', { class: 'item-edit' }, [
       A.el('div', {}, [form, actions(detail)]),
       A.el('aside', { class: 'item-preview', 'data-items-preview': '' })
     ]));
+    box.appendChild(A.el('div', { class: 'item-extra', 'data-items-extra': '' }));
+    ItemsPreview.reset(check, setLook);
     last = null;
     check();
   }
