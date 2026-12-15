@@ -241,8 +241,26 @@ var Admin = (function () {
       // 경매 탐지 큐의 열린 표시(admin-console C8). 경매 탭의 탐지 큐에서 처리한다
       counts.appendChild(el('dt', { text: text('count.open_flags') }));
       counts.appendChild(el('dd', { text: String(result.body.open_flags || 0) }));
+      loadContentStatus(counts);
       fill('[data-recent]', table(result.body.recent_audit,
         ['ts', 'actor_name', 'channel', 'operation', 'target_id', 'result', 'reason_code']));
+    });
+  }
+
+  /* 콘텐츠 루트 상태(content-editor design 6.6): 루트·kind·format, 로컬 git HEAD, 커밋 안 된 파일 */
+  function loadContentStatus(counts) {
+    return api('GET', '/api/admin/content/status').then(function (result) {
+      if (result.status !== 200) {
+        return;
+      }
+      var s = result.body;
+      var dirty = s.dirty || [];
+      counts.appendChild(el('dt', { text: text('count.content') }));
+      counts.appendChild(el('dd', { text: s.root + ' (' + (s.kind || '?') + ', format ' + (s.format || '?') + ')' }));
+      counts.appendChild(el('dt', { text: text('count.content_head') }));
+      counts.appendChild(el('dd', { text: s.head ? String(s.head).slice(0, 12) : '-' }));
+      counts.appendChild(el('dt', { text: text('count.content_dirty') }));
+      counts.appendChild(el('dd', { text: dirty.length ? dirty.length + ': ' + dirty.slice(0, 5).join(', ') : '0' }));
     });
   }
 

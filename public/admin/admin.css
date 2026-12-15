@@ -262,3 +262,99 @@ tr.pick:hover td {
   max-height: 30rem;
   overflow: auto;
 }
+
+/* 아이템 정의 에디터(content-editor 단계 1). 영어 화면에서도 한글 이름이 섞이므로 산세리프로 둔다 */
+.items {
+  font-family: var(--sans);
+}
+
+.items-layout {
+  display: grid;
+  grid-template-columns: minmax(22rem, 2fr) 3fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.items-layout .table-wrap {
+  max-height: 44rem;
+}
+
+.items-detail h2 {
+  margin-top: 0;
+}
+
+.pane-tabs .button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.item-edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.item-preview {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  position: sticky;
+  top: 0.5rem;
+}
+
+.item-preview h3 {
+  margin-top: 0;
+}
+
+.item-preview h4 {
+  margin: 0.8rem 0 0.3rem;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+.item-preview ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 12px;
+}
+
+.issues.error li {
+  color: #e09a87;
+}
+
+.grid2,
+.grid4 {
+  display: grid;
+  gap: 0 0.6rem;
+}
+
+.grid2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+
+.item-form input:not([type="checkbox"]),
+.item-form select {
+  width: 100%;
+}
+
+@media (max-width: 70rem) {
+  .items-layout,
+  .item-edit {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item-preview td {
+  white-space: normal;
+  max-width: none;
+}
+
+.items [hidden] {
+  display: none;
+}
