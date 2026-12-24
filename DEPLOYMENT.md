@@ -77,6 +77,12 @@ setsebool -P httpd_can_network_connect 1
 확인 경로만 열고 나머지는 443 으로 보냅니다. `/ws` 는 mud.noizze.net 에만
 있습니다. 기존 `conf.d/mud.conf` 는 바꾸지 않습니다.
 
+보드게임은 `https://games.noizze.net/boardgames/` 로 서비스합니다. 파일은
+`/var/www/games/boardgames/`, WebSocket(`/boardgames/ws`)은 `127.0.0.1:3201` 입니다.
+파일과 컨테이너는 noizze-boardgames 저장소가 올리고, 이 저장소는 `games.conf` 의
+location 네 개만 맡습니다. 게임 목록을 다시 올릴 때 `/var/www/games/boardgames/` 를
+지우지 마세요(`rsync --delete` 등 금지, 위 `cp -r` 는 괜찮습니다).
+
 인증서는 certbot webroot 로 받습니다. 운영 certbot 에는 nginx 플러그인이 없고,
 standalone 은 nginx 를 멈춰야 합니다. 443 블록은 인증서가 없으면 `nginx -t` 를
 통과하지 못하므로 80 블록 → 인증서 → 443 블록 순서로 올립니다.
