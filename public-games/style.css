@@ -70,6 +70,7 @@ body {
     position: absolute;
     top: 50%;
     right: 1rem;
+    z-index: 1;
     transform: translateY(-50%);
   }
 }
@@ -120,6 +121,10 @@ main {
 .game {
   border: 1px solid var(--line);
   background: var(--panel);
+}
+
+.game + .game {
+  margin-top: 1rem;
 }
 
 .game-link {
