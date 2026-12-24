@@ -122,6 +122,10 @@ main {
   background: var(--panel);
 }
 
+.game + .game {
+  margin-top: 1rem;
+}
+
 .game-link {
   display: block;
   padding: 1.1rem 1.25rem;

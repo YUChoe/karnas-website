@@ -23,5 +23,13 @@ window.LANDING_TEXT = {
       + 'Karnas after its war with the mages.',
     ko: '마법사들과의 전쟁에서 무너진 카르나스 왕국을 배경으로 한 텍스트 기반 '
       + '멀티플레이 게임.'
+  },
+  'boardgames.name': { en: 'Board Games', ko: '보드게임' },
+  'boardgames.summary': {
+    en: 'Play Gomoku, Chess and Othello with a friend, watch other games live '
+      + 'and replay finished ones. Each game has simple rules to read.',
+    ko: '친구와 오목, 체스, 오셀로를 두고, 다른 대국을 관전하고, 끝난 대국을 '
+      + '다시 볼 수 있습니다. 게임마다 간단한 규칙 안내가 있습니다. '
+      + '화면은 영어로만 제공됩니다.'
   }
 };
