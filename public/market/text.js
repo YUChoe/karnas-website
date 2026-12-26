@@ -59,6 +59,8 @@ window.MARKET_TEXT = {
   'category.skin': { en: 'Cosmetic', ko: '치장' },
   'mode.fixed': { en: 'Buy now', ko: '즉시 구매' },
   'mode.auction': { en: 'Auction', ko: '입찰' },
+  'mode.unit': { en: 'Price per unit', ko: '개당 가격' },
+  'detail.in_game_only': { en: 'This can be bought in the in-game market.', ko: '게임 안 경매장에서 살 수 있습니다.' },
   'list.empty': { en: 'Nothing for sale matches.', ko: '맞는 물건이 없습니다.' },
   'list.page': { en: 'Page {page} of {pages}', ko: '{page} / {pages} 쪽' },
   'list.prev': { en: 'Previous', ko: '이전' },

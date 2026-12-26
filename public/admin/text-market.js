@@ -21,6 +21,8 @@ Object.assign(window.ADMIN_TEXT, {
     en: 'Flags only mark a trade; they do not hold money longer. Trades nearest the end of their hold are at the top — a trade can only be reversed while its sale money is still on hold.',
     ko: '탐지는 표시만 하고 대금 보류를 늘리지 않습니다. 보류가 곧 끝나는 거래가 위에 있습니다. 되돌리기는 판매 대금이 보류 중일 때만 됩니다.'
   },
+  'market.mode_unit': { en: 'Price per unit', ko: '개당 가격' },
+  'market.price_each': { en: '{n} each', ko: '개당 {n}' },
   'market.trade': { en: 'Trade', ko: '거래' },
   'market.listing': { en: 'Listing', ko: '등록' },
   'market.flag_list': { en: 'Flags on this trade', ko: '이 거래의 탐지 표시' },
