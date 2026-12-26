@@ -231,6 +231,9 @@
     var canAct = row.status === 'open' && !row.mine && M.canTrade();
     if (row.mode === 'auction') {
       window.MarketBid.render(row, box, first, canAct);
+    } else if (row.mode === 'unit') {
+      // 개당 가격 등록은 게임 안 경매장에서만 산다. 웹에는 가격도 사기 버튼도 두지 않는다
+      M.fill(box, M.el('p', { 'class': 'notice', text: M.text('detail.in_game_only') }));
     } else if (first) {
       buyBox(row, box, canAct);
     }

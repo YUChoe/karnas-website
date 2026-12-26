@@ -51,6 +51,21 @@
     });
   }
 
+  /* 개당 가격 등록(mode unit)은 price 가 비고 unit_price·remaining 을 쓴다. 표에 보일 값만 바꾼 사본을 돌려 준다 */
+  function unitView(row) {
+    if (!row || row.mode !== 'unit') {
+      return row;
+    }
+    var copy = Object.assign({}, row, { mode: t('market.mode_unit') });
+    if (row.unit_price !== undefined && row.unit_price !== null) {
+      copy.price = t('market.price_each', { n: row.unit_price });
+    }
+    if (row.remaining !== undefined && row.remaining !== null) {
+      copy.quantity = row.remaining + '/' + row.quantity;
+    }
+    return copy;
+  }
+
   /* 목록 ----------------------------------------------------------------- */
 
   var LISTS = {
@@ -114,7 +129,7 @@
       if (mode === 'flags') {
         nodes.push(A.el('p', { class: 'note', text: t('market.flags_note') }));
       }
-      nodes.push(A.table(result.body.rows, spec.cols, spec.pick));
+      nodes.push(A.table(result.body.rows.map(unitView), spec.cols, spec.pick));
       A.fill('[data-market-list]', A.el('div', {}, nodes));
     });
   }
@@ -162,7 +177,7 @@
       }
       showDetail([
         A.el('h2', { text: t('market.trade') + ' · ' + (trade.name_en || '') + ' · ' + trade.price }),
-        A.table([trade], ['created_at', 'mode', 'kind', 'quantity', 'price', 'fee', 'seller_net', 'seller_name',
+        A.table([unitView(trade)], ['created_at', 'mode', 'kind', 'quantity', 'price', 'fee', 'seller_net', 'seller_name',
           'buyer_name', 'status', 'hold_until', 'test_units', 'reverse_note', 'listing_id']),
         A.el('div', { class: 'actions' }, actions),
         A.el('h3', { text: t('market.flag_list') }),
@@ -184,8 +199,8 @@
       var d = result.body;
       var row = d.listing;
       var nodes = [
-        A.el('h2', { text: t('market.listing') + ' · ' + row.name_en + (row.quantity > 1 ? ' ×' + row.quantity : '') }),
-        A.table([row], ['created_at', 'mode', 'kind', 'status', 'price', 'start_price', 'current_bid', 'bid_count',
+        A.el('h2', { text: t('market.listing') + ' · ' + row.name_en + (row.mode === 'unit' ? ' ' + unitView(row).quantity : row.quantity > 1 ? ' ×' + row.quantity : '') }),
+        A.table([unitView(row)], ['created_at', 'mode', 'kind', 'status', 'price', 'start_price', 'current_bid', 'bid_count',
           'listing_fee', 'seller_name', 'leader_name', 'ends_at', 'original_ends_at', 'closed_at', 'id'])
       ];
       if (row.status === 'open') {
