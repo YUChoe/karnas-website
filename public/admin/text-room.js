@@ -47,7 +47,7 @@ Object.assign(window.ADMIN_TEXT, {
 
   'room.tag.sanctuary': { en: 'Sanctuary', ko: '성소' },
   'room.tags': { en: 'Tags', ko: '태그' },
-  'room.factions': { en: 'Factions (living monsters)', ko: '세력(살아 있는 몬스터)' },
+  'room.factions': { en: 'Factions (living NPCs and monsters)', ko: '세력(살아 있는 NPC 와 몬스터)' },
   'room.faction.unknown': { en: 'No faction', ko: '세력 없음' },
   'room.none': { en: 'None', ko: '없음' },
   'room.no_text': { en: 'This room has no description.', ko: '방 글이 없습니다.' },
