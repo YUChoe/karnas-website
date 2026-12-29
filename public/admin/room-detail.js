@@ -258,7 +258,11 @@ var AdminRoom = (function () {
     return known.length ? t('room.hp', { hp: known.join(', ') }) : '';
   }
 
+  /* 서버가 is_npc(이름 있는 NPC 이거나 대사 스크립트가 있음)를 주면 그 값, 없으면 행으로 짐작한다 */
   function isNpc(row) {
+    if (row.is_npc !== undefined && row.is_npc !== null) {
+      return Boolean(row.is_npc);
+    }
     return Boolean(row.npc_key) || Boolean(object(row.properties).exchange_config);
   }
 

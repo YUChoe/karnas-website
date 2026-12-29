@@ -20,6 +20,8 @@ AdminRoom.layout = (function () {
     ['prop_block', '■'], ['blocked', '✕'], ['prop', '□'], ['item', '•'], ['entry', '+']];
   var GLYPH = {};
   var RANK = {};
+  /* 칸의 작은 수는 이 종류만 센다. 출구·막힌 칸·통로·장식물·들어오는 칸은 칸 설명에만 적는다 */
+  var OCCUPANT = ['player', 'npc', 'monster', 'item'];
   var GROUND = { '=': 'road', '#': 'paved', ':': 'dirt', ',': 'grass' };
   KINDS.forEach(function (k, i) { GLYPH[k[0]] = k[1]; RANK[k[0]] = i; });
 
@@ -107,12 +109,24 @@ AdminRoom.layout = (function () {
         var label = t('room.cell', { x: cx, y: cy }) + ': ' +
           (here.length ? here.map(function (h) { return h.label; }).join(', ') : t('room.cell.empty')) +
           (floor ? ' · ' + t('room.ground.' + floor) : '');
-        var cell = A.el('button', { type: 'button', class: 'rc' + (here.length ? ' k-' + here[0].kind : '') +
+        // 칸 기호는 주체(플레이어·NPC·몬스터·물건)가 있으면 그 가운데 맨 앞 종류, 없으면 자리 표시(출구·장식물 등)다
+        var occ = here.filter(function (h) { return OCCUPANT.indexOf(h.kind) !== -1; });
+        var main = occ.length ? occ[0] : here[0];
+        var cell = A.el('button', { type: 'button', class: 'rc' + (main ? ' k-' + main.kind : '') +
           (floor ? ' g-' + floor : ''),
           title: label, 'aria-label': label, 'data-cell': key, 'data-label': label,
-          tabindex: key === start ? '0' : '-1', text: here.length ? here[0].glyph : '' });
-        if (here.length > 1) {
-          cell.appendChild(A.el('span', { class: 'rc-n', 'aria-hidden': 'true', text: String(here.length) }));
+          tabindex: key === start ? '0' : '-1', text: main ? main.glyph : '' });
+        var same = occ.filter(function (h) { return main && h.kind === main.kind; }).length;
+        if (same > 1) {
+          cell.appendChild(A.el('span', { class: 'rc-n', 'aria-hidden': 'true', text: String(same) }));
+        }
+        var also = OCCUPANT.filter(function (kind) {
+          return main && kind !== main.kind && occ.some(function (h) { return h.kind === kind; });
+        });
+        if (also.length) {
+          cell.appendChild(A.el('span', { class: 'rc-also', 'aria-hidden': 'true' }, also.map(function (kind) {
+            return A.el('span', { class: 'k-' + kind, 'data-kind': kind, text: GLYPH[kind] });
+          })));
         }
         box.appendChild(cell);
       }

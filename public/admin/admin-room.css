@@ -415,3 +415,11 @@ details.each summary {
 .rc-swatch.g-paved { background: repeating-linear-gradient(90deg, #3a3833 0 4px, #2a2925 4px 5px); }
 .rc-swatch.g-dirt { background: radial-gradient(#5c4532 1px, #3e3024 1.5px) 0 0 / 5px 5px; }
 .rc-swatch.g-grass { background: repeating-linear-gradient(60deg, #25381f 0 3px, #2d4526 3px 6px); }
+/* 같은 칸에 다른 종류의 주체가 함께 있으면 그 기호를 왼쪽 위에 작게 */
+.rc-also {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  font-size: 9px;
+  line-height: 1;
+}
