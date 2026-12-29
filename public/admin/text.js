@@ -131,6 +131,7 @@ window.ADMIN_TEXT = {
   'map.counts': { en: 'players {p}, monsters {m}, items {i}', ko: '플레이어 {p}, 몬스터 {m}, 아이템 {i}' },
   'map.far': { en: 'Rooms outside the drawn area ({n})', ko: '격자 밖의 먼 방({n})' },
   'map.room_info': { en: 'Live room info', ko: '실시간 방 정보' },
+  'map.close': { en: 'Close', ko: '닫기' },
 
   'actions.title': { en: 'Live actions', ko: '실시간 액션' },
   'actions.action': { en: 'Action', ko: '액션' },
