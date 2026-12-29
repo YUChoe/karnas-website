@@ -15,6 +15,7 @@
   var SPAN = 60;
   var timer = null;
   var rooms = [];
+  var byCoord = {};
   var selectedId = null;
   var detailSeq = 0;
 
@@ -39,6 +40,7 @@
     npc_registry: []
   };
   var INTEGER = ['x', 'y'];
+  var FAR = ['x', 'y', 'type', 'players', 'monsters', 'items', 'id'];
 
   /* 맵 ------------------------------------------------------------------ */
 
@@ -56,9 +58,9 @@
   }
 
   function tooltip(room) {
-    var blocked = (room.blocked_exits || []).join(', ') || '-';
+    var blocked = (room.blocked_exits || []).map(AdminRoom.dirName).join(', ') || '-';
     return (room.altar ? altarName(room) + '\n' : '') +
-      '(' + room.x + ', ' + room.y + ') ' + room.room_type + '\n' + t('map.blocked') + ': ' + blocked +
+      '(' + room.x + ', ' + room.y + ') ' + AdminRoom.typeName(room.room_type) + '\n' + t('map.blocked') + ': ' + blocked +
       '\n' + t('map.counts', { p: room.player_count, m: room.creature_count, i: room.item_count });
   }
 
@@ -78,6 +80,7 @@
   function closeDetail() {
     detailSeq += 1;
     selectedId = null;
+    AdminRoom.forget();
     A.fill('[data-map-detail]');
     mark();
   }
@@ -86,29 +89,26 @@
     return A.el('button', { class: 'button', type: 'button', text: t('map.close'), onclick: closeDetail });
   }
 
-  function detail(room) {
+  /* 방 상세(room-detail.js)가 지도와 액션에 닿는 길 */
+  var roomContext = {
+    roomAt: function (x, y) { return byCoord[x + ',' + y] || null; },
+    open: function (room, focusTitle) { detail(room, focusTitle); },
+    closeButton: closeButton,
+    // 실시간 액션 room_info. 결과는 상세 안에 그리므로 맨 위 알림으로 화면을 끌어올리지 않는다
+    ask: function (room) {
+      return A.api('POST', '/api/admin/world/actions/room_info', { params: { x: room.x, y: room.y } });
+    }
+  };
+
+  function detail(room, focusTitle) {
     // 늦게 온 앞 요청의 응답이 뒤에 고른 방을 덮지 않게 한다
     detailSeq += 1;
     var seq = detailSeq;
-    A.api('GET', '/api/admin/world/rooms/' + encodeURIComponent(room.id)).then(function (result) {
-      if (seq !== detailSeq) {
+    AdminRoom.load(room).then(function (data) {
+      if (seq !== detailSeq || !data) {
         return;
       }
-      if (result.status !== 200) {
-        A.report(result);
-        return;
-      }
-      var row = result.body.row;
-      var link = A.el('button', { class: 'button', type: 'button', text: t('map.room_info'), onclick: function () {
-        runAction('room_info', { x: room.x, y: room.y });
-      } });
-      A.fill('[data-map-detail]', A.el('div', { class: 'box' }, [
-        A.el('h2', { text: '(' + room.x + ', ' + room.y + ') ' + row.room_type + (room.altar ? ' · ' + altarName(room) : '') }),
-        A.el('p', { text: row.description_en || '' }),
-        A.el('p', { text: row.description_ko || '' }),
-        A.table([{ id: row.id, blocked_exits: row.blocked_exits, tags: row.tags, factions: room.factions }]),
-        A.el('div', { class: 'row' }, [link, closeButton()])
-      ]));
+      AdminRoom.show(data, roomContext, focusTitle);
       selectedId = room.id;
       mark();
     });
@@ -136,7 +136,7 @@
     rooms = data.rooms || [];
     var view = rooms.length ? window_(rooms) : { bounds: {}, far: [] };
     var b = view.bounds;
-    var byCoord = {};
+    byCoord = {};
     rooms.forEach(function (room) {
       byCoord[room.x + ',' + room.y] = room;
     });
@@ -162,8 +162,13 @@
         }));
       }
     }
-    var farTable = view.far.length ?
-      A.table(view.far, ['x', 'y', 'room_type', 'player_count', 'creature_count', 'item_count', 'id'], detail) : null;
+    var farTable = view.far.length ? A.table(view.far.map(function (r) {
+      return { x: r.x, y: r.y, type: AdminRoom.typeName(r.room_type), players: r.player_count,
+        monsters: r.creature_count, items: r.item_count, id: r.id, room: r };
+    }), FAR, function (row) { detail(row.room); }, FAR.reduce(function (labels, key) {
+      labels[key] = t('map.far.' + key);
+      return labels;
+    }, {})) : null;
     if (farTable) {
       A.each('tbody tr', function (tr) {
         tr.setAttribute('data-room', view.far[tr.rowIndex - 1].id);
@@ -176,11 +181,14 @@
     mark();
   }
 
-  function loadMap() {
+  /* 자동 갱신(quiet)은 맨 위 알림을 지우지 않는다. 알림 줄이 사라지면 아래 상세가 위로 밀리기 때문이다 */
+  function loadMap(quiet) {
     return A.api('GET', '/api/admin/world/map').then(function (result) {
       if (result.status === 200) {
         render(result.body);
-        A.message('', false);
+        if (quiet !== true) {
+          A.message('', false);
+        }
       } else {
         A.report(result);
       }
@@ -195,7 +203,7 @@
     if (document.querySelector('[data-map-auto]').checked) {
       timer = setInterval(function () {
         if (A.state.tab === 'map' && !document.hidden) {
-          loadMap();
+          loadMap(true);
         }
       }, AUTO_MS);
     }
@@ -221,10 +229,6 @@
       A.report(result, 'actions.ok');
       out.textContent = JSON.stringify(result.status === 200 ? result.body.data : result.body, null, 2);
       out.hidden = false;
-      if (A.state.tab !== 'actions' && result.status === 200) {
-        A.fill('[data-map-detail]', A.el('div', {}, [A.el('pre', { class: 'result', text: out.textContent }),
-          A.el('div', { class: 'row' }, [closeButton()])]));
-      }
     });
   }
 
@@ -275,5 +279,6 @@
     A.pending(true);
     loadMap();
     schedule();
+    AdminRoom.redraw();
   });
 }());

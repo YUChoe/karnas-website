@@ -149,13 +149,13 @@ var Admin = (function () {
     state.tabHandlers[name] = handler;
   }
 
-  /* 행 목록을 표로 그린다. columns 가 없으면 첫 행의 키 */
-  function table(rows, columns, onRow) {
+  /* 행 목록을 표로 그린다. columns 가 없으면 첫 행의 키. labels 가 있으면 머리글을 그 이름으로 */
+  function table(rows, columns, onRow, labels) {
     if (!rows || !rows.length) {
       return el('p', { class: 'note', text: text('empty') });
     }
     var cols = columns || Object.keys(rows[0]);
-    var head = el('tr', {}, cols.map(function (c) { return el('th', { text: c }); }));
+    var head = el('tr', {}, cols.map(function (c) { return el('th', { text: (labels && labels[c]) || c }); }));
     var body = rows.map(function (row) {
       var tr = el('tr', {}, cols.map(function (c) {
         return el('td', { text: cellText(row[c]), title: cellText(row[c]) });
