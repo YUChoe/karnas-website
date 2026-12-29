@@ -3,6 +3,7 @@
  *
  * 응답 data 는 room(id, x, y, room_type, blocked_exits, tags), monsters(id, name{en,ko}, is_alive),
  * objects(id, name{en,ko}) 다. 바뀌는 것(살아 있는 몬스터·NPC, 물건)을 먼저 놓고, 저장된 값과는 다른 점만 적는다.
+ * 플레이어·전투·대화·레이아웃 같은 지금 값이 있는 새 응답은 room-live-now.js 가 그린다.
  * 받은 시각을 함께 보이고 [다시 받기]로 다시 묻는다. 지도 자동 갱신은 이 칸을 다시 그리지 않는다.
  */
 
@@ -90,6 +91,22 @@ AdminRoom.live = (function () {
     if (data.room && data.room.id && data.room.id !== d.room.id) {
       out.push(R.note(t('live.other_room', { id: data.room.id })));
     }
+    if (R.liveNow.isRich(data)) {
+      out = out.concat(R.liveNow.render(d, data));
+    } else {
+      out = out.concat(oldBody(d, data));
+    }
+    var diff = differences(d, data);
+    out.push(A.el('h4', { text: t('live.diff') }));
+    out.push(diff.length ? A.el('ul', { class: 'room-list' }, diff.map(function (text) { return A.el('li', { text: text }); }))
+      : R.note(t('live.same')));
+    out.push(R.raw('raw-live', data));
+    return out;
+  }
+
+  /* 실시간 값이 없는 옛 서버의 응답 */
+  function oldBody(d, data) {
+    var out = [];
     var living = alive(data.monsters);
     var fallen = (Array.isArray(data.monsters) ? data.monsters : []).filter(function (m) { return m.is_alive === false; });
     var objects = Array.isArray(data.objects) ? data.objects : [];
@@ -107,11 +124,6 @@ AdminRoom.live = (function () {
         : [R.note(t('live.no_objects'))]);
     }
     out.push(R.note(t('live.not_sent')));
-    var diff = differences(d, data);
-    out.push(A.el('h4', { text: t('live.diff') }));
-    out.push(diff.length ? A.el('ul', { class: 'room-list' }, diff.map(function (text) { return A.el('li', { text: text }); }))
-      : R.note(t('live.same')));
-    out.push(R.raw('raw-live', data));
     return out;
   }
 
