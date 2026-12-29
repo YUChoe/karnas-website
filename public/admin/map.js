@@ -15,6 +15,8 @@
   var SPAN = 60;
   var timer = null;
   var rooms = [];
+  var selectedId = null;
+  var detailSeq = 0;
 
   var ORDER = ['goto', 'kick', 'spawn_monster', 'spawn_item', 'terminate', 'create_room', 'update_room',
     'create_exit', 'validate_world', 'list_monster_templates', 'list_item_templates', 'scheduler',
@@ -60,8 +62,38 @@
       '\n' + t('map.counts', { p: room.player_count, m: room.creature_count, i: room.item_count });
   }
 
+  /* 상세를 보고 있는 방을 격자 칸과 먼 방 목록 줄에 표시한다. 다시 그린 뒤에도 부른다 */
+  function mark() {
+    A.each('[data-view="map"] [data-room]', function (node) {
+      var on = selectedId !== null && node.getAttribute('data-room') === String(selectedId);
+      node.classList.toggle('selected', on);
+      if (on) {
+        node.setAttribute('aria-current', 'true');
+      } else {
+        node.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function closeDetail() {
+    detailSeq += 1;
+    selectedId = null;
+    A.fill('[data-map-detail]');
+    mark();
+  }
+
+  function closeButton() {
+    return A.el('button', { class: 'button', type: 'button', text: t('map.close'), onclick: closeDetail });
+  }
+
   function detail(room) {
+    // 늦게 온 앞 요청의 응답이 뒤에 고른 방을 덮지 않게 한다
+    detailSeq += 1;
+    var seq = detailSeq;
     A.api('GET', '/api/admin/world/rooms/' + encodeURIComponent(room.id)).then(function (result) {
+      if (seq !== detailSeq) {
+        return;
+      }
       if (result.status !== 200) {
         A.report(result);
         return;
@@ -75,8 +107,10 @@
         A.el('p', { text: row.description_en || '' }),
         A.el('p', { text: row.description_ko || '' }),
         A.table([{ id: row.id, blocked_exits: row.blocked_exits, tags: row.tags, factions: room.factions }]),
-        link
+        A.el('div', { class: 'row' }, [link, closeButton()])
       ]));
+      selectedId = room.id;
+      mark();
     });
   }
 
@@ -123,15 +157,23 @@
         var cls = 'cell room' + (room.player_count ? ' has-player' : '') + (room.creature_count ? ' has-monster' : '') +
           (room.altar ? ' has-altar' : '');
         grid.appendChild(A.el('button', {
-          type: 'button', class: cls, title: tooltip(room), text: marker(room),
+          type: 'button', class: cls, title: tooltip(room), text: marker(room), 'data-room': room.id,
           onclick: (function (r) { return function () { detail(r); }; }(room))
         }));
       }
     }
-    A.fill('[data-map-far]', view.far.length ? A.el('div', {}, [
+    var farTable = view.far.length ?
+      A.table(view.far, ['x', 'y', 'room_type', 'player_count', 'creature_count', 'item_count', 'id'], detail) : null;
+    if (farTable) {
+      A.each('tbody tr', function (tr) {
+        tr.setAttribute('data-room', view.far[tr.rowIndex - 1].id);
+      }, farTable);
+    }
+    A.fill('[data-map-far]', farTable ? A.el('div', {}, [
       A.el('h3', { text: t('map.far', { n: view.far.length }) }),
-      A.table(view.far, ['x', 'y', 'room_type', 'player_count', 'creature_count', 'item_count', 'id'], detail)
+      farTable
     ]) : null);
+    mark();
   }
 
   function loadMap() {
@@ -180,7 +222,8 @@
       out.textContent = JSON.stringify(result.status === 200 ? result.body.data : result.body, null, 2);
       out.hidden = false;
       if (A.state.tab !== 'actions' && result.status === 200) {
-        A.fill('[data-map-detail]', A.el('pre', { class: 'result', text: out.textContent }));
+        A.fill('[data-map-detail]', A.el('div', {}, [A.el('pre', { class: 'result', text: out.textContent }),
+          A.el('div', { class: 'row' }, [closeButton()])]));
       }
     });
   }
