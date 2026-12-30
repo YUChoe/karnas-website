@@ -94,11 +94,11 @@ window.LANDING_TEXT = {
     ko: '클라이언트를 닫아도 이어지는 참여'
   },
   'm.c2.body': {
-    en: 'The market runs on the web, outside the game client. Players check prices, '
-      + 'bid and collect wins from a phone browser. That gives them a reason to come '
+    en: 'The market opens both in the game, through an auctioneer, and on the web. '
+      + 'Players check prices, bid and collect wins from a phone browser. That gives them a reason to come '
       + 'back to their account on days they do not play, through a channel the '
       + 'company runs itself, with no app-store cut.',
-    ko: '경매장은 게임 밖 웹에 있습니다. 휴대폰 브라우저로 시세를 보고, 입찰하고, '
+    ko: '경매장은 게임 안 경매인에게서도, 게임 밖 웹에서도 열립니다. 휴대폰 브라우저로 시세를 보고, 입찰하고, '
       + '낙찰을 확인합니다. 게임을 켜지 않는 시간에도 플레이어가 계정에 돌아올 이유가 '
       + '생기고, 그 접점은 앱 마켓 수수료 없이 회사가 직접 운영합니다.'
   },
@@ -122,12 +122,12 @@ window.LANDING_TEXT = {
     ko: '계정 탈취와 사기 비용을 줄이는 거래 구조'
   },
   'm.c4.body': {
-    en: 'Listing, buying, bidding and claiming all require a session that has passed '
+    en: 'On the web, listing, buying, bidding and claiming all require a session that has passed '
       + 'one-time-code two-step verification. Sale proceeds are held for seven days, '
       + 'accounts have weekly trade caps and anomaly flags, and held trades can be '
       + 'reversed on a chargeback. Support and refund costs from account theft and '
       + 'real-money trading are kept low by design.',
-    ko: '등록·구매·입찰·수령은 OTP 2단계 인증을 마친 세션에서만 됩니다. 판매 대금은 '
+    ko: '웹에서는 등록·구매·입찰·수령 모두 OTP 2단계 인증을 마친 세션에서만 됩니다. 판매 대금은 '
       + '7일간 보류되고, 계정별 주간 거래 상한과 이상 거래 탐지가 붙어 있으며, '
       + '차지백이 들어오면 보류 중인 거래를 되돌릴 수 있습니다. 현금 거래와 계정 '
       + '도용에서 나오는 고객 지원·환불 비용을 처음부터 낮게 잡았습니다.'
@@ -154,8 +154,8 @@ window.LANDING_TEXT = {
     ko: '요새 광장에 함께 선 플레이어 넷'
   },
   'img.turn': {
-    en: 'The combat screen, with damage numbers over a rat and the player',
-    ko: '쥐와 플레이어 위에 데미지 숫자가 뜬 전투 화면'
+    en: 'The combat screen, with a player facing a small rat and a combat log showing the dice rolls',
+    ko: '작은 쥐와 맞선 플레이어, 주사위 굴림이 적힌 전투 기록이 보이는 전투 화면'
   },
   'img.growth': {
     en: 'The inventory, showing the character with a club and a leather cap equipped',

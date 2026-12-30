@@ -19,10 +19,11 @@ window.LANDING_TEXT = {
     ko: '카르나스 연대기'
   },
   'karnas.summary': {
-    en: 'A text-based multiplayer game set in what is left of the kingdom of '
-      + 'Karnas after its war with the mages.',
-    ko: '마법사들과의 전쟁에서 무너진 카르나스 왕국을 배경으로 한 텍스트 기반 '
-      + '멀티플레이 게임.'
+    en: 'An online role-playing game set in what is left of the kingdom of '
+      + 'Karnas after its war with the mages. You move from room to room and '
+      + 'fight in turns.',
+    ko: '마법사들과의 전쟁에서 무너진 카르나스 왕국을 배경으로 한 온라인 롤플레잉 '
+      + '게임. 방을 옮겨 다니며 턴제로 싸웁니다.'
   },
   'boardgames.name': { en: 'Board Games', ko: '보드게임' },
   'boardgames.summary': {
