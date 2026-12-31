@@ -57,7 +57,7 @@ var TraceLines = (function () {
 
   /* 물건·은화·능력치 줄 여럿을 한 문장으로 */
   function effectText(rows) {
-    var by = rows[0].by || '';
+    var by = rows[0].k === 'stat' ? 'absorb' : rows[0].by || '';
     var from = nm((rows.filter(function (r) { return r.from; })[0] || {}).from);
     // 같은 물건·능력치는 더해서 한 번만
     var stats = {};
