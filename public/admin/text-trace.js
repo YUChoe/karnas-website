@@ -308,6 +308,6 @@ Object.assign(window.ADMIN_TEXT, {
   'trace.why.STAMINA_EXHAUSTED': { en: 'out of stamina', ko: '기력이 모자람' },
   'trace.why.ITEM_MOVED': { en: 'the item had just changed', ko: '물건이 막 바뀜' },
   'trace.why.BUSY': { en: 'the server was busy', ko: '서버가 바쁨' },
-  'trace.why.error': { en: 'no reason recorded', ko: '까닭이 적히지 않음' },
+  'trace.why.error': { en: 'a server error', ko: '서버에서 오류가 남' },
   'trace.why_code': { en: 'refused ({code})', ko: '거절됨 ({code})' }
 });
