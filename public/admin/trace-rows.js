@@ -80,7 +80,7 @@ var TraceRows = (function () {
       line = { at: at, cat: 'talk', lead: t('trace.quest.' + r.what) || r.what, text: nm(r.name), sub: nm(r.line), quest: r.id, tone: r.what === 'done' ? 'good' : '' };
     } else if (r.k === 'chat') {
       line = { at: at, cat: 'chat', lead: t('trace.chat.' + r.ch) || r.ch, text: r.text || '', hidden: !!r.hidden, i: r.i, ch: r.ch,
-        heard: r.to || [], more: r.more || 0, old: !!r.old };
+        heard: (r.to || (r.gone ? [['', '', r.ref]] : [])).map(function (p) { return nm(p) ? p : [L.other(p), L.other(p)]; }), more: r.more || 0, old: !!r.old };
       if (r.res) {
         line.also = 'fail';
         line.lead = (t('trace.fail.' + (r.ch === 'whisper' ? 'whisper' : 'chat'))) + ':';
@@ -110,7 +110,7 @@ var TraceRows = (function () {
       if (r.say && /\{\w+\}/.test(nm(r.say))) { return; }          // 상점 차림표. 산 것은 물건 줄에 있다
       // 같은 상대와 이어진 대화는 한 줄로 모은다
       if (!r.res && TALK.indexOf(r.verb) !== -1) {
-        var who = nm(r.target);
+        var who = L.aimed(r);
         var talk = group.talk;
         if (r.verb !== 'talk' && talk && !who) { who = talk.who; }
         if (talk && talk.who === who && at - talk.seen < 180000) {
@@ -125,7 +125,7 @@ var TraceRows = (function () {
       }
       line = L.actLine(r);
       line.verb = r.verb;
-      if (!r.res && line.cat === 'talk') { group.talk = { who: nm(r.target), said: line.said ? [line.said] : [], seen: at, line: line }; }
+      if (!r.res && line.cat === 'talk') { group.talk = { who: L.aimed(r), said: line.said ? [line.said] : [], seen: at, line: line }; }
     } else {
       line = { at: at, cat: 'etc', lead: '', text: r.text || r.k };
     }
