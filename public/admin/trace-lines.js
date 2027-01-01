@@ -89,13 +89,26 @@ var TraceLines = (function () {
     return order.map(function (n) { return n + (sum[n] > 0 ? ' +' : ' −') + Math.abs(sum[n]); }).join(', ');
   }
 
-  function why(res) {
-    return t('trace.why.' + code(res)) || t('trace.why_code', { code: code(res) });
+  /* 이름을 모르는 대상. id 앞부분(ref)으로 서로 구별한다 */
+  function gone(ref) { return ref ? t('trace.gone_ref', { ref: ref }) : t('trace.gone'); }
+
+  /* [영어, 한국어] 나 이름을 모르는 ['', '', id 앞부분] */
+  function other(pair) { return pair ? nm(pair) || gone(String(pair[2] || '').slice(0, 6)) : ''; }
+
+  /* 행동이 가리킨 것. 경매는 경매인이 아니라 그 물건이다. 들어 있던 그릇과 받는 쪽을 붙인다 */
+  function aimed(r) {
+    var what = other(r.lot) || (nm(r.target) ? nm(r.target) + (r.n > 1 ? ' ×' + r.n : '') : r.gone ? gone(r.ref) : '');
+    if (what && r['in']) { what = t('trace.in_box', { what: what, who: other(r['in']) }); }
+    return what && r.to ? t('trace.to_who', { what: what, who: other(r.to) }) : what;
+  }
+
+  function why(res, detail) {
+    return detail && t('trace.detail.' + detail) || t('trace.why.' + code(res)) || t('trace.why_code', { code: code(res) });
   }
 
   function actLine(r) {
     var label = t('trace.verb.' + r.verb) || r.verb;
-    var who = nm(r.target) || (r.gone ? t('trace.gone') : '');
+    var who = aimed(r);
     var line = { at: ms(r), cat: 'etc', lead: label, text: who };
     if (TALK.indexOf(r.verb) !== -1) {
       line.cat = 'talk';
@@ -112,7 +125,7 @@ var TraceLines = (function () {
     if (r.res) {
       line.cat = 'fail';
       line.lead = (t('trace.fail.' + r.verb) || t('trace.fail', { verb: label })) + ':';
-      line.text = [who, why(r.res)].filter(Boolean).join(', ');
+      line.text = [who, why(r.res, r.why)].filter(Boolean).join(', ');
     }
     return line;
   }
@@ -160,6 +173,6 @@ var TraceLines = (function () {
 
   function isWeb(r) { return WEB.indexOf(r.k) !== -1; }
 
-  return { nm: nm, ms: ms, hhmm: hhmm, span: span, placeName: placeName, placeKey: placeKey, foes: foes, why: why, effectText: effectText,
+  return { nm: nm, ms: ms, hhmm: hhmm, span: span, placeName: placeName, placeKey: placeKey, foes: foes, why: why, gone: gone, other: other, aimed: aimed, effectText: effectText,
     lootText: lootText, actLine: actLine, lifeLine: lifeLine, webLine: webLine, isWeb: isWeb, TALK: TALK, WALK: WALK };
 }());
