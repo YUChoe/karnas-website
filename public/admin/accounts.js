@@ -219,6 +219,7 @@
         ['field.wallet', data.wallet ? t('wallet.summary', data.wallet) : '-'], ['field.market', t('later')]]),
       A.el('p', { class: 'notice', hidden: 'hidden', 'data-temp-password': '' }),
       A.el('div', { class: 'actions' }, [
+        button('trace.open', function () { window.AdminTrace.open(id, p.display_name || p.username); }),
         button('accounts.temp_password', function () { tempPassword(id); }),
         button('accounts.mfa_reset', function () { withReason(base + '/mfa-reset', {}, 'done'); }),
         button('accounts.suspend', function () { sanction(id, 'suspend'); }),
@@ -285,6 +286,7 @@
     create(event.target);
   });
   A.onTab('accounts', function () {
+    window.AdminTrace.redraw();      // 언어를 바꾸거나 탭을 다시 열어도 보던 행적이 남는다
     search(document.querySelector('[data-form="search"]').elements.q.value.trim());
   });
   window.AdminAccounts = { load: load };

@@ -1,0 +1,87 @@
+/* 관리 화면 행적. 색과 글자 크기는 style.css·admin.css 의 값을 쓴다 */
+
+.trace { font-family: var(--sans); }
+.trace h1 { margin: 0.6rem 0; }
+
+.trace-dates { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.trace-other { color-scheme: dark; display: flex; gap: 0.4rem; align-items: center; margin: 0; }
+.trace-days { display: flex; min-width: 0; gap: 0.3rem; overflow-x: auto; padding-bottom: 0.3rem; }
+.trace-days .button { display: grid; gap: 0.1rem; text-align: left; flex: none; }
+.trace-days small { color: var(--ink-dim); }
+.trace .button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.trace-notice { font-family: inherit; }
+
+.trace-facts { display: flex; flex-wrap: wrap; margin: 0.8rem 0; border: 1px solid var(--line); background: var(--panel); }
+.trace-fact { flex: 1 1 8rem; display: grid; align-content: start; padding: 0.6rem 0.9rem; border-right: 1px solid var(--line); }
+.trace-fact:last-child { border-right: 0; }
+.trace-fact span, .trace-fact small { color: var(--ink-dim); font-size: 12px; }
+.trace-fact b { font-size: 18px; font-weight: 600; }
+
+.trace-clock { position: relative; height: 1rem; background: var(--panel); border: 1px solid var(--line); }
+.trace-clock button { position: absolute; box-sizing: border-box; top: 0; bottom: 0; border: 0; padding: 0; cursor: pointer; }
+.trace-hours { display: flex; justify-content: space-between; color: var(--ink-dim); font-size: 11px; }
+
+.trace-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; margin-top: 0.8rem; }
+.trace-main.one { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.trace-left { position: sticky; top: 0.5rem; min-width: 0; }
+.trace-right { min-width: 0; }
+.trace-sessions, .trace-filter { margin-bottom: 0.6rem; }
+.trace-dot { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.35rem; }
+.trace-filter input { flex: 1 1 10rem; min-width: 8rem; }
+
+.trace-map-wrap { overflow: auto; max-height: 42rem; border: 1px solid var(--line); padding: 0.5rem; }
+.trace-map { position: relative; width: max-content; margin: 0 auto; }
+.trace-stop { margin: 0.5rem 0 0; }
+.trace-stop .trace-place { margin-left: 0.4rem; }
+.trace-lines { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+.trace-grid { display: grid; gap: 2px; }
+.trace-cell { width: var(--cell); height: var(--cell); padding: 0; border: 1px solid transparent; background: transparent; }
+.trace-cell.known { border-color: #26231e; }
+.trace-cell.been { border-color: #6b6353; background: color-mix(in srgb, #4d6a8f var(--stay), var(--panel)); color: var(--ink); cursor: pointer; font: inherit; font-size: 10.5px; white-space: nowrap; overflow: visible; }
+.trace-cell.been b { position: relative; z-index: 2; padding: 0 2px; background: rgba(20, 18, 15, 0.8); }
+.trace-cell.selected { box-shadow: 0 0 0 3px var(--ink); }
+.trace-den { margin: 0.5rem 0 0; }
+
+.trace-list { max-height: 62rem; overflow-y: auto; border: 1px solid var(--line); }
+.trace-session { border-left: 4px solid var(--line); border-bottom: 1px solid var(--line); }
+.trace-session > summary { position: sticky; top: 0; z-index: 1; padding: 0.45rem 0.7rem; background: var(--panel); cursor: pointer; }
+.trace-group { padding: 0.35rem 0.7rem; border-top: 1px solid #26231e; }
+.trace-group.selected { background: #26221a; }
+.trace-head { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; }
+.trace-no { min-width: 1.9rem; text-align: center; font-size: 12px; font-weight: 600; background: #2f2b24; }
+.trace-place { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-align: left; }
+.trace-place:hover { text-decoration: underline; }
+.trace-group ul { margin: 0.15rem 0 0; padding: 0; list-style: none; }
+.trace-group li { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: 0.5rem; padding: 0.08rem 0; overflow-wrap: anywhere; }
+.trace time { color: var(--ink-dim); font-size: 12px; font-variant-numeric: tabular-nums; line-height: inherit; }
+.trace-group li time { text-align: right; }
+.trace-group li b { font-weight: 600; }
+.trace li.cat-fight b { color: #e09a87; }
+.trace li.cat-item b { color: #9ec7a0; }
+.trace li.cat-talk b { color: #9cb8dc; }
+.trace li.cat-chat b { color: #cdb0e0; }
+.trace li.cat-etc b, .trace li.cat-fail b { color: var(--ink-dim); }
+.trace li.cat-fail { color: var(--ink-dim); }
+.trace li.bad { background: #35201b; }
+.trace li.cat-web b { color: #d9c27a; }
+.trace-session.outside { border-left-style: dashed; }
+.trace-more { padding: 0.6rem 0.7rem; }
+.trace-ask { display: grid; gap: 0.4rem; margin: 0.3rem 0 0.4rem; padding: 0.6rem; border: 1px solid var(--line); background: var(--panel); }
+.trace-ask input { width: 100%; box-sizing: border-box; }
+.trace-heard { font-size: 12px; color: var(--ink-dim); }
+.trace-times { margin-left: 0.4rem; color: var(--accent); }
+.trace-sub { font-size: 12px; }
+.trace-pass { padding: 0.25rem 0.7rem 0.25rem 1.1rem; border-top: 1px solid #26231e; font-size: 12px; color: var(--ink-dim); }
+.trace-pass .trace-place { color: var(--ink-dim); }
+.trace-pass time { margin-right: 0.6rem; }
+.trace-end { margin: 0; padding: 0.35rem 0.7rem; border-top: 1px solid #26231e; color: var(--ink-dim); }
+.trace-end time { margin-right: 0.6rem; }
+
+@media (max-width: 60rem) {
+  .trace-main { grid-template-columns: minmax(0, 1fr); }
+  .trace-left { position: static; }
+  .trace-map-wrap { max-height: 24rem; }
+  .trace-list { max-height: none; }
+  .trace-fact { flex-basis: 6.5rem; }
+  .trace-group li { grid-template-columns: 2.8rem minmax(0, 1fr); }
+}
