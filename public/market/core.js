@@ -88,8 +88,9 @@ var Market = (function () {
     return fetch(path, options).then(function (response) {
       return response.json().catch(function () { return {}; }).then(function (data) {
         var code = data && data.error && data.error.code;
-        // 세션이 끝났거나 2단계 확인이 필요하면 계정 페이지에서 로그인하고 돌아온다
-        if (code === 'SESSION_EXPIRED' || code === 'MFA_REQUIRED') {
+        // 세션이 끝났거나 2단계 확인이 필요하면 계정 페이지에서 로그인하고 돌아온다. 탈퇴를 신청한 계정은
+        // 계정 페이지가 취소 화면을 연다
+        if (code === 'SESSION_EXPIRED' || code === 'MFA_REQUIRED' || code === 'ACCOUNT_LEAVING') {
           window.location.assign(LOGIN);
         } else if (code === 'SERVICE_UNAVAILABLE' && path.indexOf('/api/market/') === 0) {
           state.closed = true;

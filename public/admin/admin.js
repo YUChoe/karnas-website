@@ -51,9 +51,15 @@ var Admin = (function () {
     return node;
   }
 
+  // 지운 계정의 거래가 함께 가리키는 행(서버의 DELETED_ACCOUNT)
+  var DELETED_ACCOUNT = 'deleted-account';
+
   function cellText(value) {
     if (value === null || value === undefined) {
       return '';
+    }
+    if (value === DELETED_ACCOUNT) {
+      return text('accounts.left');
     }
     return typeof value === 'object' ? JSON.stringify(value) : String(value);
   }
@@ -97,7 +103,7 @@ var Admin = (function () {
   function errorText(result) {
     var error = (result.body && result.body.error) || {};
     var code = error.code || 'UNKNOWN';
-    var known = text('error.' + code);
+    var known = text('error.' + (error.reason === 'account_deleted' ? 'ACCOUNT_DELETED' : code));
     var detail = error.detail ? ' — ' + error.detail : '';
     return (known || code) + detail;
   }

@@ -53,6 +53,7 @@ window.ACCOUNT_TEXT = {
   'action.password': { en: 'Change password', ko: '비밀번호 바꾸기' },
   'action.codes': { en: 'New recovery codes', ko: '복구 코드 새로 받기' },
   'action.disable': { en: 'Turn off two-step login', ko: '2단계 인증 끄기' },
+  'action.leave': { en: 'Delete account', ko: '탈퇴' },
   'action.logout': { en: 'Log out', ko: '로그아웃' },
   'action.logout_all': { en: 'Log out on every device', ko: '모든 기기에서 로그아웃' },
   'action.cancel': { en: 'Cancel', ko: '취소' },
@@ -93,6 +94,96 @@ window.ACCOUNT_TEXT = {
   'disable.note': { en: 'Without it you cannot use the market.', ko: '끄면 경매장을 쓸 수 없습니다.' },
   'disable.submit': { en: 'Turn off', ko: '끄기' },
   'disable.done': { en: 'Two-step login is off.', ko: '2단계 인증을 껐습니다.' },
+
+  'leave.title': { en: 'Delete account', ko: '탈퇴' },
+  'leave.when': {
+    en: 'We delete your account {days} days after you ask. If you ask today, it is deleted on {date}. Until then you can cancel here.',
+    ko: '신청하고 {days}일이 지나면 계정을 지웁니다. 오늘 신청하면 {date}에 지웁니다. 그 전에는 이 화면에서 취소할 수 있습니다.'
+  },
+  'leave.meanwhile': {
+    en: 'You are logged out of the game and your other devices when you ask. You cannot use the game or the market until the account is deleted.',
+    ko: '신청하면 게임과 다른 기기에서 로그아웃됩니다. 지울 때까지 게임과 경매장을 쓸 수 없습니다.'
+  },
+  'leave.market': {
+    en: 'Items you have on the market: {listings}. Bids you are leading: {bids}. Items with no bids are taken down when you ask. Auctions with bids run until they end.',
+    ko: '경매장에 올린 물건이 {listings}개, 걸어 둔 입찰이 {bids}개 있습니다. 입찰이 없는 물건은 신청할 때 내립니다. 입찰이 있는 경매는 끝날 때까지 이어집니다.'
+  },
+  'leave.gone.title': { en: 'What we delete', ko: '지우는 것' },
+  'leave.gone.1': { en: 'Username, password, email and two-step login details', ko: '아이디, 비밀번호, 이메일, 2단계 인증 정보' },
+  'leave.gone.2': {
+    en: 'Your character, belongings, cosmetics, wallet balance and market items you have not collected',
+    ko: '캐릭터, 소지품, 치장, 지갑의 재화, 경매장에서 받지 않은 물건'
+  },
+  'leave.gone.3': { en: 'Once deleted, these cannot be brought back.', ko: '지운 뒤에는 되돌릴 수 없습니다.' },
+  'leave.kept.title': { en: 'What we keep', ko: '남는 것' },
+  'leave.kept.username': {
+    en: 'Your username: kept only as a scrambled value, so no one else can take it.',
+    ko: '아이디: 다른 사람이 쓰지 못하게, 알아볼 수 없는 값으로 바꿔 남깁니다.'
+  },
+  'leave.kept.trades': {
+    en: 'Market trades with other players: kept, with your account shown only as “deleted account”.',
+    ko: '다른 사람과 한 경매 거래: 거래한 계정을 “탈퇴한 계정”으로 바꿔서 남깁니다.'
+  },
+  'leave.kept.logs': {
+    en: 'Play records, chat and whispers: during development they stay with no time limit. After the official opening we delete them after 100 days.',
+    ko: '플레이 기록, 채팅, 귓속말: 개발 중인 지금은 기한 없이 남습니다. 정식으로 연 뒤에는 100일이 지나면 지웁니다.'
+  },
+  'leave.kept.login': {
+    en: 'Website login records, including IP addresses: deleted after 100 days, or after one year if the account was an admin.',
+    ko: '웹사이트 로그인 기록(접속 주소 포함): 100일이 지나면 지웁니다. 관리자였던 계정의 것은 1년입니다.'
+  },
+  'leave.kept.copies': {
+    en: 'Database copies: those made just before deletion go after 30 days, others after 100 days. The most recent copies may stay longer.',
+    ko: '데이터베이스 사본: 지우기 직전에 만든 것은 30일, 그 밖의 것은 100일이 지나면 지웁니다. 가장 최근의 사본은 더 오래 남을 수 있습니다.'
+  },
+  'leave.kept.names': {
+    en: 'Your username or character name may remain in other players\' records and in records of admin actions.',
+    ko: '다른 사람의 기록과 관리자가 한 일의 기록에는 아이디나 캐릭터 이름이 남을 수 있습니다.'
+  },
+  'leave.kept.link': {
+    en: 'While these records remain, a trade could still be traced back to you by comparing them.',
+    ko: '이 기록들이 남아 있는 동안은 서로 맞대어 보면 누구의 거래인지 알 수 있습니다.'
+  },
+  'leave.submit': { en: 'Request deletion', ko: '탈퇴 신청' },
+
+  'leaving.title': { en: 'Account deletion requested', ko: '탈퇴를 신청했습니다' },
+  'leaving.when': {
+    en: 'We will delete this account on {date}. Until then you can cancel here.',
+    ko: '{date}에 이 계정을 지웁니다. 그 전에는 여기서 취소할 수 있습니다.'
+  },
+  'leaving.late': {
+    en: 'Deletion is running late. We try again every day until it is done. You can still cancel.',
+    ko: '지우는 일이 늦어지고 있습니다. 끝날 때까지 날마다 다시 합니다. 지금도 취소할 수 있습니다.'
+  },
+  'leaving.meanwhile': {
+    en: 'You cannot use the game or the market for now. If you cancel, you can use them again right away.',
+    ko: '지금은 게임과 경매장을 쓸 수 없습니다. 취소하면 바로 다시 쓸 수 있습니다.'
+  },
+  'leaving.after': {
+    en: 'After that, you cannot log in with this username. We do not send a separate notice.',
+    ko: '지운 뒤에는 이 아이디로 로그인할 수 없습니다. 지웠다는 것을 따로 알려 드리지 않습니다.'
+  },
+  'leaving.cancel': { en: 'Cancel deletion', ko: '탈퇴 취소' },
+  'leaving.cancelled': { en: 'Deletion cancelled.', ko: '탈퇴를 취소했습니다.' },
+  'leaving.cancelled_items': {
+    en: 'Deletion cancelled. Items taken down from the market are in your market claim box.',
+    ko: '탈퇴를 취소했습니다. 내린 경매 물건은 경매장의 수령함에 있습니다.'
+  },
+
+  'web.error.leave_admin': {
+    en: 'An admin account cannot be deleted here. Ask another admin to remove your admin rights, then try again.',
+    ko: '관리자 계정은 여기서 탈퇴할 수 없습니다. 다른 관리자에게 권한을 거두어 달라고 한 뒤 다시 신청해 주세요.'
+  },
+  'web.error.leave_orders': {
+    en: 'An account with real payments cannot be deleted here yet. Please write to us on Discord.',
+    ko: '돈을 낸 기록이 있는 계정은 아직 여기서 지울 수 없습니다. 디스코드로 알려 주세요.'
+  },
+  'web.error.leave_wrong': { en: 'Wrong password or code.', ko: '비밀번호나 코드가 맞지 않습니다.' },
+  'web.error.leave_busy': {
+    en: 'We could not take your request just now. Nothing has changed. Please try again shortly.',
+    ko: '지금은 신청을 받지 못했습니다. 바뀐 것은 없습니다. 잠시 뒤에 다시 해 주세요.'
+  },
+  'web.error.account_leaving': { en: 'This account is waiting to be deleted.', ko: '탈퇴를 신청한 계정입니다.' },
 
   'footer.lost': {
     en: 'Lost your password or your phone? Ask on Discord and an admin will check it is you.',

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/style.css?v=3">
-<link rel="stylesheet" href="/account/account.css?v=3">
+<link rel="stylesheet" href="/account/account.css?v=4">
 </head>
 <body>
 
@@ -75,6 +75,7 @@
     <button class="button" type="button" data-action="password" data-i18n="action.password">Change password</button>
     <button class="button" type="button" data-action="codes" data-if="can_codes" data-i18n="action.codes">New recovery codes</button>
     <button class="button" type="button" data-action="disable" data-if="mfa" data-i18n="action.disable">Turn off two-step login</button>
+    <button class="button" type="button" data-action="leave" data-i18n="action.leave">Delete account</button>
   </div>
   <div class="actions-row">
     <button class="link" type="button" data-action="logout" data-i18n="action.logout">Log out</button>
@@ -146,6 +147,58 @@
   </form>
 </section>
 
+<section data-view="leave" hidden>
+  <h1 data-i18n="leave.title">Delete account</h1>
+  <div data-leave="body" hidden>
+    <p class="notice" data-leave="blocked" hidden></p>
+    <div data-leave="ask">
+      <p data-leave="when"></p>
+      <p data-i18n="leave.meanwhile">You are logged out of the game and your other devices when you ask. You cannot use the game or the market until the account is deleted.</p>
+      <p class="notice" data-leave="market" hidden></p>
+      <h2 data-i18n="leave.gone.title">What we delete</h2>
+      <ul class="steps">
+        <li data-i18n="leave.gone.1">Username, password, email and two-step login details</li>
+        <li data-i18n="leave.gone.2">Your character, belongings, cosmetics, wallet balance and market items you have not collected</li>
+      </ul>
+      <p data-i18n="leave.gone.3">Once deleted, these cannot be brought back.</p>
+      <h2 data-i18n="leave.kept.title">What we keep</h2>
+      <ul class="steps">
+        <li data-i18n="leave.kept.username">Your username: kept only as a scrambled value, so no one else can take it.</li>
+        <li data-i18n="leave.kept.trades">Market trades with other players: kept, with your account shown only as “deleted account”.</li>
+        <li data-i18n="leave.kept.logs">Play records, chat and whispers: during development they stay with no time limit. After the official opening we delete them after 100 days.</li>
+        <li data-i18n="leave.kept.login">Website login records, including IP addresses: deleted after 100 days, or after one year if the account was an admin.</li>
+        <li data-i18n="leave.kept.copies">Database copies: those made just before deletion go after 30 days, others after 100 days. The most recent copies may stay longer.</li>
+        <li data-i18n="leave.kept.names">Your username or character name may remain in other players' records and in records of admin actions.</li>
+      </ul>
+      <p data-i18n="leave.kept.link">While these records remain, a trade could still be traced back to you by comparing them.</p>
+      <form data-form="leave" data-mode="code">
+        <label><span data-i18n="field.password">Password</span>
+          <input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+        <div class="second" data-leave="mfa">
+          <label data-when="code"><span data-i18n="mfa.code">Code from your authenticator app</span>
+            <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*"></label>
+          <label data-when="recovery" hidden><span data-i18n="mfa.recovery">Recovery code</span>
+            <input name="recovery_code" autocomplete="off" maxlength="16"></label>
+          <button class="link" type="button" data-action="toggle-recovery" data-i18n="mfa.use_recovery">Use a recovery code instead</button>
+        </div>
+        <button class="button primary" type="submit" data-i18n="leave.submit">Request deletion</button>
+      </form>
+    </div>
+  </div>
+  <p class="back"><button class="link" type="button" data-action="home" data-i18n="action.cancel">Cancel</button></p>
+</section>
+
+<section data-view="leaving" hidden>
+  <h1 data-i18n="leaving.title">Account deletion requested</h1>
+  <p class="notice" data-leave="due" hidden></p>
+  <p data-i18n="leaving.meanwhile">You cannot use the game or the market for now. If you cancel, you can use them again right away.</p>
+  <p data-i18n="leaving.after">After that, you cannot log in with this username. We do not send a separate notice.</p>
+  <div class="actions-row">
+    <button class="button primary" type="button" data-action="leave-cancel" data-i18n="leaving.cancel">Cancel deletion</button>
+    <button class="link" type="button" data-action="logout" data-i18n="action.logout">Log out</button>
+  </div>
+</section>
+
 <section data-view="wallet" hidden>
   <h1 data-i18n="wallet.title">Wallet</h1>
   <p class="notice" data-wallet-test hidden data-i18n="wallet.test_mode">Test payments: no real money moves.</p>
@@ -182,8 +235,9 @@
 </footer>
 
 <script src="/account/vendor/qrcode-1.4.4.js"></script>
-<script src="/account/text.js?v=2"></script>
-<script src="/account/account.js?v=4"></script>
+<script src="/account/text.js?v=3"></script>
+<script src="/account/account.js?v=5"></script>
+<script src="/account/leave.js?v=1"></script>
 <script src="/account/wallet.js?v=2"></script>
 </body>
 </html>

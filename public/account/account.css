@@ -69,7 +69,14 @@ a {
   color: var(--accent);
 }
 
-/* .button 이 display 를 정하므로 그 뒤에 둔다. 앞에 두면 숨긴 단추가 보인다 */
+.second {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  width: 100%;
+}
+
+/* .button 과 .second 가 display 를 정하므로 그 뒤에 둔다. 앞에 두면 숨긴 것이 보인다 */
 [hidden] {
   display: none;
 }
@@ -86,6 +93,10 @@ form {
   display: grid;
   gap: 1rem;
   justify-items: start;
+}
+
+.back {
+  margin-top: 1rem;
 }
 
 label {

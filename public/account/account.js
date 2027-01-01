@@ -1,7 +1,7 @@
 /*
  * 계정 페이지(karnas.noizze.net/account/). 빌드 도구 없는 바닐라 JavaScript 다.
  *
- * 웹 서비스 API(/api/auth/*, /api/mfa/*, /api/account/password)를 부른다. 세션은
+ * 웹 서비스 API(/api/auth/*, /api/mfa/*, /api/account/password)를 부른다. 탈퇴는 leave.js 다. 세션은
  * HttpOnly 쿠키라 스크립트가 만지지 않는다. 상태를 바꾸는 요청에는 서버가 요구하는
  * X-Karnas-Request 헤더를 붙인다(CSRF 방어). 2단계 인증 QR 은 같은 폴더의
  * vendor/qrcode-1.4.4.js 로 canvas 에 그린다(CDN 을 쓰지 않는다).
@@ -74,6 +74,7 @@ function applyLocale(next) {
   document.title = (text('title') || 'Account') + ' · ' + (locale === 'ko' ? '카르나스 연대기' : 'The Karnas Chronicles');
   if (me) {
     renderHome();
+    window.AccountLeave.render();
   }
   renderMessage();
 }
@@ -110,6 +111,9 @@ function show(view) {
   });
   if (view === 'wallet' && window.AccountWallet) {
     window.AccountWallet.open();
+  }
+  if (view === 'leave' || view === 'leaving') {
+    window.AccountLeave.open(view);
   }
   var first = document.querySelector('[data-view="' + view + '"] input:not([hidden])');
   if (first && first.offsetParent !== null) {
@@ -199,6 +203,9 @@ function loadMe(view, stay) {
     renderHome();
     if (me.level === 'password' && me.mfa) {
       show('mfa');
+    } else if (me.leaving_due_at) {
+      // 탈퇴를 신청한 계정은 취소와 로그아웃만 된다
+      show('leaving');
     } else if (me.must_change_password) {
       show('password');
     } else if (nextTarget() && !stay && (me.level === 'mfa' || (nextTarget() !== '/admin/' && !me.mfa))) {
@@ -211,8 +218,11 @@ function loadMe(view, stay) {
   });
 }
 
-/* 게임의 "웹에서 충전" 버튼과 결제 뒤 돌아오는 주소는 #wallet 이다 */
+/* 게임의 "웹에서 충전" 버튼과 결제 뒤 돌아오는 주소는 #wallet, 탈퇴 화면을 바로 여는 주소는 #leave 다 */
 function landingView() {
+  if (window.location.hash === '#leave') {
+    return 'leave';
+  }
   return window.location.hash.indexOf('#wallet') === 0 ? 'wallet' : 'home';
 }
 
@@ -330,6 +340,9 @@ var FORMS = {
         setMessage('disable.done');
         return loadMe('home');
       });
+  },
+  leave: function (data, form) {
+    return window.AccountLeave.request(data, form);
   }
 };
 
@@ -349,6 +362,13 @@ var ACTIONS = {
   codes: function () {
     setMessage(null);
     show('codes-confirm');
+  },
+  leave: function () {
+    setMessage(null);
+    show('leave');
+  },
+  'leave-cancel': function (button) {
+    window.AccountLeave.cancel(button);
   },
   setup: function () {
     setMessage(null);

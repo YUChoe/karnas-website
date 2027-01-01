@@ -156,8 +156,10 @@
   // 서버가 사유를 필수로 받으므로 화면이 고정 사유를 보낸다. 감사 기록에 이 사유가 남는다
   var DELETE_REASON = '관리 화면에서 삭제';
 
-  function confirmRemove(id, username) {
-    openConfirm(t('accounts.delete_lead', { name: username }), [], function () {
+  function confirmRemove(id, username, leaving) {
+    var lead = t('accounts.delete_lead', { name: username }) + ' ' +
+      t(leaving ? 'accounts.delete_lead_leaving' : 'accounts.delete_lead_name');
+    openConfirm(lead, [], function () {
       return true;
     }, function () {
       return A.api('DELETE', '/api/admin/accounts/' + id, { reason: DELETE_REASON }).then(function (result) {
@@ -165,6 +167,9 @@
         var error = result.body && result.body.error;
         if (error && error.code === 'NOT_APPLICABLE') {
           result.body.error = { code: /test-marked/.test(error.detail || '') ? 'OLD_SERVER_RULE' : 'ADMIN_ACCOUNT' };
+        }
+        if (error && error.code === 'SERVICE_UNAVAILABLE') {
+          result.body.error = { code: 'DELETE_NOT_READY' };
         }
         return result;
       });
@@ -216,6 +221,8 @@
         ['field.admin', !!p.is_admin], ['field.mfa', s.mfa || '-'], ['field.locked', s.locked_until || '-'],
         ['field.must_change', s.must_change_password],
         ['field.position', p.last_room_x + ', ' + p.last_room_y],
+        ['field.leaving', data.leaving
+          ? t('accounts.leaving', { asked: data.leaving.requested_at, due: data.leaving.due_at }) : '-'],
         ['field.wallet', data.wallet ? t('wallet.summary', data.wallet) : '-'], ['field.market', t('later')]]),
       A.el('p', { class: 'notice', hidden: 'hidden', 'data-temp-password': '' }),
       A.el('div', { class: 'actions' }, [
@@ -234,7 +241,7 @@
             withReason(base + '/display-name', { display_name: name }, 'done');
           }
         }),
-        deleteButton(!!p.is_admin, function () { confirmRemove(id, p.username); }),
+        deleteButton(!!p.is_admin, function () { confirmRemove(id, p.username, !!data.leaving); }),
         button('wallet.open', function () { window.AdminWallet.show(id); })
       ].concat(lifts)),
       A.el('div', { class: 'box', hidden: 'hidden', 'data-confirm': '' }),

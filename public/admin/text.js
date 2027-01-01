@@ -79,9 +79,16 @@ window.ADMIN_TEXT = {
   'accounts.delete': { en: 'Delete account', ko: '계정 삭제' },
   'accounts.delete_admin': { en: 'Admin accounts cannot be deleted. Remove admin rights first.', ko: '관리자 계정은 지울 수 없습니다. 먼저 관리자를 해제하십시오.' },
   'accounts.delete_lead': {
-    en: 'Delete {name} and all its rows permanently.',
-    ko: '{name} 계정과 딸린 행을 완전히 지웁니다.'
+    en: 'Delete {name} and all its rows permanently. A database copy is made first and kept for 30 days. Market trades stay, shown as a deleted account.',
+    ko: '{name} 계정과 딸린 행을 완전히 지웁니다. 지우기 직전의 DB 사본을 만들어 30일 동안 둡니다. 경매 거래는 탈퇴한 계정의 것으로 바꿔 남깁니다.'
   },
+  'accounts.delete_lead_name': { en: 'Anyone can take the username again.', ko: '아이디는 바로 다시 쓸 수 있습니다.' },
+  'accounts.delete_lead_leaving': {
+    en: 'The owner has asked for deletion, so the username stays blocked.',
+    ko: '본인이 탈퇴를 신청한 계정이라 아이디는 다시 쓸 수 없게 막습니다.'
+  },
+  'accounts.left': { en: '(deleted account)', ko: '(탈퇴한 계정)' },
+  'accounts.leaving': { en: 'asked {asked}, deletes at {due} (UTC)', ko: '{asked} 신청, {due} 에 지움(UTC)' },
   'accounts.sending': { en: 'Sending…', ko: '보내는 중…' },
   'accounts.confirm_ok': { en: 'Confirm', ko: '확인' },
   'accounts.confirm_cancel': { en: 'Cancel', ko: '취소' },
@@ -102,6 +109,7 @@ window.ADMIN_TEXT = {
   'field.locked': { en: 'Locked until', ko: '잠금' },
   'field.must_change': { en: 'Must change password', ko: '비밀번호 변경 필요' },
   'field.position': { en: 'Last position', ko: '마지막 위치' },
+  'field.leaving': { en: 'Deletion request', ko: '탈퇴 신청' },
   'field.wallet': { en: 'Wallet', ko: '지갑' },
   'field.market': { en: 'Market', ko: '경매' },
 
@@ -162,9 +170,14 @@ window.ADMIN_TEXT = {
   'error.LAST_ADMIN': { en: 'The last administrator cannot be removed.', ko: '마지막 관리자는 해제할 수 없습니다.' },
   'error.PLAYER_ONLINE': { en: 'The player is online. Kick first.', ko: '접속 중입니다. 먼저 강제 종료하십시오.' },
   'error.PLAYER_NOT_ONLINE': { en: 'The player is not online.', ko: '접속 중이 아닙니다.' },
-  'error.HAS_FINANCIAL_RECORDS': { en: 'The account has payment or trade records.', ko: '결제나 거래 기록이 있어 지울 수 없습니다.' },
+  'error.HAS_FINANCIAL_RECORDS': { en: 'The account has real payment records.', ko: '실제 결제 기록이 있어 지울 수 없습니다.' },
   'error.ADMIN_ACCOUNT': { en: 'Admin accounts cannot be deleted.', ko: '관리자 계정은 지울 수 없습니다.' },
   'error.OLD_SERVER_RULE': { en: 'The server still uses the old rule (test-account mark required).', ko: '서버가 아직 옛 규칙입니다. 시험 계정 표시가 있어야 지울 수 있습니다.' },
+  'error.DELETE_NOT_READY': {
+    en: 'Not deleted: the database copy or the blocked-username key is not ready. Check the web service log.',
+    ko: '지우지 않았습니다. DB 사본을 만들지 못했거나 막은 아이디의 키가 없습니다. 웹 서비스 로그를 확인하십시오.'
+  },
+  'error.ACCOUNT_DELETED': { en: 'One side of this trade has deleted their account.', ko: '거래한 한쪽이 탈퇴해 되돌릴 수 없습니다.' },
   'error.NOT_APPLICABLE': { en: 'Not allowed for this target.', ko: '이 대상에는 할 수 없습니다.' },
   'error.WRONG_STATE': { en: 'Already done.', ko: '이미 처리됐습니다.' },
   'error.GAME_UNAVAILABLE': {
