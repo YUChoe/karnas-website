@@ -47,17 +47,18 @@ JavaScript 입니다.
 | `hero-square.webp` | 첫 화면 | `square` | 227, 70, 937, 504 |
 | `og-square.jpg` | 공유 미리보기(og:image) | `square` | 111, 70, 937, 504 |
 | `explore-lodge.webp` | 탐험 | `v21-owin` | 214, 70, 930, 446 |
-| `talk-priest.webp` | 대화 | `church` 의 `dialogue` | 209, 84, 1071, 496 |
-| `talk-priest-m.webp` | 대화, 휴대폰 위쪽 | 위와 같음 | 209, 84, 1071, 330 |
-| `talk-replies-m.webp` | 대화, 휴대폰 아래쪽 | 위와 같음 | 403, 330, 761, 496 |
+| `talk-priest.webp` | 대화, 크게 보기 | `church` 의 `dialogue` | 24, 359, 1256, 660 |
+| `talk-priest-m.webp` | 대화, 위쪽 | 위와 같음 | 24, 359, 779, 660 |
+| `talk-replies-m.webp` | 대화, 아래쪽 | 위와 같음 | 787, 410, 1145, 510 |
 | `combat-kobold.webp` | 전투 | `v21-den` 의 `v21-den-fight` | 236, 88, 1000, 506 |
 | `combat-kobold-m.webp` | 전투, 휴대폰 위쪽 | 위와 같음 | 236, 150, 1000, 368 |
 | `combat-log-m.webp` | 전투, 휴대폰 아래쪽 | 위와 같음 | 388, 368, 746, 504 |
-| `together-lurker.webp` | 함께하기 | `dungeon` | 236, 66, 1060, 496 |
+| `together-lurker.webp` | 함께하기 | `dungeon` | 236, 88, 1060, 496 |
 | `den-entry.webp` | 던전 | `v21-den` 의 `v21-den-entry` | 196, 56, 900, 500 |
 | `story-church.webp` | 이야기 | `church` | 111, 70, 937, 504 |
 
-휴대폰 그림은 폭 512px 이하에서 위아래로 이어 보입니다. 게임의 창 배치가 바뀌면 자리도 다시 잽니다.
+휴대폰 그림은 폭 512px 이하에서 위아래로 이어 보입니다. 대화는 창이 가로로 길어 모든 폭에서 위아래로 이어
+보이고, 누르면 창 전체(`talk-priest.webp`)가 크게 나옵니다. 게임의 창 배치가 바뀌면 자리도 다시 잽니다.
 
 ## 로컬 미리보기
 

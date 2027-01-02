@@ -171,8 +171,8 @@ window.LANDING_TEXT = {
     ko: '무너진 별장과 화로 곁에 앉은 사냥터지기'
   },
   'img.talk': {
-    en: 'A conversation with the priest, with five replies to choose from',
-    ko: '사제와 나누는 대화와 고를 수 있는 대답 다섯 개'
+    en: 'A conversation with the priest, with three replies to choose from',
+    ko: '사제와 나누는 대화와 고를 수 있는 대답 세 개'
   },
   'img.fight': {
     en: 'A fight with a kobold, with the dice rolls written in the log',

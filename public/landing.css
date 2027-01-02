@@ -55,6 +55,17 @@ p {
   display: none;
 }
 
+/* 대화 창은 가로로 길어 넓은 화면에서도 위아래로 잇는다. 바탕은 창의 색, 폭은 두 그림의 배율을 맞춘 값(358/755) */
+.talk {
+  background: #2b241d;
+}
+
+.talk .detail {
+  display: block;
+  width: 47.4%;
+  margin-left: auto;
+}
+
 /* 첫 화면: 왼쪽 로고와 문장과 단추, 오른쪽 큰 그림 */
 .hero {
   display: grid;
@@ -266,6 +277,10 @@ p {
   .shot .detail {
     display: block;
     border-top: 1px solid var(--line);
+  }
+
+  .talk .detail {
+    width: 100%;
   }
 
   .now {
