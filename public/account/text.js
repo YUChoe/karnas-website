@@ -128,6 +128,10 @@ window.ACCOUNT_TEXT = {
     en: 'Play records, chat and whispers: during development they stay with no time limit. After the official opening we delete them after 100 days.',
     ko: '플레이 기록, 채팅, 귓속말: 개발 중인 지금은 기한 없이 남습니다. 정식으로 연 뒤에는 100일이 지나면 지웁니다.'
   },
+  'leave.kept.consent': {
+    en: 'A record that you agreed to the Privacy Policy, if you did: during development it stays with no time limit. After the official opening we delete it 100 days after your account is deleted.',
+    ko: '개인정보 보관 약관에 동의한 기록(동의한 경우): 개발 중인 지금은 기한 없이 남습니다. 정식으로 연 뒤에는 계정을 지운 날부터 100일이 지나면 지웁니다.'
+  },
   'leave.kept.login': {
     en: 'Website login records, including IP addresses: deleted after 100 days, or after one year if the account was an admin.',
     ko: '웹사이트 로그인 기록(접속 주소 포함): 100일이 지나면 지웁니다. 관리자였던 계정의 것은 1년입니다.'
