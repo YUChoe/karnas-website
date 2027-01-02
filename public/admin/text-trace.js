@@ -414,6 +414,9 @@ Object.assign(window.ADMIN_TEXT, {
   'trace.detail.rest.reject.not_resting': { en: 'not resting', ko: '쉬는 중이 아님' },
   'trace.detail.rest.reject.full': { en: 'not hurt', ko: '다친 데가 없음' },
   'trace.detail.not_an_auctioneer': { en: 'it is not an auctioneer', ko: '경매인이 아님' },
+  'trace.detail.not_a_merchant': { en: 'it is not a merchant', ko: '상인이 아님' },
+  'trace.detail.no_open_trade_window_for_this_merchant': { en: 'the trade window was closed', ko: '거래 창이 닫혀 있음' },
+  'trace.detail.trade.reject.not_sellable': { en: 'the merchant does not buy it', ko: '상인이 사지 않는 물건임' },
   'trace.detail.busy': { en: 'busy with something else', ko: '다른 일을 하는 중임' },
   'trace.detail.unknown_template': { en: 'no such item', ko: '없는 물건임' },
   'trace.why_code': { en: 'refused ({code})', ko: '거절됨 ({code})' }
