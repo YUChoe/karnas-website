@@ -1,0 +1,397 @@
+/*
+ * 첫 화면(/)에만 쓰는 스타일. style.css 다음에 부른다.
+ *
+ * 빌드 도구를 쓰지 않는다. 첫 화면, 게임 방식, 이야기, 지금 할 수 있는 것, 내려받기
+ * 순서의 소개 페이지다.
+ *
+ * 한국어와 영어를 같은 문서에서 전환하므로 글자 수 차이를 견디는 배치를 쓴다.
+ * 고정 높이를 두지 않고 흐름에 맡긴다.
+ */
+
+/* 한국어 화면에만 보이는 줄 */
+.only-ko {
+  display: none;
+}
+
+html:lang(ko) .only-ko {
+  display: block;
+}
+
+h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* 게임 화면 그림 */
+.shot {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--shot-bg);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 휴대폰에서만 보이는 확대 조각(글자를 읽는 그림) */
+.shot .detail {
+  display: none;
+}
+
+/* 첫 화면: 왼쪽 로고와 문장과 단추, 오른쪽 큰 그림 */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.title-logo {
+  margin: 0 0 1.2rem;
+}
+
+.title-logo img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.lead {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.lead span {
+  display: block;
+  text-wrap: pretty;
+}
+
+.lead span:first-child {
+  margin-bottom: 0.4em;
+  color: var(--accent);
+}
+
+.what {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* itch 내려받기 단추 */
+.download {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.8rem 1.6rem;
+  background: var(--accent);
+  color: var(--ground);
+  font: 600 1.05rem/1.2 var(--sans);
+  text-align: center;
+  text-decoration: none;
+}
+
+.download:hover {
+  filter: brightness(1.1);
+}
+
+.download:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.hero .only-ko {
+  margin-top: 0.7rem;
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+}
+
+/* 아래 구역 */
+.band {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* 게임 방식: 큰 그림과 글. 짝수 줄은 그림을 오른쪽에 둔다 */
+.play-list {
+  display: grid;
+  gap: 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.play-list li,
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.play-list li:nth-child(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+}
+
+.play-list li:nth-child(even) .shot {
+  order: 1;
+}
+
+/* 이야기: 게임 방식의 마지막 줄과 이어지게 글을 왼쪽에 둔다 */
+.story {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+}
+
+.story p + p {
+  margin-top: 1rem;
+}
+
+/* 지금 할 수 있는 것: 이름과 값 */
+.now {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.now dt,
+.now dd {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.now dt {
+  padding-right: 3rem;
+  color: var(--ink-dim);
+}
+
+/* 마지막 줄 아래에는 다음 구역의 구분선이 바로 온다 */
+.now dt:last-of-type,
+.now dd:last-of-type {
+  border-bottom: 0;
+}
+
+.get {
+  text-align: center;
+}
+
+.get h2 {
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 56rem) {
+  .hero,
+  .story,
+  .play-list li,
+  .play-list li:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.3rem;
+  }
+
+  /* 글 다음에 그림 */
+  .play-list li .shot,
+  .play-list li:nth-child(even) .shot {
+    order: 1;
+  }
+
+  .play-list {
+    gap: 2.6rem;
+  }
+}
+
+@media (max-width: 32rem) {
+  .bar {
+    padding: 0.6rem 1rem;
+  }
+
+  /* 좁은 화면에서는 단추가 첫 화면에 들어오도록 안내 글을 접는다. 같은 말이 맨 아래에 있다 */
+  .session-note {
+    display: none;
+  }
+
+  main {
+    padding: 1.2rem 1rem 2rem;
+  }
+
+  .title-logo {
+    margin-bottom: 0.9rem;
+  }
+
+  .title-logo img {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  .what {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+  }
+
+  .download {
+    display: block;
+  }
+
+  .band {
+    margin-top: 2.6rem;
+    padding-top: 2rem;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+  }
+
+  .shot .detail {
+    display: block;
+    border-top: 1px solid var(--line);
+  }
+
+  .now {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .now dt {
+    padding: 0.7rem 0 0;
+    border-bottom: 0;
+    font-size: 0.9rem;
+  }
+
+  .now dd {
+    padding: 0 0 0.7rem;
+  }
+}
+
+/* 게임 화면 크게 보기(app.js 가 만든다). 원본 비율로 화면에 맞추고 설명은 아래에 둔다 */
+.shot img {
+  cursor: zoom-in;
+}
+
+html.lb-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 3.5rem 1.5rem;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 9rem);
+  object-fit: contain;
+}
+
+.lightbox figcaption {
+  margin-top: 0.75rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.lightbox button {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox button:hover,
+.lightbox button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lb-close {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.lb-prev,
+.lb-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-prev {
+  left: 0.4rem;
+}
+
+.lb-next {
+  right: 0.4rem;
+}
+
+.lb-single .lb-prev,
+.lb-single .lb-next {
+  display: none;
+}
+
+@media (max-width: 32rem) {
+  .lightbox {
+    padding: 3.5rem 0.5rem 4.5rem;
+  }
+
+  .lb-prev,
+  .lb-next {
+    top: auto;
+    bottom: 0.75rem;
+    transform: none;
+  }
+
+  .lb-prev {
+    left: calc(50% - 3.5rem);
+  }
+
+  .lb-next {
+    right: calc(50% - 3.5rem);
+  }
+}

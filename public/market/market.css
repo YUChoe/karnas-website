@@ -1,7 +1,6 @@
 /*
  * 경매장 페이지 스타일. 랜딩의 /style.css 와 계정 페이지의 /account/account.css(폼, 안내,
  * 사실 목록, 상자) 위에 탭, 목록 줄, 검색 줄, 시험 재화 표시만 더한다.
- * 본문 칸의 이름은 market-page 다. market 은 첫 화면의 경매장 소개 칸(/style.css)이 쓴다.
  */
 
 .market-page {
