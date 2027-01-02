@@ -128,6 +128,8 @@ curl -sI https://karnas.noizze.net/play/index.wasm | grep -i content-type   # ap
 
 - 정적 파일은 랜딩과 같이 올립니다(`public/*` 에 `account/` 가 들어 있다).
   `account/index.html` 의 `?v=1` 도 위 '자산 버전' 절처럼 바꿉니다.
+- 탈퇴(`/account/#leave`)는 웹 서비스의 `/api/account/leave` 를 씁니다. 이 주소가 있는 서버가 나간 뒤에 올립니다.
+  먼저 올리면 탈퇴 단추를 눌렀을 때 오류만 보입니다.
 - QR 은 `public/account/vendor/qrcode-1.4.4.js`(qrcode-generator, MIT)로 그립니다.
   CDN 을 쓰지 않습니다.
 - 세션 쿠키는 `__Host-` 접두의 `Secure` 쿠키라 https 에서만 붙습니다.

@@ -182,9 +182,9 @@
         A.el('div', { class: 'actions' }, actions),
         A.el('h3', { text: t('market.flag_list') }),
         A.table(d.flags, ['id', 'rule', 'severity', 'status', 'detail', 'reviewed_by', 'reviewed_at', 'review_note']),
-        A.el('h3', { text: t('market.seller_recent') + ' · ' + (trade.seller_name || '') }),
+        A.el('h3', { text: t('market.seller_recent') + ' · ' + A.cellText(trade.seller_name) }),
         A.table(d.seller_recent, ['created_at', 'name_en', 'price', 'seller_name', 'buyer_name', 'status']),
-        A.el('h3', { text: t('market.buyer_recent') + ' · ' + (trade.buyer_name || '') }),
+        A.el('h3', { text: t('market.buyer_recent') + ' · ' + A.cellText(trade.buyer_name) }),
         A.table(d.buyer_recent, ['created_at', 'name_en', 'price', 'seller_name', 'buyer_name', 'status'])
       ]);
     });
