@@ -106,7 +106,6 @@ function applyLocale(next) {
     );
   });
 
-  applyImages();
   document.title = text('hero.title') || document.title;
 
   var select = document.getElementById('preferredLocale');
@@ -122,26 +121,10 @@ function each(selector, visit) {
   }
 }
 
-/**
- * 게임 화면 캡처를 언어에 맞춘다. 캡처는 언어별로 따로 찍었다(게임 UI 언어와 캐릭터
- * 이름이 다르다). index.html 의 src 는 영어판, data-src-ko 는 한국어판이다.
- */
-function applyImages() {
-  each('img[data-src-ko]', function (image) {
-    if (!image.dataset.srcEn) {
-      image.dataset.srcEn = image.getAttribute('src');
-    }
-    var next = locale === 'ko' ? image.dataset.srcKo : image.dataset.srcEn;
-    if (image.getAttribute('src') !== next) {
-      image.setAttribute('src', next);
-    }
-  });
-}
-
 /* 게임 화면 크게 보기 ------------------------------------------------- */
 
-/** 확대할 게임 화면. 묶음(대표 화면, 특징 목록) 안에서만 좌우로 넘긴다. */
-var ZOOM_GROUPS = ['.key-art img', '.features img'];
+/** 확대할 게임 화면. 묶음(첫 화면, 아래 구역) 안에서만 좌우로 넘긴다. */
+var ZOOM_GROUPS = ['.hero .shot img', '.band .shot img:not(.detail)'];
 
 var zoom = { box: null, image: null, caption: null, group: [], index: 0, opener: null };
 
