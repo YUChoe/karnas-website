@@ -33,10 +33,10 @@ sudo cp -r public/* /var/www/mud/
 ### 자산 버전(캐시 무효화)
 
 nginx 는 css·js 를 1시간 캐시하게 보냅니다(`expires 1h`). 새 `index.html` 과 캐시된 옛
-`text.js` 가 섞이지 않도록 `index.html` 은 `style.css`, `text.js`, `app.js` 를
+`text.js` 가 섞이지 않도록 `index.html` 은 `style.css`, `landing.css`, `text.js`, `app.js` 를
 `?v=<값>` 을 붙여 부릅니다. 저장소에는 `?v=1` 로 두고, 파일을 올린 뒤 서버에서 그 값을
 올린 커밋의 짧은 해시로 바꿉니다. 랜딩과 게임 목록 모두 이 줄을 실행합니다.
-게임 화면(`img/*.webp`, `og-church.jpg`)도 1시간 캐시라 같은 이름으로 바꾸면 옛 그림이 남으므로
+게임 화면(`img/*.webp`, `og-square.jpg`)도 1시간 캐시라 같은 이름으로 바꾸면 옛 그림이 남으므로
 `index.html` 에서 `?v=` 를 붙여 부르고, 같은 줄이 함께 바꿉니다.
 
 ```bash

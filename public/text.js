@@ -4,24 +4,24 @@
  * 로직과 나누어 두는 것은 게임 클라이언트와 같은 방식이다. 문구를 고치는 일과
  * 동작을 고치는 일이 서로 섞이지 않는다.
  *
- * 소개 문구는 owner 가 정한 피칭(item 132, 2026-12-12)이다. 세 문장과 특징 다섯 줄을
- * 바꿀 때는 owner 확인을 받는다. 고유명사 영어 표기는 서버 번역(Archmage)을 따른다.
- *
- * 영어는 영국 철자를 쓴다.
+ * 지금 게임에서 되는 것만 적는다. 이름은 게임 안의 표기를 따르고 영어는 영국 철자를 쓴다.
  */
 
 'use strict';
 
 window.LANDING_TEXT = {
   'meta.description': {
-    en: 'The war ended in victory for the mages, led by the Archmage. In a '
-      + 'fortress full of broken soldiers and refugees, can you become a hero?',
-    ko: '전쟁은 대마법사가 이끄는 마법사들의 승리로 끝났습니다. 패잔병과 난민으로 '
-      + '가득한 요새에서, 당신은 영웅이 될 수 있을까요?'
+    en: 'An online turn-based RPG set in a kingdom that lost its war. '
+      + 'Play the first chapter free on Windows.',
+    ko: '전쟁에서 진 왕국을 무대로 한 온라인 턴제 RPG입니다. '
+      + 'Windows에서 첫 장을 무료로 해 볼 수 있습니다.'
   },
   'nav.home': { en: '← noizze games', ko: '← noizze games' },
   'nav.login': { en: 'Log in', ko: '로그인' },
-  'nav.login.note': { en: 'New accounts are made in the game.', ko: '새 계정은 게임에서 만듭니다.' },
+  'nav.login.note': {
+    en: 'New here? Download the game and make your account there.',
+    ko: '처음이면 게임을 내려받아 계정을 만드세요.'
+  },
   'nav.account': { en: 'Account', ko: '계정' },
   'nav.market': { en: 'Market', ko: '경매장' },
   'nav.logout': { en: 'Log out', ko: '로그아웃' },
@@ -47,123 +47,148 @@ window.LANDING_TEXT = {
       + 'own fate and become a hero?',
     ko: '당신은 저주와 음모를 헤치고 운명을 개척해 영웅이 될 수 있을까요?'
   },
+  'hero.what': {
+    en: 'An online turn-based RPG, still in testing. The first chapter is free '
+      + 'to play now.',
+    ko: '온라인 턴제 RPG입니다. 아직 시험 중이고, 첫\u00a0장을 무료로 해 볼 수 있습니다.'
+  },
+  'get.button': { en: 'Download on itch.io', ko: 'itch.io에서 내려받기' },
+  // 한국어 화면에만 보인다
+  'hero.language': { en: 'The game is in English.', ko: '게임은 지금 영어로 나옵니다.' },
 
-  'f.world': { en: 'A deep, layered world', ko: '깊이 있는 세계관' },
-  'f.mmo': { en: 'A classic semi-MMO adventure', ko: '정통 세미 MMO 어드벤처' },
-  'f.turn': { en: 'Turn-based combat', ko: '턴 기반 전투' },
-  'f.growth': { en: 'Grow your character your way', ko: '자유로운 캐릭터 육성' },
-  'f.dungeon': {
-    en: 'Build your own dungeons and play them with friends',
-    ko: '직접 만든 던전으로 친구들과 함께 즐기세요'
+  'play.title': { en: 'How it plays', ko: '게임 방식' },
+  'play.explore': { en: 'Exploring', ko: '탐험' },
+  'play.explore.body': {
+    en: 'You walk from room to room, and there are more than 500 of them, from '
+      + 'the fortress streets to the cliffs above the sea. Take a torch '
+      + 'underground or out at night, because you cannot see people or monsters '
+      + 'the light does not reach.',
+    ko: '방에서 방으로 걸어 다닙니다. 요새의 거리부터 바다 위 절벽까지 방이 500곳이 '
+      + '넘습니다. 굴에 들어가거나 밤에 밖을 다닐 때는 횃불을 챙기세요. 빛이 닿지 않는 '
+      + '곳의 사람과 몬스터는 보이지 않습니다.'
   },
-
-  // 경매장 섹션(item 140). spec-drafts/landing-pitch/auction.md 의 2장·3장 그대로다.
-  // 수수료 10%, 보류 7일은 서버 설정 기본값이라 값이 바뀌면 문구도 고친다
-  'm.title': { en: 'The Market', ko: '경매장' },
-  'm.headline': {
-    en: 'A player-driven economy, brokered by the house.',
-    ko: '플레이어가 만든 경제, 회사가 중개하는 시장.'
+  'play.talk': { en: 'Talking', ko: '대화와 선택' },
+  'play.talk.body': {
+    en: 'You choose what to say. Suggest to the knight lieutenant that the '
+      + 'kingdom has already fallen, and he will still remember it after you '
+      + 'have run his errand. Some replies only appear for one of the two '
+      + 'builds you can give your character.',
+    ko: '할 말은 직접 고릅니다. 기사단 부관에게 왕국은 이미 망한 것 아니냐고 물으면, '
+      + '부관은 맡긴 일이 끝난 뒤에도 그 말을 기억합니다. 캐릭터의 체형은 두 가지이고, '
+      + '그중 하나를 골라야 나오는 대답도 있습니다.'
   },
-  'm.body': {
-    en: 'Players in Karnas do not trade items with each other directly. A seller '
-      + 'consigns an item to the company, and the company sells it to the buyer. '
-      + 'Every trade is settled in premium currency, and fees apply at listing and '
-      + 'at sale. Demand between players becomes a revenue path for the company.',
-    ko: '카르나스의 아이템 거래는 플레이어끼리 직접 하지 않습니다. 판매자는 물건을 '
-      + '회사에 맡기고, 회사가 구매자에게 팝니다. 거래는 모두 유료 재화로 이뤄지고, '
-      + '등록과 판매 단계마다 수수료가 붙습니다. 플레이어 사이의 수요가 그대로 '
-      + '회사의 매출 경로가 되는 구조입니다.'
+  'play.fight': { en: 'Fighting', ko: '주사위를 굴리는 전투' },
+  'play.fight.body': {
+    en: 'Fights go turn by turn. For each attack the game rolls a d20, adds the '
+      + 'bonuses and checks the total against the target\'s armour class. You '
+      + 'can read every roll in the log.',
+    ko: '전투는 차례대로 합니다. 공격할 때마다 20면체 주사위를 굴려 보너스를 더하고, '
+      + '그 값이 상대의 AC(방어도) 이상이면 맞습니다. 굴린 값은 전투 기록에 모두 나옵니다.'
   },
-  'm.c1.title': {
-    en: 'Every listing is a currency sink',
-    ko: '모든 등록이 재화 소비로 이어지는 시장'
+  'play.together': { en: 'Playing together', ko: '함께하기' },
+  'play.together.body': {
+    en: 'Everyone is in the same world. If another player is already fighting a '
+      + 'monster, attack it too and you join their fight. You can also follow '
+      + 'another player from room to room.',
+    ko: '모든 플레이어가 같은 세계에 있습니다. 다른 플레이어가 싸우고 있는 몬스터를 '
+      + '공격하면 그 전투에 함께 들어갑니다. 다른 플레이어를 따라 방을 옮겨 다닐 수도 '
+      + '있습니다.'
   },
-  'm.c1.body': {
-    en: 'A listing fee is burned when an item goes up, and 10% of the sale price is '
-      + 'taken when it sells. Fixed-price sales and auctions are both supported, and '
-      + 'stacks can be split, which keeps trades small and frequent. Purchases can be '
-      + 'relisted immediately, so the same item can change hands several times, '
-      + 'removing currency each time.',
-    ko: '물건을 올릴 때 등록 수수료가 소각되고, 팔리면 판매 대금의 10%가 수수료로 '
-      + '빠집니다. 정가 판매와 입찰을 모두 지원하고 묶음 물건은 나눠 올릴 수 있어 '
-      + '거래 단위가 작아지고 횟수는 늘어납니다. 산 물건을 바로 되팔 수 있으니 같은 '
-      + '물건이 여러 번 거래되며 그때마다 재화가 빠져나갑니다.'
-  },
-  'm.c2.title': {
-    en: 'Engagement that outlasts the play session',
-    ko: '클라이언트를 닫아도 이어지는 참여'
-  },
-  'm.c2.body': {
-    en: 'The market opens both in the game, through an auctioneer, and on the web. '
-      + 'Players check prices, bid and collect wins from a phone browser. That gives them a reason to come '
-      + 'back to their account on days they do not play, through a channel the '
-      + 'company runs itself, with no app-store cut.',
-    ko: '경매장은 게임 안 경매인에게서도, 게임 밖 웹에서도 열립니다. 휴대폰 브라우저로 시세를 보고, 입찰하고, '
-      + '낙찰을 확인합니다. 게임을 켜지 않는 시간에도 플레이어가 계정에 돌아올 이유가 '
-      + '생기고, 그 접점은 앱 마켓 수수료 없이 회사가 직접 운영합니다.'
-  },
-  'm.c3.title': {
-    en: 'Pay-to-win risk, designed out',
-    ko: '설계에서 막은 Pay-to-win 위험'
-  },
-  'm.c3.body': {
-    en: 'Essence of Life, the resource that makes a character stronger, binds to the '
-      + 'character the moment it is earned and cannot be traded. The story is free, '
-      + 'and the only thing the company sells directly is cosmetics. Money buys items '
-      + 'in the market, not progression, which limits both the pay-to-win reputation '
-      + 'risk and regulatory exposure in some markets.',
-    ko: '캐릭터를 강하게 만드는 생명의 정수는 얻는 즉시 그 캐릭터에 귀속되어 거래할 '
-      + '수 없습니다. 이야기는 전부 무료이고, 회사가 직접 파는 것은 치장뿐입니다. '
-      + '경매장에서 돈으로 살 수 있는 것은 물건이지 성장이 아니라서, 결제가 곧 '
-      + '승리라는 평판 위험과 일부 시장의 규제 위험을 줄입니다.'
-  },
-  'm.c4.title': {
-    en: 'Built to keep fraud and takeover costs low',
-    ko: '계정 탈취와 사기 비용을 줄이는 거래 구조'
-  },
-  'm.c4.body': {
-    en: 'On the web, listing, buying, bidding and claiming all require a session that has passed '
-      + 'one-time-code two-step verification. Sale proceeds are held for seven days, '
-      + 'accounts have weekly trade caps and anomaly flags, and held trades can be '
-      + 'reversed on a chargeback. Support and refund costs from account theft and '
-      + 'real-money trading are kept low by design.',
-    ko: '웹에서는 등록·구매·입찰·수령 모두 OTP 2단계 인증을 마친 세션에서만 됩니다. 판매 대금은 '
-      + '7일간 보류되고, 계정별 주간 거래 상한과 이상 거래 탐지가 붙어 있으며, '
-      + '차지백이 들어오면 보류 중인 거래를 되돌릴 수 있습니다. 현금 거래와 계정 '
-      + '도용에서 나오는 고객 지원·환불 비용을 처음부터 낮게 잡았습니다.'
-  },
-  'm.note': {
-    en: 'The market is live on the production server with test currency. Once a '
-      + 'payment provider is connected, the same system switches to real currency. '
-      + 'Fees and caps can be adjusted from the admin console while it runs.',
-    ko: '경매장은 운영 서버에서 시험 재화로 열려 있습니다. 결제 대행을 붙이면 같은 '
-      + '구조에서 실제 재화로 전환합니다. 수수료와 상한은 운영 중 관리 화면에서 '
-      + '조정할 수 있습니다.'
+  'play.dungeon': { en: 'Dungeons', ko: '던전' },
+  'play.dungeon.body': {
+    en: 'Leave something you own on the stone table outside the fortress. It '
+      + 'disappears, and a way into the Kobold Den opens. You go in alone, with '
+      + 'an hour to get through five rooms and beat the chieftain.',
+    ko: '요새 밖의 돌상에 가진 물건을 올리면, 물건은 사라지고 코볼드 굴로 들어가는 길이 '
+      + '열립니다. 혼자 들어가서 한 시간 안에 방 다섯 곳을 지나 우두머리를 쓰러뜨려야 '
+      + '합니다.'
   },
 
-  'img.key': {
-    en: 'A church hall lined with bookshelves, with the priest and other figures',
-    ko: '책장이 늘어선 교회 안, 사제와 사람들'
+  'story.title': { en: 'Where the story starts', ko: '이야기의 시작' },
+  'story.1': {
+    en: 'Karnas sent one expedition after another against the Archmage, and '
+      + 'every one was broken. The royal house has withdrawn to Greyhaven '
+      + 'Fortress, along with the soldiers who made it back. Everyone blames '
+      + 'the Archmage, but nobody here has ever seen him.',
+    ko: '카르나스 왕국은 대마법사를 치러 원정대를 거듭 보냈고, 번번이 졌습니다. '
+      + '왕실은 살아 돌아온 병사들과 함께 잿빛 항구 요새로 물러났습니다. 모두가 '
+      + '대마법사 탓이라고 하지만, 요새에는 그를 직접 본 사람이 없습니다.'
   },
-  'img.world': {
-    en: 'A conversation with the priest, with a list of replies',
-    ko: '사제와 나누는 대화와 선택지'
+  'story.2': {
+    en: 'You came through the gate as a refugee, and the Ash Knights took you '
+      + 'in. You can barely remember who you were. You do remember the kingdom '
+      + 'falling, and you want to find the people who did it and make them pay.',
+    ko: '당신은 난민으로 성문을 넘었고, 잿빛 기사단이 당신을 받아들였습니다. 자신이 '
+      + '누구였는지는 흐릿하지만, 왕국이 무너진 일은 또렷이 기억합니다. 당신은 그렇게 '
+      + '만든 자들을 찾아 갚아\u00a0주려 합니다.'
   },
-  'img.mmo': {
-    en: 'Four players standing together in the fortress square',
-    ko: '요새 광장에 함께 선 플레이어 넷'
+
+  'now.title': { en: 'What you can play now', ko: '지금 할 수 있는 것' },
+  'now.story': { en: 'Story', ko: '이야기' },
+  'now.story.body': {
+    en: 'The whole first chapter. The second is not out yet.',
+    ko: '첫 장을 끝까지 할 수 있습니다. 둘째 장은 아직 없습니다.'
   },
-  'img.turn': {
-    en: 'The combat screen, with a player facing a small rat and a combat log showing the dice rolls',
-    ko: '작은 쥐와 맞선 플레이어, 주사위 굴림이 적힌 전투 기록이 보이는 전투 화면'
+  'now.dungeons': { en: 'Dungeons', ko: '던전' },
+  'now.dungeons.body': {
+    en: 'The Kobold Den and the Goblin Den',
+    ko: '코볼드 굴과 고블린 굴'
   },
-  'img.growth': {
-    en: 'The inventory, showing the character with a club and a leather cap equipped',
-    ko: '곤봉과 가죽 모자를 장착한 캐릭터가 보이는 인벤토리'
+  'now.save': { en: 'Saving', ko: '이어 하기' },
+  'now.save.body': {
+    en: 'Your progress is kept on our server. Log in again and you carry on '
+      + 'from the room you left.',
+    ko: '진행은 서버에 저장됩니다. 다시 접속하면 나갔던 방에서 이어서 합니다.'
+  },
+  'now.device': { en: 'Device', ko: '기기' },
+  'now.device.body': {
+    en: 'A 64-bit Windows PC with an internet connection. You can use a '
+      + 'keyboard and mouse or a controller.',
+    ko: '인터넷에 연결된 64비트 Windows PC. 키보드와 마우스로도, 컨트롤러로도 할 수 있습니다.'
+  },
+  'now.language': { en: 'Language', ko: '언어' },
+  'now.language.body': { en: 'English', ko: '영어' },
+  'now.price': { en: 'Price', ko: '가격' },
+  'now.price.body': { en: 'Free', ko: '무료' },
+  'now.stores': { en: 'Coming later', ko: '준비 중인 스토어' },
+  'now.stores.body': {
+    en: 'Steam, Google Play and the App Store (iPad)',
+    ko: 'Steam, Google Play, App Store(iPad)'
+  },
+
+  'get.title': { en: 'Download the game', ko: '게임 내려받기' },
+  'get.body': {
+    en: 'New players make their account in the game.',
+    ko: '처음이라면 계정은 게임을 켠 뒤에 만듭니다.'
+  },
+
+  'img.hero': {
+    en: 'The fortress square at night, with four players around the fountain',
+    ko: '밤의 요새 광장, 분수 곁에 모인 플레이어 넷'
+  },
+  'img.explore': {
+    en: 'A ruined lodge with the gamekeeper sitting by the fire',
+    ko: '무너진 별장과 화로 곁에 앉은 사냥터지기'
+  },
+  'img.talk': {
+    en: 'A conversation with the priest, with three replies to choose from',
+    ko: '사제와 나누는 대화와 고를 수 있는 대답 세 개'
+  },
+  'img.fight': {
+    en: 'A fight with a kobold, with the dice rolls written in the log',
+    ko: '코볼드와 싸우는 장면과 주사위 값이 적힌 전투 기록'
+  },
+  'img.together': {
+    en: 'Two players fighting a cave lurker together',
+    ko: '둘이 함께 동굴 잠복자와 싸우는 장면'
   },
   'img.dungeon': {
-    en: 'Two players fighting a cave lurker together in a dark cave',
-    ko: '어두운 동굴에서 둘이 함께 동굴 잠복자와 싸우는 장면'
+    en: 'The first room of the Kobold Den, lit by a torch',
+    ko: '횃불로 밝힌 코볼드 굴의 첫 방'
+  },
+  'img.story': {
+    en: 'The church in the fortress, lined with bookshelves',
+    ko: '책장이 늘어선 요새의 교회'
   },
 
   'lb.dialog': { en: 'Enlarged game screen', ko: '크게 본 게임 화면' },

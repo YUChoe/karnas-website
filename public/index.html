@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Karnas Chronicles: Divided Dominion</title>
 <meta name="description" data-i18n-content="meta.description"
-      content="The war ended in victory for the mages, led by the Archmage. In a fortress full of broken soldiers and refugees, can you become a hero?">
+      content="An online turn-based RPG set in a kingdom that lost its war. Play the first chapter free on Windows.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Karnas Chronicles">
 <meta property="og:title" content="The Karnas Chronicles: Divided Dominion">
 <meta property="og:description"
-      content="The war ended in victory for the mages, led by the Archmage. In a fortress full of broken soldiers and refugees, can you become a hero?">
+      content="An online turn-based RPG set in a kingdom that lost its war. Play the first chapter free on Windows.">
 <meta property="og:url" content="https://karnas.noizze.net/">
-<meta property="og:image" content="https://karnas.noizze.net/img/og-church.jpg?v=3">
+<meta property="og:image" content="https://karnas.noizze.net/img/og-square.jpg?v=1">
 <meta property="og:image:width" content="826">
 <meta property="og:image:height" content="434">
-<meta property="og:image:alt" content="A church hall lined with bookshelves in The Karnas Chronicles">
+<meta property="og:image:alt" content="The fortress square at night in The Karnas Chronicles, with four players around the fountain">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/landing.css?v=1">
 </head>
 <body>
 
@@ -37,7 +38,7 @@
   </span>
   <span class="bar-end">
     <span class="session" data-session="out" hidden>
-      <span class="session-note" data-i18n="nav.login.note">New accounts are made in the game.</span>
+      <span class="session-note" data-i18n="nav.login.note">New here? Download the game and make your account there.</span>
       <a class="session-login" href="/account/?next=/" data-i18n="nav.login">Log in</a>
     </span>
     <span class="session" data-session="in" hidden>
@@ -66,58 +67,95 @@
       <span data-i18n="pitch.2">In this fortress of broken soldiers and refugees,</span>
       <span data-i18n="pitch.3">can you find your way through curses and conspiracy, carve out your own fate and become a hero?</span>
     </p>
+    <p class="what" data-i18n="hero.what">An online turn-based RPG, still in testing. The first chapter is free to play now.</p>
+    <a class="download" href="https://noizzegame.itch.io/karnas" data-i18n="get.button">Download on itch.io</a>
+    <p class="only-ko" data-i18n="hero.language">The game is in English.</p>
   </div>
-  <!-- 게임 화면은 언어별로 따로 찍었다. src 는 영어판, data-src-ko 는 한국어판(app.js 가 바꾼다) -->
-  <figure class="key-art">
-    <img src="/img/key-church-en.webp?v=3" data-src-ko="/img/key-church.webp?v=3" width="826" height="434"
-         alt="A church hall lined with bookshelves, with the priest and other figures" data-i18n-alt="img.key">
+  <figure class="shot">
+    <img src="/img/hero-square.webp?v=1" width="710" height="434"
+         alt="The fortress square at night, with four players around the fountain" data-i18n-alt="img.hero">
   </figure>
 </section>
 
-<!-- 경매장 소개(item 140). 문구는 owner 가 승인한 투자자용 피칭이다. 링크는 두지 않는다 -->
-<section class="market" aria-labelledby="market-title">
-  <h2 id="market-title" data-i18n="m.title">The Market</h2>
-  <p class="market-headline" data-i18n="m.headline">A player-driven economy, brokered by the house.</p>
-  <p class="market-body" data-i18n="m.body">Players in Karnas do not trade items with each other directly. A seller consigns an item to the company, and the company sells it to the buyer. Every trade is settled in premium currency, and fees apply at listing and at sale. Demand between players becomes a revenue path for the company.</p>
-  <ul class="market-cards">
-    <li><strong data-i18n="m.c1.title">Every listing is a currency sink</strong>
-      <p data-i18n="m.c1.body">A listing fee is burned when an item goes up, and 10% of the sale price is taken when it sells. Fixed-price sales and auctions are both supported, and stacks can be split, which keeps trades small and frequent. Purchases can be relisted immediately, so the same item can change hands several times, removing currency each time.</p></li>
-    <li><strong data-i18n="m.c2.title">Engagement that outlasts the play session</strong>
-      <p data-i18n="m.c2.body">The market opens both in the game, through an auctioneer, and on the web. Players check prices, bid and collect wins from a phone browser. That gives them a reason to come back to their account on days they do not play, through a channel the company runs itself, with no app-store cut.</p></li>
-    <li><strong data-i18n="m.c3.title">Pay-to-win risk, designed out</strong>
-      <p data-i18n="m.c3.body">Essence of Life, the resource that makes a character stronger, binds to the character the moment it is earned and cannot be traded. The story is free, and the only thing the company sells directly is cosmetics. Money buys items in the market, not progression, which limits both the pay-to-win reputation risk and regulatory exposure in some markets.</p></li>
-    <li><strong data-i18n="m.c4.title">Built to keep fraud and takeover costs low</strong>
-      <p data-i18n="m.c4.body">On the web, listing, buying, bidding and claiming all require a session that has passed one-time-code two-step verification. Sale proceeds are held for seven days, accounts have weekly trade caps and anomaly flags, and held trades can be reversed on a chargeback. Support and refund costs from account theft and real-money trading are kept low by design.</p></li>
+<section class="band" aria-labelledby="play-title">
+  <h2 id="play-title" data-i18n="play.title">How it plays</h2>
+  <ul class="play-list">
+    <li>
+      <figure class="shot"><img src="/img/explore-lodge.webp?v=1" width="716" height="376" loading="lazy"
+           alt="A ruined lodge with the gamekeeper sitting by the fire" data-i18n-alt="img.explore"></figure>
+      <div><h3 data-i18n="play.explore">Exploring</h3>
+        <p data-i18n="play.explore.body">You walk from room to room, and there are more than 500 of them, from the fortress streets to the cliffs above the sea. Take a torch underground or out at night, because you cannot see people or monsters the light does not reach.</p></div>
+    </li>
+    <li>
+      <figure class="shot talk">
+        <picture><source srcset="/img/talk-priest-m.webp?v=1" width="755" height="301">
+          <img src="/img/talk-priest.webp?v=1" width="1232" height="301" loading="lazy"
+               alt="A conversation with the priest, with three replies to choose from" data-i18n-alt="img.talk"></picture>
+        <img class="detail" src="/img/talk-replies-m.webp?v=1" width="358" height="100" loading="lazy" alt="">
+      </figure>
+      <div><h3 data-i18n="play.talk">Talking</h3>
+        <p data-i18n="play.talk.body">You choose what to say. Suggest to the knight lieutenant that the kingdom has already fallen, and he will still remember it after you have run his errand. Some replies only appear for one of the two builds you can give your character.</p></div>
+    </li>
+    <li>
+      <figure class="shot">
+        <picture><source media="(max-width: 32rem)" srcset="/img/combat-kobold-m.webp?v=1" width="764" height="218">
+          <img src="/img/combat-kobold.webp?v=1" width="764" height="418" loading="lazy"
+               alt="A fight with a kobold, with the dice rolls written in the log" data-i18n-alt="img.fight"></picture>
+        <img class="detail" src="/img/combat-log-m.webp?v=1" width="358" height="136" loading="lazy" alt="">
+      </figure>
+      <div><h3 data-i18n="play.fight">Fighting</h3>
+        <p data-i18n="play.fight.body">Fights go turn by turn. For each attack the game rolls a d20, adds the bonuses and checks the total against the target's armour class. You can read every roll in the log.</p></div>
+    </li>
+    <li>
+      <figure class="shot"><img src="/img/together-lurker.webp?v=1" width="824" height="408" loading="lazy"
+           alt="Two players fighting a cave lurker together" data-i18n-alt="img.together"></figure>
+      <div><h3 data-i18n="play.together">Playing together</h3>
+        <p data-i18n="play.together.body">Everyone is in the same world. If another player is already fighting a monster, attack it too and you join their fight. You can also follow another player from room to room.</p></div>
+    </li>
+    <li>
+      <figure class="shot"><img src="/img/den-entry.webp?v=1" width="704" height="444" loading="lazy"
+           alt="The first room of the Kobold Den, lit by a torch" data-i18n-alt="img.dungeon"></figure>
+      <div><h3 data-i18n="play.dungeon">Dungeons</h3>
+        <p data-i18n="play.dungeon.body">Leave something you own on the stone table outside the fortress. It disappears, and a way into the Kobold Den opens. You go in alone, with an hour to get through five rooms and beat the chieftain.</p></div>
+    </li>
   </ul>
-  <p class="market-note" data-i18n="m.note">The market is live on the production server with test currency. Once a payment provider is connected, the same system switches to real currency. Fees and caps can be adjusted from the admin console while it runs.</p>
 </section>
 
-<ul class="features">
-  <li><strong data-i18n="f.world">A deep, layered world</strong>
-    <img src="/img/world-dialogue-en.webp?v=3" data-src-ko="/img/world-dialogue.webp?v=3" width="862" height="412"
-         alt="A conversation with the priest, with a list of replies" data-i18n-alt="img.world"></li>
-  <li><strong data-i18n="f.mmo">A classic semi-MMO adventure</strong>
-    <img src="/img/mmo-square-en.webp?v=4" data-src-ko="/img/mmo-square.webp?v=4" width="826" height="434"
-         alt="Four players standing together in the fortress square" data-i18n-alt="img.mmo"></li>
-  <li><strong data-i18n="f.turn">Turn-based combat</strong>
-    <img src="/img/combat-en.webp?v=4" data-src-ko="/img/combat.webp?v=4" width="1086" height="466"
-         alt="The combat screen, with a player facing a small rat and a combat log showing the dice rolls" data-i18n-alt="img.turn"></li>
-  <li><strong data-i18n="f.growth">Grow your character your way</strong>
-    <img src="/img/growth-inventory-en.webp?v=3" data-src-ko="/img/growth-inventory.webp?v=3" width="638" height="418"
-         alt="The inventory, showing the character with a club and a leather cap equipped" data-i18n-alt="img.growth"></li>
-  <li><strong data-i18n="f.dungeon">Build your own dungeons and play them with friends</strong>
-    <img src="/img/dungeon-duo-en.webp?v=3" data-src-ko="/img/dungeon-duo.webp?v=3" width="1086" height="466"
-         alt="Two players fighting a cave lurker together in a dark cave" data-i18n-alt="img.dungeon"></li>
-</ul>
+<section class="band story" aria-labelledby="story-title">
+  <div>
+    <h2 id="story-title" data-i18n="story.title">Where the story starts</h2>
+    <p data-i18n="story.1">Karnas sent one expedition after another against the Archmage, and every one was broken. The royal house has withdrawn to Greyhaven Fortress, along with the soldiers who made it back. Everyone blames the Archmage, but nobody here has ever seen him.</p>
+    <p data-i18n="story.2">You came through the gate as a refugee, and the Ash Knights took you in. You can barely remember who you were. You do remember the kingdom falling, and you want to find the people who did it and make them pay.</p>
+  </div>
+  <figure class="shot"><img src="/img/story-church.webp?v=1" width="826" height="434" loading="lazy"
+       alt="The church in the fortress, lined with bookshelves" data-i18n-alt="img.story"></figure>
+</section>
 
-<section class="stores" aria-labelledby="stores-title">
-  <h2 id="stores-title">COMING SOON</h2>
-  <!-- 스토어 페이지가 아직 없어 링크 없는 글자 단추다. 열리면 각 스토어의 공식 배지와 링크로 바꾼다 -->
-  <ul class="store-list">
-    <li><span class="store">Steam</span></li>
-    <li><span class="store">Google Play</span></li>
-    <li><span class="store">App Store <small>(iPad)</small></span></li>
-  </ul>
+<section class="band" aria-labelledby="now-title">
+  <h2 id="now-title" data-i18n="now.title">What you can play now</h2>
+  <dl class="now">
+    <dt data-i18n="now.story">Story</dt>
+    <dd data-i18n="now.story.body">The whole first chapter. The second is not out yet.</dd>
+    <dt data-i18n="now.dungeons">Dungeons</dt>
+    <dd data-i18n="now.dungeons.body">The Kobold Den and the Goblin Den</dd>
+    <dt data-i18n="now.save">Saving</dt>
+    <dd data-i18n="now.save.body">Your progress is kept on our server. Log in again and you carry on from the room you left.</dd>
+    <dt data-i18n="now.device">Device</dt>
+    <dd data-i18n="now.device.body">A 64-bit Windows PC with an internet connection. You can use a keyboard and mouse or a controller.</dd>
+    <dt data-i18n="now.language">Language</dt>
+    <dd data-i18n="now.language.body">English</dd>
+    <dt data-i18n="now.price">Price</dt>
+    <dd data-i18n="now.price.body">Free</dd>
+    <!-- 스토어 페이지가 아직 없어 글자로만 둔다. 열리면 각 스토어의 공식 배지와 링크로 바꾼다 -->
+    <dt data-i18n="now.stores">Coming later</dt>
+    <dd data-i18n="now.stores.body">Steam, Google Play and the App Store (iPad)</dd>
+  </dl>
+</section>
+
+<section class="band get" aria-labelledby="get-title">
+  <h2 id="get-title" data-i18n="get.title">Download the game</h2>
+  <p data-i18n="get.body">New players make their account in the game.</p>
+  <a class="download" href="https://noizzegame.itch.io/karnas" data-i18n="get.button">Download on itch.io</a>
 </section>
 
 </main>
@@ -126,7 +164,7 @@
   <span data-i18n="footer.note">The Karnas Chronicles: Divided Dominion · noizze games</span>
 </footer>
 
-<script src="/text.js?v=6"></script>
-<script src="/app.js?v=4"></script>
+<script src="/text.js?v=7"></script>
+<script src="/app.js?v=5"></script>
 </body>
 </html>
